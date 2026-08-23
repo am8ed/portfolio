@@ -6,6 +6,7 @@
   },
   "entries": [
     {
+      "identifier": "urn:air:am8ed.site:docs:llms-full",
       "id": "urn:air:am8ed.site:docs:llms-full",
       "displayName": "Amged Sayed Full Developer Profile & Docs",
       "type": "text/markdown",
@@ -18,6 +19,7 @@
       ]
     },
     {
+      "identifier": "urn:air:am8ed.site:mcp:portfolio-server",
       "id": "urn:air:am8ed.site:mcp:portfolio-server",
       "displayName": "Amged Sayed Portfolio MCP Server",
       "type": "application/json",
@@ -28,6 +30,7 @@
       ]
     },
     {
+      "identifier": "urn:air:am8ed.site:api:openapi-spec",
       "id": "urn:air:am8ed.site:api:openapi-spec",
       "displayName": "Amged Sayed OpenAPI Specification",
       "type": "application/json",
