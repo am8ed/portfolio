@@ -1,0 +1,14 @@
+{
+  "resource": "https://am8ed.site",
+  "authorization_servers": [
+    "https://am8ed.site"
+  ],
+  "scopes_supported": [
+    "read:profile",
+    "read:projects",
+    "read:skills"
+  ],
+  "bearer_methods_supported": [
+    "header"
+  ]
+}

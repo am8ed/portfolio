@@ -1,0 +1,25 @@
+{
+  "schema_version": "v1",
+  "name": "Amged Sayed Portfolio MCP Server",
+  "description": "Model Context Protocol (MCP) server card (SEP-1649) for Amged Sayed's developer portfolio.",
+  "serverInfo": {
+    "name": "amged_sayed_portfolio",
+    "version": "1.0.0"
+  },
+  "transport": {
+    "type": "http",
+    "endpoint": "https://am8ed.site/.well-known/mcp.json"
+  },
+  "capabilities": {
+    "resources": {
+      "subscribe": false,
+      "listChanged": false
+    },
+    "tools": {
+      "listChanged": false
+    },
+    "prompts": {
+      "listChanged": false
+    }
+  }
+}
