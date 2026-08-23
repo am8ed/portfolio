@@ -1,0 +1,25 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://am8ed.site",
+      "service-desc": [
+        {
+          "href": "https://am8ed.site/.well-known/openapi.json",
+          "type": "application/json"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://am8ed.site/llms-full.txt",
+          "type": "text/markdown"
+        }
+      ],
+      "status": [
+        {
+          "href": "https://am8ed.site/llms.txt",
+          "type": "text/markdown"
+        }
+      ]
+    }
+  ]
+}
