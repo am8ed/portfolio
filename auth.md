@@ -1,6 +1,29 @@
+---
+agent_auth:
+  register_uri: https://am8ed.site/auth.md
+  supported_identity_types:
+    - agent
+    - user
+  credential_types:
+    - bearer_token
+    - none
+  claim_uri: https://am8ed.site/auth.md#agent-registration
+  revocation_uri: https://am8ed.site/auth.md#revocation
+---
+
 # Auth.md
 
 > Agent Authentication & Registration Specification for am8ed.site
+
+```json agent_auth
+{
+  "register_uri": "https://am8ed.site/auth.md",
+  "supported_identity_types": ["agent", "user"],
+  "credential_types": ["bearer_token", "none"],
+  "claim_uri": "https://am8ed.site/auth.md#agent-registration",
+  "revocation_uri": "https://am8ed.site/auth.md#revocation"
+}
+```
 
 ## Agent Registration
 
@@ -33,3 +56,7 @@ This site provides open, unauthenticated public read access (`GET`) for all AI a
 To register an agent or request client credentials for custom rate limits:
 1. Contact: amgedsayed2001@gmail.com
 2. Registration URI: `https://am8ed.site/auth.md`
+
+## Revocation
+
+For token revocation or agent de-registration, submit requests to amgedsayed2001@gmail.com or via standard OAuth 2.0 revocation endpoints.
