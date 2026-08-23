@@ -1,0 +1,34 @@
+{
+  "developer": "Amged Sayed",
+  "title": "Full-Stack Web Developer & Cloud Infrastructure Specialist",
+  "skills": [
+    "React.js",
+    "Node.js",
+    "PostgreSQL",
+    "Docker",
+    "Linux",
+    "GCP",
+    "TypeScript",
+    "Tailwind CSS",
+    "Next.js",
+    "Digital Marketing & SEO",
+    "Consumer Psychology"
+  ],
+  "projects": [
+    {
+      "name": "3atlan Roadside Assistance Platform",
+      "url": "https://3atlan.am8ed.site",
+      "github": "https://github.com/AmgdSMousa/3atlan"
+    },
+    {
+      "name": "WhatsApp Automation & Bulk Sender",
+      "url": "https://wa-sender.am8ed.site",
+      "github": "https://github.com/AmgdSMousa/wa-sender"
+    },
+    {
+      "name": "Sham Tours Travel & Umrah Platform",
+      "url": "https://shamtours.am8ed.site",
+      "github": "https://github.com/AmgdSMousa/shamtours"
+    }
+  ]
+}

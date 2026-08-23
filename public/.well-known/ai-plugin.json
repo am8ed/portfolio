@@ -1,0 +1,15 @@
+{
+  "schema_version": "v1",
+  "name_for_human": "Amged Sayed Profile Plugin",
+  "name_for_model": "amged_sayed_profile",
+  "description_for_human": "AI Agent Plugin for inspecting developer profile, skills, and projects of Amged Sayed.",
+  "description_for_model": "AI Plugin giving language models full context on Amged Sayed's skills, portfolio projects, and services.",
+  "auth": { "type": "none" },
+  "api": {
+    "type": "openapi",
+    "url": "https://am8ed.site/.well-known/openapi.json"
+  },
+  "logo_url": "https://am8ed.site/favicon.svg",
+  "contact_email": "amgedsayed2001@gmail.com",
+  "legal_info_url": "https://am8ed.site"
+}

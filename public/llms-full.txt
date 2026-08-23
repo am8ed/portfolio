@@ -1,0 +1,73 @@
+# Amged Sayed — Full-Stack Web Developer, Cloud Specialist & Digital Marketer
+
+> Official comprehensive technical profile and developer specification of Amged Sayed. Based in Cairo, Egypt.
+
+## Executive Overview
+
+Amged Sayed is a Senior Full-Stack Engineer, Cloud Infrastructure Specialist, and Digital Marketing Strategist with over 4 years of hands-on experience building high-performance web applications, managing cloud deployments, and optimizing digital conversion funnels using consumer psychology.
+
+- **Location**: Cairo, Egypt
+- **Primary Domain**: https://am8ed.site
+- **Subdomains & Projects**:
+  - 3atlan Roadside Assistance Platform: https://3atlan.am8ed.site
+  - WhatsApp Bulk Automation Dispatcher: https://wa-sender.am8ed.site
+  - Sham Tours Travel Platform: https://shamtours.am8ed.site
+- **GitHub**: https://github.com/AmgdSMousa
+- **LinkedIn**: https://linkedin.com/in/amged-sayed
+- **Email**: amgedsayed2001@gmail.com
+- **Phone**: +20 106 389 8530
+
+## Technical Capabilities & Stack
+
+### Frontend Engineering
+- Frameworks: React.js, React 19, Next.js, Vite, HTML5, CSS3, Tailwind CSS v4, Framer Motion
+- UI/UX: Responsive Design, Dark/Light Themes, Glassmorphism, Micro-interactions, Accessibility (WCAG AAA)
+- State & Performance: Redux Toolkit, Context API, Web Vitals, WebP Image Compression, Dynamic Imports
+
+### Backend & API Architecture
+- Core Runtimes: Node.js, Express.js, Python, TypeScript
+- Databases: PostgreSQL, MongoDB, Redis, Firebase Firestore & Realtime DB, Prisma ORM
+- APIs: RESTful Services, GraphQL, WebSockets, WhatsApp Cloud API, Payment Gateways (Stripe, Fawry, Paymob)
+
+### Cloud, DevOps & Infrastructure
+- Cloud Platforms: Google Cloud Platform (GCP), AWS, Vercel, Hostinger Cloud, Firebase Hosting
+- Containers & Orchestration: Docker, Docker Compose, Nginx Reverse Proxy, CI/CD Workflows
+- System Administration: Linux (Ubuntu/Debian), Shell Scripting, SSL/TLS, CNAME & Subdomain Routing
+
+### SEO, Analytics & Agentic AI
+- Search Engine Optimization: Technical SEO, Schema.org Structured Data, XML Sitemaps, Canonicalization
+- Web Analytics & Tracking: Google Analytics 4 (GA4), Google Tag Manager (GTM), Google Ads Conversion Tracking (gtag.js)
+- Agentic Web Standards: llms.txt, llms-full.txt, MCP (.well-known/mcp.json), OpenAPI specifications
+
+## Featured Projects Summary
+
+### 1. 3atlan Roadside Assistance Platform
+- **URL**: https://3atlan.am8ed.site
+- **Repository**: https://github.com/AmgdSMousa/3atlan
+- **Tech Stack**: React.js, Firebase Realtime Database, Leaflet Maps API, Geolocation Services, Tailwind CSS
+- **Description**: Web application connecting stranded drivers with nearby roadside assistance providers via live geolocation mapping and real-time dispatch.
+
+### 2. WhatsApp Bulk Automation & Dispatcher
+- **URL**: https://wa-sender.am8ed.site
+- **Repository**: https://github.com/AmgdSMousa/wa-sender
+- **Tech Stack**: TypeScript, Node.js, React 19, WhatsApp Web API, Automation Workflows
+- **Description**: Enterprise batch messaging tool enabling automated customer notification dispatch, broadcast campaigns, and media attachments.
+
+### 3. Sham Tours Travel & Umrah Booking Platform
+- **URL**: https://shamtours.am8ed.site
+- **Repository**: https://github.com/AmgdSMousa/shamtours
+- **Tech Stack**: React 19, Vite, Tailwind CSS v4, Framer Motion, Google Tag Manager, Google Ads Conversion Tracking
+- **Description**: Travel booking platform for tour packages, Umrah pilgrimage itineraries, visa application workflows, and instant WhatsApp concierge.
+
+### 4. Fursat Safar Travel Platform
+- **URL**: https://www.fursatsafar.com
+- **Tech Stack**: Next.js, Node.js, Express, MongoDB, Tailwind CSS
+- **Description**: Full-stack travel agency platform with custom trip planning, lead capture, and dynamic itinerary management.
+
+## Contact & Professional Links
+
+- [Official Portfolio](https://am8ed.site): Main web portfolio.
+- [Download Resume CV](https://am8ed.site/CV.pdf): Direct PDF resume link.
+- [GitHub Account](https://github.com/AmgdSMousa): Open-source repositories and code samples.
+- [LinkedIn Profile](https://linkedin.com/in/amged-sayed): Professional career network.
+- [Direct Email Inquiry](mailto:amgedsayed2001@gmail.com): Official email contact address.

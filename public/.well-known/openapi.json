@@ -1,0 +1,37 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "Amged Sayed Profile API",
+    "description": "OpenAPI specification for Amged Sayed's developer metadata and portfolio services.",
+    "version": "v1.0.0"
+  },
+  "servers": [
+    {
+      "url": "https://am8ed.site"
+    }
+  ],
+  "paths": {
+    "/llms.txt": {
+      "get": {
+        "summary": "Get LLM summary descriptor",
+        "operationId": "getLLMInfo",
+        "responses": {
+          "200": {
+            "description": "Markdown formatted summary"
+          }
+        }
+      }
+    },
+    "/llms-full.txt": {
+      "get": {
+        "summary": "Get full LLM documentation",
+        "operationId": "getFullLLMInfo",
+        "responses": {
+          "200": {
+            "description": "Complete markdown developer specification"
+          }
+        }
+      }
+    }
+  }
+}

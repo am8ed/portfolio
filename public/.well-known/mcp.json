@@ -1,0 +1,15 @@
+{
+  "schema_version": "v1",
+  "name_for_human": "Amged Sayed Portfolio & Developer Profile",
+  "name_for_model": "amged_sayed_portfolio",
+  "description_for_human": "Model Context Protocol (MCP) server descriptor for Amged Sayed - Full-Stack Developer & Cloud Specialist.",
+  "description_for_model": "Descriptor for AI agents seeking information on Amged Sayed, skills, projects, and contact points.",
+  "auth": { "type": "none" },
+  "api": {
+    "type": "openapi",
+    "url": "https://am8ed.site/.well-known/openapi.json"
+  },
+  "logo_url": "https://am8ed.site/favicon.svg",
+  "contact_email": "amgedsayed2001@gmail.com",
+  "legal_info_url": "https://am8ed.site"
+}

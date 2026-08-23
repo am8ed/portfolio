@@ -1,0 +1,10 @@
+{
+  "name": "Amged Sayed Agent Descriptor",
+  "description": "Agent specification for AI crawlers indexing Amged Sayed's software engineering portfolio.",
+  "url": "https://am8ed.site",
+  "llms": "https://am8ed.site/llms.txt",
+  "llms_full": "https://am8ed.site/llms-full.txt",
+  "mcp": "https://am8ed.site/.well-known/mcp.json",
+  "skills": "https://am8ed.site/.well-known/skills.json",
+  "openapi": "https://am8ed.site/.well-known/openapi.json"
+}
