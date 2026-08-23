@@ -9,6 +9,8 @@
   "agent_auth": {
     "register_uri": "https://am8ed.site/auth.md",
     "supported_identity_types": ["agent", "user"],
-    "credential_types": ["bearer_token"]
+    "credential_types": ["bearer_token", "none"],
+    "claim_uri": "https://am8ed.site/auth.md#agent-registration",
+    "revocation_uri": "https://am8ed.site/auth.md#revocation"
   }
 }
