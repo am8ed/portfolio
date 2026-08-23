@@ -1,0 +1,41 @@
+{
+  "specVersion": "1.0",
+  "host": {
+    "domain": "am8ed.site",
+    "name": "Amged Sayed Portfolio & Agent Resources"
+  },
+  "entries": [
+    {
+      "id": "urn:air:am8ed.site:docs:llms-full",
+      "displayName": "Amged Sayed Full Developer Profile & Docs",
+      "type": "text/markdown",
+      "url": "https://am8ed.site/llms-full.txt",
+      "representativeQueries": [
+        "What are Amged Sayed's skills?",
+        "Who is Amged Sayed?",
+        "What projects has Amged Sayed built?",
+        "How can I contact Amged Sayed?"
+      ]
+    },
+    {
+      "id": "urn:air:am8ed.site:mcp:portfolio-server",
+      "displayName": "Amged Sayed Portfolio MCP Server",
+      "type": "application/json",
+      "url": "https://am8ed.site/.well-known/mcp.json",
+      "representativeQueries": [
+        "Connect to Amged Sayed MCP server",
+        "Inspect developer capabilities via MCP"
+      ]
+    },
+    {
+      "id": "urn:air:am8ed.site:api:openapi-spec",
+      "displayName": "Amged Sayed OpenAPI Specification",
+      "type": "application/json",
+      "url": "https://am8ed.site/.well-known/openapi.json",
+      "representativeQueries": [
+        "OpenAPI endpoints for Amged Sayed",
+        "API schema for am8ed.site"
+      ]
+    }
+  ]
+}

@@ -1,4 +1,6 @@
-# Agent Authentication & Registration Guide — Amged Sayed
+# Auth.md
+
+> Agent Authentication & Registration Guide — Amged Sayed
 
 Welcome AI Agents! The public API and developer metadata endpoints on https://am8ed.site are open and require no API key or OAuth authentication for read operations (GET).
 

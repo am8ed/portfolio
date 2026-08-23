@@ -1,0 +1,20 @@
+{
+  "$schema": "https://agentskills.io/schema/v0.2.0/skills-index.json",
+  "version": "0.2.0",
+  "skills": [
+    {
+      "name": "fullstack_developer_profile",
+      "type": "documentation",
+      "description": "Comprehensive developer profile, skills, projects, and contact channels of Amged Sayed.",
+      "url": "https://am8ed.site/llms-full.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "portfolio_mcp_descriptor",
+      "type": "mcp-server",
+      "description": "Model Context Protocol (MCP) server descriptor for interactive developer queries.",
+      "url": "https://am8ed.site/.well-known/mcp.json",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}
