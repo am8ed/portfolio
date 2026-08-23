@@ -68,6 +68,10 @@
       "destination": "/.well-known/api-catalog.json"
     },
     {
+      "source": "/.well-known/http-message-signatures-directory",
+      "destination": "/.well-known/http-message-signatures-directory.json"
+    },
+    {
       "source": "/.well-known/openid-configuration",
       "destination": "/.well-known/openid-configuration.json"
     },
