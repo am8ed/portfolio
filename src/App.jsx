@@ -25,7 +25,10 @@ import {
   Search,
   Send,
   Brain,
-  Languages
+  Languages,
+  ShieldCheck,
+  Zap,
+  ArrowRight
 } from 'lucide-react';
 
 const LinkedinIcon = ({ className = "w-5 h-5" }) => (
@@ -45,16 +48,42 @@ function App() {
     const saved = localStorage.getItem('theme');
     return saved ? saved === 'dark' : true;
   });
-  const [lang, setLang] = useState('en'); // 'en' | 'ar'
+  const [lang, setLang] = useState('en');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeFilter, setActiveFilter] = useState('all');
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [showBackToTop, setShowBackToTop] = useState(false);
 
-  // Contact form state
-  const [formData, setFormData] = useState({ name: '', email: '', subject: '', message: '' });
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [formSubmitted, setFormSubmitted] = useState(false);
+  // Path-based Client Router State
+  const [currentPath, setCurrentPath] = useState(() => {
+    // Handle GitHub Pages SPA redirect
+    const redirect = sessionStorage.getItem('redirect');
+    if (redirect) {
+      sessionStorage.removeItem('redirect');
+      try {
+        const url = new URL(redirect);
+        return url.pathname;
+      } catch (e) {
+        return window.location.pathname;
+      }
+    }
+    return window.location.pathname;
+  });
+
+  const navigate = (path) => {
+    window.history.pushState({}, '', path);
+    setCurrentPath(path);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    setMobileMenuOpen(false);
+  };
+
+  useEffect(() => {
+    const handlePopState = () => {
+      setCurrentPath(window.location.pathname);
+    };
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
 
   useEffect(() => {
     localStorage.setItem('theme', darkMode ? 'dark' : 'light');
@@ -68,14 +97,42 @@ function App() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  // Dynamic Document Title based on Route
+  useEffect(() => {
+    if (currentPath === '/about') {
+      document.title = 'About Amged Sayed | Background, Philosophy & Psychology';
+    } else if (currentPath === '/projects') {
+      document.title = 'Featured Projects & Engineering Work | Amged Sayed';
+    } else if (currentPath === '/projects/3atlan') {
+      document.title = '3atlan Case Study — Roadside Emergency Assistance | Amged Sayed';
+    } else if (currentPath === '/projects/wa-sender') {
+      document.title = 'WA-Sender Case Study — WhatsApp Automation Engine | Amged Sayed';
+    } else if (currentPath === '/projects/shamtours') {
+      document.title = 'Sham Tours Case Study — Travel & Umrah Platform | Amged Sayed';
+    } else if (currentPath === '/services') {
+      document.title = 'Engineering & Marketing Services | Amged Sayed';
+    } else if (currentPath === '/web-development') {
+      document.title = 'Full-Stack Web Development Services in Egypt | React, Node.js & GCP';
+    } else if (currentPath === '/digital-marketing') {
+      document.title = 'Digital Marketing & Growth Strategy in Egypt | Code & Psychology';
+    } else if (currentPath === '/insights') {
+      document.title = 'Technical Insights & Consumer Psychology Articles | Amged Sayed';
+    } else if (currentPath === '/contact') {
+      document.title = 'Contact Amged Sayed | Full-Stack Developer in Egypt';
+    } else {
+      document.title = 'Amged Sayed | Full-Stack Developer & Digital Marketing Expert in Egypt';
+    }
+  }, [currentPath]);
+
+  // Contact form state
+  const [formData, setFormData] = useState({ name: '', email: '', subject: '', message: '' });
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [formSubmitted, setFormSubmitted] = useState(false);
+
   const handleCopyEmail = () => {
     navigator.clipboard.writeText('amgd.sayed@gmail.com');
     setCopiedEmail(true);
     setTimeout(() => setCopiedEmail(false), 2500);
-  };
-
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const handleFormSubmit = (e) => {
@@ -83,7 +140,6 @@ function App() {
     if (!formData.name || !formData.email || !formData.message) return;
     setIsSubmitting(true);
 
-    // Simulate direct instant submission
     setTimeout(() => {
       setIsSubmitting(false);
       setFormSubmitted(true);
@@ -95,6 +151,7 @@ function App() {
   const projects = [
     {
       id: 'shamtours',
+      slug: '/projects/shamtours',
       title: lang === 'en' ? 'Sham Tours Travel & Umrah Platform' : 'منصة شام تورز للسياحة ورحلات العمرة',
       category: 'web',
       description: lang === 'en'
@@ -108,6 +165,7 @@ function App() {
     },
     {
       id: '3atlan',
+      slug: '/projects/3atlan',
       title: lang === 'en' ? '3atlan Roadside Assistance Platform' : 'منصة عطلان لخدمات الإنقاذ والمساعدة على الطريق',
       category: 'web',
       description: lang === 'en'
@@ -121,6 +179,7 @@ function App() {
     },
     {
       id: 'wa-sender',
+      slug: '/projects/wa-sender',
       title: lang === 'en' ? 'WhatsApp Automation & Bulk Sender' : 'أداة الإرسال التلقائي للواتساب',
       category: 'web',
       description: lang === 'en'
@@ -177,47 +236,6 @@ function App() {
       tags: ['GCP Compute Engine', 'Linux/Ubuntu', 'SSH Tunnels', 'ADB', 'scrcpy'],
       icon: <Server className="w-6 h-6 text-indigo-400" />,
       featured: true,
-    },
-    {
-      id: 'recon',
-      title: lang === 'en' ? 'Security Reconnaissance Script' : 'سكربت الفحص الأمني واستكشاف النطاقات',
-      category: 'marketing',
-      description: lang === 'en'
-        ? 'Developed an automated CLI tool (recon.sh) to streamline domain discovery and security auditing using Subfinder, Assetfinder, and httpx in Kali Linux environments.'
-        : 'سكربت أوتوماتيكي (recon.sh) لاستكشاف النطاقات وفحص الثغرات الأمنية باستخدام Subfinder و Assetfinder ببيئة Kali Linux.',
-      tags: ['Bash Scripting', 'Kali Linux', 'Automation', 'Security Audit'],
-      icon: <Terminal className="w-6 h-6 text-emerald-400" />,
-      featured: false,
-    },
-  ];
-
-  const caseStudies = [
-    {
-      title: lang === 'en' ? 'Psychology-Driven Travel Conversion' : 'زيادة التحويلات عبر سيكولوجية المستخدم في السياحة',
-      client: 'Fursat Safar',
-      impact: lang === 'en' ? '+35% Lead Conversion' : '+35% نسبة التحويل والحجوزات',
-      description: lang === 'en'
-        ? 'Applied cognitive friction reduction principles to the booking funnel. Streamlined CTA placements and visual hierarchy based on decision-making psychology.'
-        : 'تطبيق مبادئ تقليل الاحتكاك الإدراكي لرحلة حجز العميل. ترتيب الأزرار والتسلسل البصري بناءً على سيكولوجية اتخاذ القرار.',
-      tags: ['UX Psychology', 'React.js', 'Conversion Optimization']
-    },
-    {
-      title: lang === 'en' ? 'Resilient Automation & Anti-Detection' : 'أتمتة آمنة عالية الاعتمادية ومقاومة للحظر',
-      client: 'Wa-Sender Engine',
-      impact: lang === 'en' ? '99.8% Message Delivery' : '99.8% نسبة وصول الرسائل',
-      description: lang === 'en'
-        ? 'Engineered a human-mimicking dispatch queue with randomized intervals and exponential backoff to handle high-volume business communications safely.'
-        : 'بناء نظام طوابير ذكي يحاكي السلوك البشري بفواصل زمنية عشوائية وتراجع أسي لضمان إرسال إشعارات الأعمال بأمان ودون حظر.',
-      tags: ['TypeScript', 'Queue Systems', 'Behavioral Logic']
-    },
-    {
-      title: lang === 'en' ? 'Zero-Trust VPS Architecture' : 'معمارية سيرفرات صفرية الثقة على GCP',
-      client: 'Cloud Streaming Node',
-      impact: lang === 'en' ? '100% Secure Tunneling' : '100% تشفير وأمان عالي',
-      description: lang === 'en'
-        ? 'Configured key-only SSH authentication, custom firewall policies, and encrypted WebSocket forwarding for cloud-hosted Android instances.'
-        : 'تهيئة جدران الحماية المفصلة وتشفير أنفاق SSH المقتصرة على المفاتيح الخاصة لإدارة وبث بيئات الأندرويد السحابية.',
-      tags: ['GCP', 'Linux Hardening', 'ADB Security']
     }
   ];
 
@@ -249,30 +267,28 @@ function App() {
       <nav className={`fixed top-0 inset-x-0 z-40 transition-all duration-300 ${darkMode ? 'glass-panel border-b border-gray-800/60' : 'bg-white/80 backdrop-blur-md border-b border-slate-200 shadow-sm'}`}>
         <div className="max-w-7xl mx-auto px-6 h-20 flex justify-between items-center">
           
-          {/* Logo */}
-          <a href="#" className="flex items-center gap-2 text-xl font-extrabold tracking-tight group">
+          {/* Logo / Brand */}
+          <button onClick={() => navigate('/')} className="flex items-center gap-2 text-xl font-extrabold tracking-tight group text-left rtl:text-right">
             <span className="w-9 h-9 rounded-xl bg-gradient-to-tr from-blue-600 to-cyan-400 flex items-center justify-center text-white shadow-lg shadow-blue-500/25 group-hover:scale-105 transition-transform font-bold text-sm">
               AS
             </span>
             <span className="bg-gradient-to-r from-blue-500 via-cyan-400 to-blue-400 bg-clip-text text-transparent">
               {lang === 'en' ? 'Amged Sayed' : 'أمجد سيد'}
             </span>
-          </a>
+          </button>
 
-          {/* Desktop Nav Items */}
-          <div className="hidden md:flex items-center space-x-8 rtl:space-x-reverse text-sm font-semibold">
-            <a href="#about" className="hover:text-blue-500 transition-colors">{lang === 'en' ? 'About' : 'عن المطور'}</a>
-            <a href="#experience" className="hover:text-blue-500 transition-colors">{lang === 'en' ? 'Experience' : 'الخبرات'}</a>
-            <a href="#projects" className="hover:text-blue-500 transition-colors">{lang === 'en' ? 'Projects' : 'المشاريع'}</a>
-            <a href="#case-studies" className="hover:text-blue-500 transition-colors">{lang === 'en' ? 'Case Studies' : 'دراسات الحالة'}</a>
-            <a href="#skills" className="hover:text-blue-500 transition-colors">{lang === 'en' ? 'Skills' : 'المهارات'}</a>
-            <a href="#contact" className="hover:text-blue-500 transition-colors">{lang === 'en' ? 'Contact' : 'تواصل معي'}</a>
+          {/* Desktop Nav Links */}
+          <div className="hidden md:flex items-center space-x-6 rtl:space-x-reverse text-sm font-semibold">
+            <button onClick={() => navigate('/')} className={`hover:text-blue-500 transition-colors ${currentPath === '/' ? 'text-blue-500 font-bold' : ''}`}>{lang === 'en' ? 'Home' : 'الرئيسية'}</button>
+            <button onClick={() => navigate('/about')} className={`hover:text-blue-500 transition-colors ${currentPath === '/about' ? 'text-blue-500 font-bold' : ''}`}>{lang === 'en' ? 'About' : 'عن المطور'}</button>
+            <button onClick={() => navigate('/projects')} className={`hover:text-blue-500 transition-colors ${currentPath.startsWith('/projects') ? 'text-blue-500 font-bold' : ''}`}>{lang === 'en' ? 'Projects' : 'المشاريع'}</button>
+            <button onClick={() => navigate('/services')} className={`hover:text-blue-500 transition-colors ${currentPath === '/services' || currentPath === '/web-development' || currentPath === '/digital-marketing' ? 'text-blue-500 font-bold' : ''}`}>{lang === 'en' ? 'Services' : 'الخدمات'}</button>
+            <button onClick={() => navigate('/insights')} className={`hover:text-blue-500 transition-colors ${currentPath === '/insights' ? 'text-blue-500 font-bold' : ''}`}>{lang === 'en' ? 'Insights' : 'المقالات'}</button>
+            <button onClick={() => navigate('/contact')} className={`hover:text-blue-500 transition-colors ${currentPath === '/contact' ? 'text-blue-500 font-bold' : ''}`}>{lang === 'en' ? 'Contact' : 'تواصل معي'}</button>
           </div>
 
           {/* Controls */}
           <div className="flex items-center gap-3">
-            
-            {/* Language Switcher */}
             <button
               onClick={() => setLang(lang === 'en' ? 'ar' : 'en')}
               className={`flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold border transition-all duration-300 ${darkMode ? 'bg-gray-900 border-gray-800 text-gray-200 hover:bg-gray-800' : 'bg-slate-100 border-slate-200 text-slate-700 hover:bg-slate-200'}`}
@@ -282,7 +298,6 @@ function App() {
               <span>{lang === 'en' ? 'العربية' : 'English'}</span>
             </button>
 
-            {/* Theme Toggle */}
             <button
               onClick={() => setDarkMode(!darkMode)}
               className={`p-2.5 rounded-xl border transition-all duration-300 ${darkMode ? 'bg-gray-900 border-gray-800 text-amber-400 hover:bg-gray-800' : 'bg-slate-100 border-slate-200 text-slate-700 hover:bg-slate-200'}`}
@@ -291,19 +306,18 @@ function App() {
               {darkMode ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
             </button>
 
-            <a
-              href="#contact"
+            <button
+              onClick={() => navigate('/contact')}
               className="hidden sm:inline-flex items-center gap-2 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white px-5 py-2.5 rounded-xl font-semibold text-sm shadow-lg shadow-blue-500/20 transition-all hover:scale-105"
             >
               <Sparkles className="w-4 h-4" />
               {lang === 'en' ? "Let's Talk" : 'تحدث معي'}
-            </a>
+            </button>
 
-            {/* Mobile Menu Button */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className="md:hidden p-2 rounded-xl text-gray-400 hover:text-white"
-              aria-label={lang === 'en' ? 'Toggle Navigation Menu' : 'فتح أو إغلاق القائمة الجانبية'}
+              aria-label="Toggle Navigation Menu"
             >
               {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
@@ -314,695 +328,668 @@ function App() {
         {mobileMenuOpen && (
           <div className={`md:hidden px-6 pt-4 pb-6 border-b ${darkMode ? 'bg-gray-950/95 border-gray-800' : 'bg-white/95 border-slate-200'}`}>
             <div className="flex flex-col space-y-4 font-semibold text-base">
-              <a href="#about" onClick={() => setMobileMenuOpen(false)} className="hover:text-blue-500">{lang === 'en' ? 'About' : 'عن المطور'}</a>
-              <a href="#experience" onClick={() => setMobileMenuOpen(false)} className="hover:text-blue-500">{lang === 'en' ? 'Experience' : 'الخبرات'}</a>
-              <a href="#projects" onClick={() => setMobileMenuOpen(false)} className="hover:text-blue-500">{lang === 'en' ? 'Projects' : 'المشاريع'}</a>
-              <a href="#case-studies" onClick={() => setMobileMenuOpen(false)} className="hover:text-blue-500">{lang === 'en' ? 'Case Studies' : 'دراسات الحالة'}</a>
-              <a href="#skills" onClick={() => setMobileMenuOpen(false)} className="hover:text-blue-500">{lang === 'en' ? 'Skills' : 'المهارات'}</a>
-              <a href="#contact" onClick={() => setMobileMenuOpen(false)} className="hover:text-blue-500">{lang === 'en' ? 'Contact' : 'تواصل معي'}</a>
+              <button onClick={() => navigate('/')} className="text-left rtl:text-right hover:text-blue-500">{lang === 'en' ? 'Home' : 'الرئيسية'}</button>
+              <button onClick={() => navigate('/about')} className="text-left rtl:text-right hover:text-blue-500">{lang === 'en' ? 'About' : 'عن المطور'}</button>
+              <button onClick={() => navigate('/projects')} className="text-left rtl:text-right hover:text-blue-500">{lang === 'en' ? 'Projects' : 'المشاريع'}</button>
+              <button onClick={() => navigate('/web-development')} className="text-left rtl:text-right hover:text-blue-500">{lang === 'en' ? 'Web Development' : 'تطوير الويب'}</button>
+              <button onClick={() => navigate('/digital-marketing')} className="text-left rtl:text-right hover:text-blue-500">{lang === 'en' ? 'Digital Marketing' : 'التسويق الرقمي'}</button>
+              <button onClick={() => navigate('/insights')} className="text-left rtl:text-right hover:text-blue-500">{lang === 'en' ? 'Insights & Articles' : 'المقالات والتحليلات'}</button>
+              <button onClick={() => navigate('/contact')} className="text-left rtl:text-right hover:text-blue-500">{lang === 'en' ? 'Contact' : 'تواصل معي'}</button>
             </div>
           </div>
         )}
       </nav>
 
       {/* Main Content Landmark */}
-      <main className="relative z-10">
-
-      {/* Hero Section */}
-      <section className="relative pt-36 pb-20 px-6 max-w-7xl mx-auto flex flex-col items-center text-center z-10">
+      <main className="relative z-10 pt-28 pb-16">
         
-        {/* Profile Avatar Frame */}
-        <div className="relative mb-8 group">
-          <div className="absolute -inset-2 rounded-full bg-gradient-to-r from-blue-600 via-cyan-400 to-indigo-600 blur-lg opacity-75 group-hover:opacity-100 transition duration-500 group-hover:scale-105 animate-pulse" />
-          <div className={`relative w-36 h-36 sm:w-44 sm:h-44 rounded-full p-1.5 border-2 border-cyan-400/50 shadow-2xl shadow-blue-500/30 ${darkMode ? 'bg-gray-950' : 'bg-white'}`}>
-            <div className="w-full h-full rounded-full overflow-hidden bg-gradient-to-b from-blue-900/40 to-gray-900">
-              <picture>
-                <source srcSet="/amged-sayed-opt.webp" type="image/webp" />
-                <img
-                  src="/amged-sayed-opt.webp"
-                  alt="Amged Sayed - Full-Stack Web Developer & Digital Marketer"
-                  width="176"
-                  height="176"
-                  loading="eager"
-                  decoding="async"
-                  fetchPriority="high"
-                  className="w-full h-full object-cover object-top transform group-hover:scale-105 transition duration-500 drop-shadow-md"
-                />
-              </picture>
-            </div>
-          </div>
-          {/* Status Online Dot */}
-          <span className="absolute bottom-2 right-3 flex h-5 w-5">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-            <span className="relative inline-flex rounded-full h-5 w-5 bg-emerald-500 border-2 border-gray-950" title="Available for Work"></span>
-          </span>
-        </div>
-
-        {/* Status Badge */}
-        <div className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold mb-8 border backdrop-blur-md ${darkMode ? 'bg-blue-950/50 border-blue-800/50 text-blue-300' : 'bg-blue-50 border-blue-200 text-blue-700'}`}>
-          <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-          <span>{lang === 'en' ? 'Full-Stack Web Dev + Infrastructure & Marketing Specialist' : 'مطور فول ستاك + مهندس بنية تحتية ومسوق رقمي'}</span>
-        </div>
-
-        {/* Headline */}
-        <h1 className="text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight mb-6 max-w-4xl leading-tight">
-          {lang === 'en' ? (
-            <>
-              Crafting Digital Systems Driven by{' '}
-              <span className="bg-gradient-to-r from-blue-500 via-cyan-400 to-indigo-400 bg-clip-text text-transparent">
-                Code & Consumer Psychology
-              </span>
-            </>
-          ) : (
-            <>
-              بناء أنظمة رقمية متكاملة تدمج{' '}
-              <span className="bg-gradient-to-r from-blue-500 via-cyan-400 to-indigo-400 bg-clip-text text-transparent">
-                الكود مع سيكولوجية المستهلك
-              </span>
-            </>
-          )}
-        </h1>
-
-        {/* Subtitle */}
-        <p className={`text-lg sm:text-xl max-w-3xl mb-10 leading-relaxed ${darkMode ? 'text-gray-300' : 'text-slate-600'}`}>
-          {lang === 'en'
-            ? 'I bridge technical architecture with human behavior. Combining React, Node.js, and PostgreSQL development with Linux sysadmin (GCP/Docker) and data-driven marketing strategies to build scalable, converting web experiences.'
-            : 'أربط المعمارية البرمجية بسلوك المستخدم البشري. أجمع بين تطوير React و Node.js و PostgreSQL، وإدارة خوادم Linux و GCP و Docker، مع استراتيجيات التسويق لتحقيق أقصى معدلات نجاح وتفاعل.'}
-        </p>
-
-        {/* CTAs */}
-        <div className="flex flex-wrap justify-center gap-4 mb-16">
-          <a
-            href="#projects"
-            className="flex items-center gap-2 bg-blue-600 hover:bg-blue-500 text-white px-7 py-3.5 rounded-xl font-bold transition shadow-xl shadow-blue-600/30 hover:scale-105"
-          >
-            <Briefcase className="w-5 h-5" />
-            {lang === 'en' ? 'Explore Projects' : 'استكشف المشاريع'}
-          </a>
-          <a
-            href="/CV.pdf"
-            download="Amged_Sayed_CV.pdf"
-            className={`flex items-center gap-2 px-7 py-3.5 rounded-xl font-bold border transition shadow-sm hover:scale-105 ${darkMode ? 'bg-gray-900 border-gray-700 text-gray-200 hover:bg-gray-800' : 'bg-white border-slate-300 text-slate-800 hover:bg-slate-100'}`}
-          >
-            <FileText className="w-5 h-5 text-blue-500" />
-            {lang === 'en' ? 'Download Resume' : 'تحميل السيرة الذاتية'}
-          </a>
-          <button
-            onClick={handleCopyEmail}
-            className={`flex items-center gap-2 px-5 py-3.5 rounded-xl font-bold border transition ${darkMode ? 'bg-gray-900/60 border-gray-800 text-gray-300 hover:border-gray-700' : 'bg-slate-100 border-slate-200 text-slate-700 hover:bg-slate-200'}`}
-          >
-            {copiedEmail ? <Check className="w-5 h-5 text-emerald-400" /> : <Copy className="w-5 h-5 text-gray-400" />}
-            <span>{copiedEmail ? (lang === 'en' ? 'Copied!' : 'تم النسخ!') : (lang === 'en' ? 'Copy Email' : 'نسخ البريد')}</span>
-          </button>
-        </div>
-
-        {/* Quick Highlights Grid */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 w-full max-w-4xl text-left rtl:text-right">
-          <div className={`p-5 rounded-2xl border transition-all ${darkMode ? 'glass-card border-gray-800/80 hover:border-blue-500/50' : 'bg-white border-slate-200 shadow-sm hover:border-blue-400'}`}>
-            <Code className="w-7 h-7 text-blue-500 mb-3" />
-            <div className="font-bold text-base mb-1">{lang === 'en' ? 'Full-Stack Dev' : 'تطوير الفول ستاك'}</div>
-            <p className={`text-xs ${darkMode ? 'text-gray-300' : 'text-slate-600'}`}>React, Node.js, PostgreSQL</p>
-          </div>
-
-          <div className={`p-5 rounded-2xl border transition-all ${darkMode ? 'glass-card border-gray-800/80 hover:border-indigo-500/50' : 'bg-white border-slate-200 shadow-sm hover:border-indigo-400'}`}>
-            <Server className="w-7 h-7 text-indigo-500 mb-3" />
-            <div className="font-bold text-base mb-1">{lang === 'en' ? 'Cloud & Sysadmin' : 'السيرفرات والسحابية'}</div>
-            <p className={`text-xs ${darkMode ? 'text-gray-300' : 'text-slate-600'}`}>GCP, Docker, Linux/SSH</p>
-          </div>
-
-          <div className={`p-5 rounded-2xl border transition-all ${darkMode ? 'glass-card border-gray-800/80 hover:border-cyan-500/50' : 'bg-white border-slate-200 shadow-sm hover:border-cyan-400'}`}>
-            <Globe className="w-7 h-7 text-cyan-500 mb-3" />
-            <div className="font-bold text-base mb-1">{lang === 'en' ? 'Digital Marketing' : 'التسويق الرقمي'}</div>
-            <p className={`text-xs ${darkMode ? 'text-gray-300' : 'text-slate-600'}`}>SEO, Meta Ads, Photoshop</p>
-          </div>
-
-          <div className={`p-5 rounded-2xl border transition-all ${darkMode ? 'glass-card border-gray-800/80 hover:border-emerald-500/50' : 'bg-white border-slate-200 shadow-sm hover:border-emerald-400'}`}>
-            <GraduationCap className="w-7 h-7 text-emerald-500 mb-3" />
-            <div className="font-bold text-base mb-1">{lang === 'en' ? 'Psychology B.A.' : 'بكالوريوس علم النفس'}</div>
-            <p className={`text-xs ${darkMode ? 'text-gray-300' : 'text-slate-600'}`}>User Behavior & Strategy</p>
-          </div>
-        </div>
-
-      </section>
-
-      {/* Live Animated Metrics & Stats Counter */}
-      <section className="py-10 px-6 max-w-6xl mx-auto z-10 relative">
-        <div className={`p-8 rounded-3xl border grid grid-cols-2 md:grid-cols-4 gap-8 text-center ${darkMode ? 'glass-panel border-gray-800/80' : 'bg-white border-slate-200 shadow-md'}`}>
+        {/* ROUTE 1: HOME PAGE (/) */}
+        {currentPath === '/' && (
           <div>
-            <div className="text-3xl sm:text-4xl font-extrabold bg-gradient-to-r from-blue-500 to-cyan-400 bg-clip-text text-transparent">15+</div>
-            <p className={`text-xs font-semibold mt-2 ${darkMode ? 'text-gray-400' : 'text-slate-600'}`}>{lang === 'en' ? 'Deployed Projects' : 'مشاريع منفذة ومرفوعة'}</p>
-          </div>
-          <div>
-            <div className="text-3xl sm:text-4xl font-extrabold bg-gradient-to-r from-emerald-400 to-cyan-400 bg-clip-text text-transparent">99.9%</div>
-            <p className={`text-xs font-semibold mt-2 ${darkMode ? 'text-gray-400' : 'text-slate-600'}`}>{lang === 'en' ? 'VPS Server Uptime' : 'استقرار واستمرارية الخوادم'}</p>
-          </div>
-          <div>
-            <div className="text-3xl sm:text-4xl font-extrabold bg-gradient-to-r from-indigo-400 to-blue-500 bg-clip-text text-transparent">Level 5</div>
-            <p className={`text-xs font-semibold mt-2 ${darkMode ? 'text-gray-400' : 'text-slate-600'}`}>{lang === 'en' ? 'Google Local Guide' : 'مرشد محلي في جوجل'}</p>
-          </div>
-          <div>
-            <div className="text-3xl sm:text-4xl font-extrabold bg-gradient-to-r from-cyan-400 to-emerald-400 bg-clip-text text-transparent">100%</div>
-            <p className={`text-xs font-semibold mt-2 ${darkMode ? 'text-gray-400' : 'text-slate-600'}`}>{lang === 'en' ? 'Code Quality Score' : 'جودة وكفاءة الكود'}</p>
-          </div>
-        </div>
-      </section>
-
-      {/* About & Philosophy */}
-      <section id="about" className="py-20 px-6 max-w-6xl mx-auto z-10 relative">
-        <div className={`p-8 sm:p-12 rounded-3xl border ${darkMode ? 'glass-panel border-gray-800' : 'bg-white border-slate-200 shadow-md'}`}>
-          <div className="flex items-center gap-3 mb-6">
-            <Cpu className="w-8 h-8 text-blue-500" />
-            <h2 className="text-3xl font-bold">{lang === 'en' ? 'Background & Philosophy' : 'الخلفية ورؤية العمل'}</h2>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 text-base leading-relaxed">
-            <div className="space-y-4">
-              <p className={darkMode ? 'text-gray-300' : 'text-slate-600'}>
-                {lang === 'en'
-                  ? 'Graduating with a degree in Psychology from Ain Shams University, I approach software engineering and marketing from a unique human-centric lens. Understanding cognitive pathways and user motivation allows me to build intuitive user experiences that perform.'
-                  : 'خريج بكالوريوس علم النفس من جامعة عين شمس، أتعامل مع الهندسة البرمجية والتسويق من منظور إنساني فريد. فهم المسارات الإدراكية ودوافع المستخدم يسمح لي ببناء تجارب واجهة مستخدم بديهية تحقق أفضل النتائج.'}
-              </p>
-              <p className={darkMode ? 'text-gray-300' : 'text-slate-600'}>
-                {lang === 'en'
-                  ? 'Beyond writing clean React components and robust Node.js backend services, I configure the server environments they run on — hardening Linux OS nodes, deploying containerized workflows, and optimizing database performance.'
-                  : 'بجانب كتابة مكونات React نظيفة وخدمات خلفية قوية بـ Node.js، أقوم بتهيئة السيرفرات التي تعمل عليها: تشديد حماية أنظمة Linux، تشغيل بيئات Docker الحاوية، وتحسين قواعد البيانات.'}
-              </p>
-            </div>
-
-            <div className="space-y-4">
-              <div className={`p-5 rounded-2xl border ${darkMode ? 'bg-gray-900/60 border-gray-800' : 'bg-slate-50 border-slate-200'}`}>
-                <h3 className="font-bold text-blue-400 mb-2 flex items-center gap-2">
-                  <ChevronRight className="w-4 h-4 rtl:rotate-180" /> {lang === 'en' ? 'Technical Infrastructure Passion' : 'الشغف بالبنية التحتية للخوادم'}
-                </h3>
-                <p className={`text-sm ${darkMode ? 'text-gray-400' : 'text-slate-600'}`}>
-                  {lang === 'en'
-                    ? 'Configuring and hardening Linux VPS environments on Google Cloud Platform, setting up ADB remote streams, and crafting automated Bash CLI scripts.'
-                    : 'إدارة وتأمين سيرفرات Linux VPS على GCP، إعداد بث أجهزة الأندرويد عن بُعد، وتطوير السكربتات التلقائية لسطر الأوامر.'}
-                </p>
-              </div>
-
-              <div className={`p-5 rounded-2xl border ${darkMode ? 'bg-gray-900/60 border-gray-800' : 'bg-slate-50 border-slate-200'}`}>
-                <h3 className="font-bold text-cyan-400 mb-2 flex items-center gap-2">
-                  <ChevronRight className="w-4 h-4 rtl:rotate-180" /> {lang === 'en' ? 'Growth & Marketing Mindset' : 'عقلية النمو والتسويق الرقمي'}
-                </h3>
-                <p className={`text-sm ${darkMode ? 'text-gray-400' : 'text-slate-600'}`}>
-                  {lang === 'en'
-                    ? 'Creating content strategies, Meta ad campaigns, and SEO tactics designed to convert technical capabilities into measurable business growth.'
-                    : 'صياغة استراتيجيات المحتوى، الحملات الإعلانية على Meta، وتكتيكات الـ SEO المصممة لتحويل القدرات البرمجية لنقاط نمو قياسية.'}
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Experience Timeline */}
-      <section id="experience" className="py-20 px-6 max-w-5xl mx-auto z-10 relative">
-        <div className="text-center mb-16">
-          <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight mb-4">{lang === 'en' ? 'Professional Journey' : 'المسار المهني والخبرات'}</h2>
-          <p className={`text-base ${darkMode ? 'text-gray-400' : 'text-slate-600'}`}>{lang === 'en' ? 'Full-stack engineering, cloud sysadmin, and strategic marketing.' : 'التطوير البرمجي، إدارة السيرفرات والتسويق الاستراتيجي.'}</p>
-        </div>
-
-        <div className="space-y-8 relative before:absolute before:inset-0 before:left-4 md:before:left-1/2 before:w-0.5 before:bg-gradient-to-b before:from-blue-600 before:via-cyan-500 before:to-indigo-600">
-          
-          {/* Experience Item 1 */}
-          <div className="relative flex flex-col md:flex-row items-center justify-between group">
-            <div className="flex items-center justify-center w-9 h-9 rounded-full bg-blue-600 text-white font-bold shadow-lg shadow-blue-500/40 shrink-0 z-10 mb-4 md:mb-0 md:order-1">
-              1
-            </div>
-
-            <div className={`w-full md:w-[45%] p-6 rounded-3xl border transition-all ${darkMode ? 'glass-card border-gray-800 group-hover:border-blue-500/50' : 'bg-white border-slate-200 shadow-sm group-hover:border-blue-400'}`}>
-              <span className="text-xs font-bold text-blue-500 uppercase tracking-wider">{lang === 'en' ? 'Full-Stack & Marketing Lead' : 'قائد التطوير والتسويق الرقمي'}</span>
-              <h3 className="text-xl font-extrabold mt-1">{lang === 'en' ? 'Fursat Safar Platform' : 'منصة فرصة سفر'}</h3>
-              <p className="text-xs font-semibold text-gray-400 mb-3">2023 - {lang === 'en' ? 'Present' : 'الحاضر'}</p>
-              <p className={`text-sm leading-relaxed ${darkMode ? 'text-gray-300' : 'text-slate-600'}`}>
-                {lang === 'en'
-                  ? 'Designed, deployed, and managed the complete digital ecosystem for fursatsafar.com. Built React components, custom API endpoints, and optimized SEO landing pages.'
-                  : 'تصميم وتنفيذ المنصة الرقمية لفرصة سفر. تطوير واجهات React، وإنشاء خدمات REST API، وتحسين محركات البحث SEO.'}
-              </p>
-            </div>
-          </div>
-
-          {/* Experience Item 2 */}
-          <div className="relative flex flex-col md:flex-row items-center justify-between group">
-            <div className="flex items-center justify-center w-9 h-9 rounded-full bg-cyan-500 text-white font-bold shadow-lg shadow-cyan-500/40 shrink-0 z-10 mb-4 md:mb-0 md:order-1">
-              2
-            </div>
-
-            <div className={`w-full md:w-[45%] p-6 rounded-3xl border transition-all md:ml-auto ${darkMode ? 'glass-card border-gray-800 group-hover:border-cyan-500/50' : 'bg-white border-slate-200 shadow-sm group-hover:border-cyan-400'}`}>
-              <span className="text-xs font-bold text-cyan-500 uppercase tracking-wider">{lang === 'en' ? 'Automation & Systems Developer' : 'مطور أنظمة وأتمتة'}</span>
-              <h3 className="text-xl font-extrabold mt-1">{lang === 'en' ? 'Independent Open-Source Engineer' : 'مهندس برمجيات وتطبيق مستقل'}</h3>
-              <p className="text-xs font-semibold text-gray-400 mb-3">2022 - {lang === 'en' ? 'Present' : 'الحاضر'}</p>
-              <p className={`text-sm leading-relaxed ${darkMode ? 'text-gray-300' : 'text-slate-600'}`}>
-                {lang === 'en'
-                  ? 'Author of wa-sender (WhatsApp bulk automation in TypeScript) and phonescanner (Python OSINT validation tool). Building utility scripts for security & workflow tasks.'
-                  : 'مطور أداة wa-sender لأتمتة الواتساب بـ TypeScript، وأداة phonescanner للاستخبارات الرقمية بـ Python.'}
-              </p>
-            </div>
-          </div>
-
-          {/* Experience Item 3 */}
-          <div className="relative flex flex-col md:flex-row items-center justify-between group">
-            <div className="flex items-center justify-center w-9 h-9 rounded-full bg-indigo-600 text-white font-bold shadow-lg shadow-indigo-500/40 shrink-0 z-10 mb-4 md:mb-0 md:order-1">
-              3
-            </div>
-
-            <div className={`w-full md:w-[45%] p-6 rounded-3xl border transition-all ${darkMode ? 'glass-card border-gray-800 group-hover:border-indigo-500/50' : 'bg-white border-slate-200 shadow-sm group-hover:border-indigo-400'}`}>
-              <span className="text-xs font-bold text-indigo-500 uppercase tracking-wider">{lang === 'en' ? 'Cloud Sysadmin & Infrastructure' : 'إدارة الخوادم والبنية التحتية'}</span>
-              <h3 className="text-xl font-extrabold mt-1">{lang === 'en' ? 'Cloud VPS & Container Operations' : 'عمليات السيرفرات السحابية والـ VPS'}</h3>
-              <p className="text-xs font-semibold text-gray-400 mb-3">2021 - {lang === 'en' ? 'Present' : 'الحاضر'}</p>
-              <p className={`text-sm leading-relaxed ${darkMode ? 'text-gray-300' : 'text-slate-600'}`}>
-                {lang === 'en'
-                  ? 'Provisioning Debian/Ubuntu nodes on Google Cloud Compute Engine, establishing SSH tunnels, configuring firewall policies, and deploying Docker containers.'
-                  : 'تهيئة وإدارة سيرفرات Linux VPS على Google Cloud، تشغيل أنفاق SSH، وإدارة حزم Docker.'}
-              </p>
-            </div>
-          </div>
-
-        </div>
-      </section>
-
-      {/* Projects Section */}
-      <section id="projects" className="py-20 px-6 max-w-7xl mx-auto z-10 relative">
-        <div className="text-center mb-12">
-          <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight mb-4">{lang === 'en' ? 'Featured Work & Repositories' : 'المشاريع المنفذة والأكواد'}</h2>
-          <p className={`text-base max-w-2xl mx-auto ${darkMode ? 'text-gray-400' : 'text-slate-600'}`}>
-            {lang === 'en'
-              ? 'Hand-picked portfolio of web applications, cloud architecture, and security tools.'
-              : 'مجموعة مختارة من التطبيقات المباشرة، معمارية السيرفرات السحابية، والأدوات البرمجية.'}
-          </p>
-        </div>
-
-        {/* Filter Tabs */}
-        <div className="flex flex-wrap justify-center gap-2 mb-12">
-          {[
-            { id: 'all', label: lang === 'en' ? 'All Work' : 'كل الأعمال' },
-            { id: 'web', label: lang === 'en' ? 'Full-Stack Web' : 'تطوير الويب' },
-            { id: 'infra', label: lang === 'en' ? 'Cloud & Infrastructure' : 'السيرفرات والسحابة' },
-            { id: 'marketing', label: lang === 'en' ? 'Scripts & Security' : 'السكربتات والأمان' },
-          ].map(tab => (
-            <button
-              key={tab.id}
-              onClick={() => setActiveFilter(tab.id)}
-              className={`px-5 py-2.5 rounded-xl font-semibold text-sm transition-all duration-200 ${
-                activeFilter === tab.id
-                  ? 'bg-blue-600 text-white shadow-lg shadow-blue-600/30 scale-105'
-                  : darkMode
-                  ? 'bg-gray-900/80 border border-gray-800 text-gray-300 hover:bg-gray-800'
-                  : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-100'
-              }`}
-            >
-              {tab.label}
-            </button>
-          ))}
-        </div>
-
-        {/* Project Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {filteredProjects.map(project => (
-            <div
-              key={project.id}
-              className={`p-8 rounded-3xl border flex flex-col justify-between transition-all duration-300 hover:-translate-y-1.5 ${
-                darkMode
-                  ? 'glass-card border-gray-800/80 hover:border-blue-500/50 hover:shadow-2xl hover:shadow-blue-500/10'
-                  : 'bg-white border-slate-200 shadow-md hover:shadow-xl hover:border-blue-400'
-              }`}
-            >
-              <div>
-                <div className="flex justify-between items-start mb-6">
-                  <div className="flex items-center gap-3">
-                    <div className="p-3 rounded-2xl bg-blue-600/10 shrink-0">
-                      {project.icon}
-                    </div>
-                    {project.link && project.link.includes('am8ed.site') && (
-                      <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold border ${
-                        darkMode ? 'bg-cyan-950/90 text-cyan-200 border-cyan-500/50' : 'bg-cyan-100 text-cyan-900 border-cyan-300'
-                      }`}>
-                        <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
-                        <span>{lang === 'en' ? 'Live Subdomain' : 'ساب دومين مباشر'}</span>
-                      </span>
-                    )}
-                  </div>
-
-                  <div className="flex gap-2">
-                    {project.github && (
-                      <a
-                        href={project.github}
-                        target="_blank"
-                        rel="noreferrer"
-                        className={`p-2 rounded-xl border transition ${darkMode ? 'bg-gray-900 border-gray-800 hover:text-blue-400' : 'bg-slate-100 border-slate-200 hover:text-blue-600'}`}
-                        title="GitHub Repository"
-                      >
-                        <GithubIcon className="w-4 h-4" />
-                      </a>
-                    )}
-                    {project.link && (
-                      <a
-                        href={project.link}
-                        target="_blank"
-                        rel="noreferrer"
-                        className={`p-2.5 rounded-xl border transition flex items-center gap-1.5 text-xs font-bold ${
-                          project.link.includes('am8ed.site')
-                            ? 'bg-gradient-to-r from-blue-600 to-cyan-500 text-white border-transparent shadow-lg shadow-cyan-500/20 hover:scale-105'
-                            : darkMode
-                            ? 'bg-gray-900 border-gray-800 hover:text-cyan-400 text-gray-300'
-                            : 'bg-slate-100 border-slate-200 hover:text-cyan-600 text-slate-700'
-                        }`}
-                        title="Live Site"
-                      >
-                        <span>{lang === 'en' ? 'Visit App' : 'زيارة التطبيق'}</span>
-                        <ExternalLink className="w-3.5 h-3.5" />
-                      </a>
-                    )}
+            {/* Hero Section */}
+            <section className="relative py-16 px-6 max-w-7xl mx-auto flex flex-col items-center text-center">
+              
+              {/* Profile Avatar Frame */}
+              <div className="relative mb-8 group cursor-pointer" onClick={() => navigate('/about')}>
+                <div className="absolute -inset-2 rounded-full bg-gradient-to-r from-blue-600 via-cyan-400 to-indigo-600 blur-lg opacity-75 group-hover:opacity-100 transition duration-500 group-hover:scale-105 animate-pulse" />
+                <div className={`relative w-36 h-36 sm:w-44 sm:h-44 rounded-full p-1.5 border-2 border-cyan-400/50 shadow-2xl shadow-blue-500/30 ${darkMode ? 'bg-gray-950' : 'bg-white'}`}>
+                  <div className="w-full h-full rounded-full overflow-hidden bg-gradient-to-b from-blue-900/40 to-gray-900">
+                    <picture>
+                      <source srcSet="/amged-sayed-opt.webp" type="image/webp" />
+                      <img
+                        src="/amged-sayed-opt.webp"
+                        alt="Amged Sayed - Full-Stack Developer & Digital Marketing Expert in Egypt"
+                        width="176"
+                        height="176"
+                        loading="eager"
+                        decoding="async"
+                        fetchPriority="high"
+                        className="w-full h-full object-cover object-top transform group-hover:scale-105 transition duration-500 drop-shadow-md"
+                      />
+                    </picture>
                   </div>
                 </div>
-
-                <h3 className="text-xl font-bold mb-3">{project.title}</h3>
-                <p className={`text-sm leading-relaxed mb-6 ${darkMode ? 'text-gray-300' : 'text-slate-600'}`}>
-                  {project.description}
-                </p>
+                <span className="absolute bottom-2 right-3 flex h-5 w-5">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                  <span className="relative inline-flex rounded-full h-5 w-5 bg-emerald-500 border-2 border-gray-950" title="Available for Work in Egypt & Remote"></span>
+                </span>
               </div>
 
-              <div>
-                <div className="flex flex-wrap gap-2 pt-4 border-t border-gray-800/40">
-                  {project.tags.map(tag => (
-                    <span
-                      key={tag}
-                      className={`px-3 py-1 rounded-lg text-xs font-semibold ${darkMode ? 'bg-gray-900 text-blue-300 border border-gray-800' : 'bg-blue-50 text-blue-700 border border-blue-100'}`}
-                    >
-                      {tag}
+              {/* Status Badge */}
+              <div className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold mb-8 border backdrop-blur-md ${darkMode ? 'bg-blue-950/50 border-blue-800/50 text-blue-300' : 'bg-blue-50 border-blue-200 text-blue-700'}`}>
+                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                <span>{lang === 'en' ? 'Senior Full-Stack Developer & Digital Marketing Expert in Egypt' : 'مطور فول ستاك ومسوق رقمي خبير في مصر'}</span>
+              </div>
+
+              {/* Core Positioning Headline */}
+              <h1 className="text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight mb-6 max-w-4xl leading-tight">
+                {lang === 'en' ? (
+                  <>
+                    Crafting Digital Systems Driven by{' '}
+                    <span className="bg-gradient-to-r from-blue-500 via-cyan-400 to-indigo-400 bg-clip-text text-transparent">
+                      Code & Consumer Psychology
                     </span>
-                  ))}
+                  </>
+                ) : (
+                  <>
+                    بناء أنظمة رقمية متكاملة تدمج{' '}
+                    <span className="bg-gradient-to-r from-blue-500 via-cyan-400 to-indigo-400 bg-clip-text text-transparent">
+                      الكود مع سيكولوجية المستهلك
+                    </span>
+                  </>
+                )}
+              </h1>
+
+              {/* Subtitle */}
+              <p className={`text-lg sm:text-xl max-w-3xl mb-10 leading-relaxed ${darkMode ? 'text-gray-300' : 'text-slate-600'}`}>
+                {lang === 'en'
+                  ? 'Amged Sayed bridges software engineering with human behavior. Combining React, Node.js, and PostgreSQL development with Linux sysadmin (GCP/Docker) and data-driven marketing strategies to build scalable, converting web applications in Egypt.'
+                  : 'أمجد سيد يربط الهندسة البرمجية بسلوك المستخدم البشري. يجمع بين تطوير React و Node.js و PostgreSQL، وإدارة خوادم Linux و GCP و Docker، مع استراتيجيات التسويق لتحقيق أقصى معدلات نجاح وتفاعل.'}
+              </p>
+
+              {/* CTAs */}
+              <div className="flex flex-wrap justify-center gap-4 mb-16">
+                <button
+                  onClick={() => navigate('/projects')}
+                  className="flex items-center gap-2 bg-blue-600 hover:bg-blue-500 text-white px-7 py-3.5 rounded-xl font-bold transition shadow-xl shadow-blue-600/30 hover:scale-105"
+                >
+                  <Briefcase className="w-5 h-5" />
+                  {lang === 'en' ? 'Explore Portfolio Projects' : 'استكشف المشاريع والأعمال'}
+                </button>
+                <a
+                  href="/CV.pdf"
+                  download="Amged_Sayed_CV.pdf"
+                  className={`flex items-center gap-2 px-7 py-3.5 rounded-xl font-bold border transition shadow-sm hover:scale-105 ${darkMode ? 'bg-gray-900 border-gray-700 text-gray-200 hover:bg-gray-800' : 'bg-white border-slate-300 text-slate-800 hover:bg-slate-100'}`}
+                >
+                  <FileText className="w-5 h-5 text-blue-500" />
+                  {lang === 'en' ? 'Download Resume' : 'تحميل السيرة الذاتية'}
+                </a>
+                <button
+                  onClick={handleCopyEmail}
+                  className={`flex items-center gap-2 px-5 py-3.5 rounded-xl font-bold border transition ${darkMode ? 'bg-gray-900/60 border-gray-800 text-gray-300 hover:border-gray-700' : 'bg-slate-100 border-slate-200 text-slate-700 hover:bg-slate-200'}`}
+                >
+                  {copiedEmail ? <Check className="w-5 h-5 text-emerald-400" /> : <Copy className="w-5 h-5 text-gray-400" />}
+                  <span>{copiedEmail ? (lang === 'en' ? 'Copied!' : 'تم النسخ!') : (lang === 'en' ? 'Copy Email' : 'نسخ البريد')}</span>
+                </button>
+              </div>
+
+              {/* Quick Highlights Grid */}
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-4 w-full max-w-4xl text-left rtl:text-right">
+                <div onClick={() => navigate('/web-development')} className={`p-5 rounded-2xl border transition-all cursor-pointer ${darkMode ? 'glass-card border-gray-800/80 hover:border-blue-500/50' : 'bg-white border-slate-200 shadow-sm hover:border-blue-400'}`}>
+                  <Code className="w-7 h-7 text-blue-500 mb-3" />
+                  <div className="font-bold text-base mb-1">{lang === 'en' ? 'Full-Stack Dev' : 'تطوير الفول ستاك'}</div>
+                  <p className={`text-xs ${darkMode ? 'text-gray-300' : 'text-slate-600'}`}>React, Node.js, PostgreSQL</p>
+                </div>
+
+                <div onClick={() => navigate('/web-development')} className={`p-5 rounded-2xl border transition-all cursor-pointer ${darkMode ? 'glass-card border-gray-800/80 hover:border-indigo-500/50' : 'bg-white border-slate-200 shadow-sm hover:border-indigo-400'}`}>
+                  <Server className="w-7 h-7 text-indigo-500 mb-3" />
+                  <div className="font-bold text-base mb-1">{lang === 'en' ? 'Cloud & Infrastructure' : 'السيرفرات والسحابية'}</div>
+                  <p className={`text-xs ${darkMode ? 'text-gray-300' : 'text-slate-600'}`}>GCP, Docker, Linux Sysadmin</p>
+                </div>
+
+                <div onClick={() => navigate('/digital-marketing')} className={`p-5 rounded-2xl border transition-all cursor-pointer ${darkMode ? 'glass-card border-gray-800/80 hover:border-cyan-500/50' : 'bg-white border-slate-200 shadow-sm hover:border-cyan-400'}`}>
+                  <Globe className="w-7 h-7 text-cyan-500 mb-3" />
+                  <div className="font-bold text-base mb-1">{lang === 'en' ? 'Digital Marketing' : 'التسويق الرقمي'}</div>
+                  <p className={`text-xs ${darkMode ? 'text-gray-300' : 'text-slate-600'}`}>SEO, Meta Ads, Growth Strategy</p>
+                </div>
+
+                <div onClick={() => navigate('/about')} className={`p-5 rounded-2xl border transition-all cursor-pointer ${darkMode ? 'glass-card border-gray-800/80 hover:border-emerald-500/50' : 'bg-white border-slate-200 shadow-sm hover:border-emerald-400'}`}>
+                  <GraduationCap className="w-7 h-7 text-emerald-500 mb-3" />
+                  <div className="font-bold text-base mb-1">{lang === 'en' ? 'Psychology B.A.' : 'بكالوريوس علم النفس'}</div>
+                  <p className={`text-xs ${darkMode ? 'text-gray-300' : 'text-slate-600'}`}>User Behavior & CRO</p>
                 </div>
               </div>
-            </div>
-          ))}
-        </div>
-      </section>
 
-      {/* Case Studies Section */}
-      <section id="case-studies" className="py-20 px-6 max-w-6xl mx-auto z-10 relative">
-        <div className="text-center mb-16">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 mb-4">
-            <Brain className="w-4 h-4" />
-            <span>{lang === 'en' ? 'Psychology + Engineering Method' : 'منهجية السيكولوجية والهندسة البرمجية'}</span>
-          </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight mb-4">{lang === 'en' ? 'Case Studies & Solutions' : 'دراسات الحالة والحلول'}</h2>
-          <p className={`text-base max-w-2xl mx-auto ${darkMode ? 'text-gray-400' : 'text-slate-600'}`}>
-            {lang === 'en'
-              ? 'Real-world technical problem solving combined with user behavior optimization.'
-              : 'حلول تقنية حقيقية مدمجة بتطبيقات سلوك المستخدم والتحول الرقمي.'}
-          </p>
-        </div>
+            </section>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {caseStudies.map((cs, idx) => (
-            <div key={idx} className={`p-8 rounded-3xl border flex flex-col justify-between ${darkMode ? 'glass-card border-gray-800' : 'bg-white border-slate-200 shadow-md'}`}>
-              <div>
-                <span className="text-xs font-extrabold text-blue-500 uppercase tracking-widest">{cs.client}</span>
-                <h3 className="text-xl font-bold mt-2 mb-3">{cs.title}</h3>
-                <div className="inline-block px-3 py-1 rounded-lg text-xs font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 mb-4">
-                  {cs.impact}
+            {/* Featured Projects Grid */}
+            <section className="py-16 px-6 max-w-7xl mx-auto">
+              <div className="flex justify-between items-end mb-12">
+                <div>
+                  <h2 className="text-3xl font-extrabold">{lang === 'en' ? 'Featured Case Studies & Software' : 'أبرز المشاريع والتطبيقات المنفذة'}</h2>
+                  <p className={`text-sm mt-2 ${darkMode ? 'text-gray-400' : 'text-slate-600'}`}>{lang === 'en' ? 'Real-world digital systems engineered by Amged Sayed.' : 'أنظمة برمجية وتطبيقات حقيقية تم بناؤها وتطويرها بوسطة أمجد سيد.'}</p>
                 </div>
-                <p className={`text-sm leading-relaxed mb-6 ${darkMode ? 'text-gray-300' : 'text-slate-600'}`}>
-                  {cs.description}
-                </p>
+                <button onClick={() => navigate('/projects')} className="hidden sm:flex items-center gap-2 text-blue-500 hover:text-blue-400 font-bold text-sm">
+                  <span>{lang === 'en' ? 'View All Projects' : 'جميع المشاريع'}</span>
+                  <ChevronRight className="w-4 h-4 rtl:rotate-180" />
+                </button>
               </div>
 
-              <div className="flex flex-wrap gap-2 pt-4 border-t border-gray-800/40">
-                {cs.tags.map(t => (
-                  <span key={t} className={`px-2.5 py-1 rounded-md text-xs font-semibold ${darkMode ? 'bg-gray-900 text-gray-400' : 'bg-slate-100 text-slate-600'}`}>
-                    {t}
-                  </span>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                {projects.slice(0, 3).map(project => (
+                  <div
+                    key={project.id}
+                    className={`p-8 rounded-3xl border flex flex-col justify-between transition-all duration-300 hover:-translate-y-1.5 ${
+                      darkMode ? 'glass-card border-gray-800/80 hover:border-blue-500/50' : 'bg-white border-slate-200 shadow-md hover:border-blue-400'
+                    }`}
+                  >
+                    <div>
+                      <div className="flex justify-between items-start mb-6">
+                        <div className="p-3 rounded-2xl bg-blue-600/10 shrink-0">
+                          {project.icon}
+                        </div>
+                        {project.slug && (
+                          <button onClick={() => navigate(project.slug)} className="text-xs font-bold text-blue-500 hover:text-blue-400 flex items-center gap-1">
+                            <span>{lang === 'en' ? 'Read Case Study' : 'اقرأ الدراسة'}</span>
+                            <ChevronRight className="w-3.5 h-3.5 rtl:rotate-180" />
+                          </button>
+                        )}
+                      </div>
+
+                      <h3 className="text-xl font-bold mb-3">{project.title}</h3>
+                      <p className={`text-sm leading-relaxed mb-6 ${darkMode ? 'text-gray-300' : 'text-slate-600'}`}>
+                        {project.description}
+                      </p>
+                    </div>
+
+                    <div>
+                      <div className="flex flex-wrap gap-2 pt-4 border-t border-gray-800/40 mb-4">
+                        {project.tags.map(tag => (
+                          <span key={tag} className={`px-2.5 py-1 rounded-lg text-xs font-semibold ${darkMode ? 'bg-gray-900 text-blue-300' : 'bg-blue-50 text-blue-700'}`}>
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+                      {project.slug && (
+                        <button onClick={() => navigate(project.slug)} className="w-full py-2.5 rounded-xl bg-blue-600/10 hover:bg-blue-600 hover:text-white text-blue-400 font-bold text-xs transition flex items-center justify-center gap-1.5">
+                          <span>{lang === 'en' ? 'Explore Full Architecture' : 'استعرض المعمارية التفصيلية'}</span>
+                          <ArrowRight className="w-3.5 h-3.5 rtl:rotate-180" />
+                        </button>
+                      )}
+                    </div>
+                  </div>
                 ))}
               </div>
-            </div>
-          ))}
-        </div>
-      </section>
+            </section>
+          </div>
+        )}
 
-      {/* Skills & Matrix */}
-      <section id="skills" className="py-20 px-6 max-w-6xl mx-auto z-10 relative">
-        <div className="text-center mb-16">
-          <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight mb-4">{lang === 'en' ? 'Core Competencies' : 'المهارات والخبرات الأساسية'}</h2>
-          <p className={`text-base ${darkMode ? 'text-gray-400' : 'text-slate-600'}`}>{lang === 'en' ? 'Technologies and methodology stack.' : 'التقنيات والمنهجيات البرمجية.'}</p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          
-          {/* Web Development */}
-          <div className={`p-8 rounded-3xl border ${darkMode ? 'glass-card border-gray-800' : 'bg-white border-slate-200 shadow-sm'}`}>
-            <div className="flex items-center gap-3 mb-6">
-              <Code className="w-6 h-6 text-blue-500" />
-              <h3 className="text-xl font-bold">{lang === 'en' ? 'Web Development' : 'تطوير المواقع والويب'}</h3>
+        {/* ROUTE 2: ABOUT PAGE (/about) */}
+        {currentPath === '/about' && (
+          <div className="max-w-5xl mx-auto px-6 py-8 space-y-12">
+            <div className="space-y-4 text-center max-w-3xl mx-auto">
+              <span className="text-blue-500 text-xs font-bold uppercase tracking-widest bg-blue-500/10 px-3 py-1 rounded-full border border-blue-500/20">
+                {lang === 'en' ? 'About Amged Sayed' : 'عن أمجد سيد'}
+              </span>
+              <h1 className="text-4xl sm:text-5xl font-extrabold">
+                {lang === 'en' ? 'Merging Software Engineering with Consumer Psychology' : 'دمج الهندسة البرمجية مع سيكولوجية المستخدم'}
+              </h1>
+              <p className={`text-base leading-relaxed ${darkMode ? 'text-gray-300' : 'text-slate-600'}`}>
+                {lang === 'en'
+                  ? 'Based in Cairo, Egypt. Amged Sayed is a Senior Full-Stack Web Developer, Cloud Infrastructure Specialist, and Digital Marketer.'
+                  : 'مقيم في القاهرة، مصر. أمجد سيد هو مطور فول ستاك متقدم، خبير سيرفرات وبنية تحتية سحابية، ومسوق رقمي خبير.'}
+              </p>
             </div>
-            <div className="flex flex-wrap gap-2">
-              {['React.js', 'Node.js', 'JavaScript (ES6+)', 'PostgreSQL', 'HTML5 / CSS3', 'Tailwind CSS', 'REST API Architecture', 'Git / GitHub'].map(skill => (
-                <span key={skill} className={`px-3.5 py-1.5 rounded-xl text-sm font-semibold border ${darkMode ? 'bg-gray-900 border-gray-800 text-gray-200' : 'bg-slate-100 border-slate-200 text-slate-700'}`}>
-                  {skill}
-                </span>
+
+            <div className={`p-8 sm:p-12 rounded-3xl border space-y-8 ${darkMode ? 'glass-panel border-gray-800' : 'bg-white border-slate-200 shadow-md'}`}>
+              <h2 className="text-2xl font-bold flex items-center gap-3">
+                <Brain className="w-7 h-7 text-blue-500" />
+                <span>{lang === 'en' ? 'Academic Foundation in Psychology' : 'الخلفية الأكاديمية في علم النفس'}</span>
+              </h2>
+              <p className={`text-base leading-relaxed ${darkMode ? 'text-gray-300' : 'text-slate-600'}`}>
+                {lang === 'en'
+                  ? 'Graduating with a degree in Psychology from Ain Shams University in Cairo, Amged Sayed approaches digital system design through human-centric cognitive frameworks. Code is not just technical instructions; it is the infrastructure that shapes how human users interact, form trust, and make purchasing decisions.'
+                  : 'خريج بكالوريوس علم النفس من جامعة عين شمس بالقاهرة. يتعامل أمجد سيد مع تصميم الأنظمة البرمجية عبر أطر المعرفة الإنسانية وسلوك المستخدم. الكود ليس مجرد أوامر برمجية، بل هو البنية التحتية التي توجه اتخاذ القرار والتفاعل البشري.'}
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+              <div className={`p-8 rounded-3xl border ${darkMode ? 'glass-card border-gray-800' : 'bg-white border-slate-200 shadow-sm'}`}>
+                <h3 className="text-xl font-bold mb-4 flex items-center gap-2 text-blue-400">
+                  <Code className="w-5 h-5" />
+                  <span>{lang === 'en' ? 'Full-Stack Development Stack' : 'تقنيات الفول ستاك'}</span>
+                </h3>
+                <ul className="space-y-2 text-sm text-gray-300">
+                  <li>• React.js, React 19, Vite, Tailwind CSS v4</li>
+                  <li>• Node.js, Express.js, TypeScript, Python</li>
+                  <li>• PostgreSQL, MongoDB, Redis, Prisma ORM</li>
+                  <li>• REST API Design, GraphQL, WebSockets</li>
+                </ul>
+              </div>
+
+              <div className={`p-8 rounded-3xl border ${darkMode ? 'glass-card border-gray-800' : 'bg-white border-slate-200 shadow-sm'}`}>
+                <h3 className="text-xl font-bold mb-4 flex items-center gap-2 text-indigo-400">
+                  <Server className="w-5 h-5" />
+                  <span>{lang === 'en' ? 'Cloud & Sysadmin Engineering' : 'السيرفرات والبنية السحابية'}</span>
+                </h3>
+                <ul className="space-y-2 text-sm text-gray-300">
+                  <li>• Google Cloud Platform (GCP Compute Engine)</li>
+                  <li>• Linux/Ubuntu/Debian Sysadmin & SSH Hardening</li>
+                  <li>• Docker Containers, Nginx Reverse Proxy</li>
+                  <li>• ADB Remote Streaming & Bash Automation</li>
+                </ul>
+              </div>
+            </div>
+
+            <div className="text-center pt-6">
+              <button onClick={() => navigate('/contact')} className="bg-blue-600 hover:bg-blue-500 text-white font-bold px-8 py-3.5 rounded-xl shadow-xl shadow-blue-600/30">
+                {lang === 'en' ? 'Work With Amged Sayed' : 'ابدأ مشروعك مع أمجد سيد'}
+              </button>
+            </div>
+          </div>
+        )}
+
+        {/* ROUTE 3: PROJECTS PAGE (/projects) */}
+        {currentPath === '/projects' && (
+          <div className="max-w-7xl mx-auto px-6 py-8 space-y-12">
+            <div className="text-center max-w-3xl mx-auto space-y-4">
+              <h1 className="text-4xl sm:text-5xl font-extrabold">{lang === 'en' ? 'Featured Software Projects & Repositories' : 'جميع المشاريع البرمجية والتطبيقات'}</h1>
+              <p className={`text-base ${darkMode ? 'text-gray-300' : 'text-slate-600'}`}>
+                {lang === 'en'
+                  ? 'Explore detailed case studies and repositories built by Amged Sayed.'
+                  : 'استكشف الدراسات التفصيلية والأكواد البرمجية التي طورها أمجد سيد.'}
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+              {projects.map(project => (
+                <div key={project.id} className={`p-8 rounded-3xl border flex flex-col justify-between ${darkMode ? 'glass-card border-gray-800' : 'bg-white border-slate-200 shadow-md'}`}>
+                  <div>
+                    <div className="p-3 rounded-2xl bg-blue-600/10 shrink-0 w-fit mb-6">
+                      {project.icon}
+                    </div>
+                    <h3 className="text-xl font-bold mb-3">{project.title}</h3>
+                    <p className={`text-sm leading-relaxed mb-6 ${darkMode ? 'text-gray-300' : 'text-slate-600'}`}>
+                      {project.description}
+                    </p>
+                  </div>
+                  <div>
+                    <div className="flex flex-wrap gap-2 pt-4 border-t border-gray-800/40 mb-4">
+                      {project.tags.map(t => (
+                        <span key={t} className={`px-2.5 py-1 rounded-lg text-xs font-semibold ${darkMode ? 'bg-gray-900 text-blue-300' : 'bg-blue-50 text-blue-700'}`}>
+                          {t}
+                        </span>
+                      ))}
+                    </div>
+                    {project.slug ? (
+                      <button onClick={() => navigate(project.slug)} className="w-full py-2.5 rounded-xl bg-blue-600 text-white font-bold text-xs flex items-center justify-center gap-1">
+                        <span>{lang === 'en' ? 'View Full Case Study Page' : 'استعرض دراسة الحالة كاملة'}</span>
+                        <ChevronRight className="w-3.5 h-3.5 rtl:rotate-180" />
+                      </button>
+                    ) : (
+                      project.github && (
+                        <a href={project.github} target="_blank" rel="noreferrer" className="w-full py-2.5 rounded-xl bg-gray-800 text-gray-200 font-bold text-xs flex items-center justify-center gap-1">
+                          <GithubIcon className="w-4 h-4" />
+                          <span>{lang === 'en' ? 'View Source Repository' : 'عرض السورس كود'}</span>
+                        </a>
+                      )
+                    )}
+                  </div>
+                </div>
               ))}
             </div>
           </div>
+        )}
 
-          {/* Infrastructure & Cloud */}
-          <div className={`p-8 rounded-3xl border ${darkMode ? 'glass-card border-gray-800' : 'bg-white border-slate-200 shadow-sm'}`}>
-            <div className="flex items-center gap-3 mb-6">
-              <Server className="w-6 h-6 text-indigo-500" />
-              <h3 className="text-xl font-bold">{lang === 'en' ? 'Cloud & DevOps' : 'السحابة وإدارة الخوادم'}</h3>
-            </div>
-            <div className="flex flex-wrap gap-2">
-              {['Google Cloud Platform', 'Compute Engine VPS', 'Docker', 'Linux (Debian/Ubuntu/Kali)', 'Bash Scripting', 'SSH Port Forwarding', 'ADB & scrcpy'].map(skill => (
-                <span key={skill} className={`px-3.5 py-1.5 rounded-xl text-sm font-semibold border ${darkMode ? 'bg-gray-900 border-gray-800 text-gray-200' : 'bg-slate-100 border-slate-200 text-slate-700'}`}>
-                  {skill}
-                </span>
-              ))}
-            </div>
-          </div>
-
-          {/* Marketing & Design */}
-          <div className={`p-8 rounded-3xl border ${darkMode ? 'glass-card border-gray-800' : 'bg-white border-slate-200 shadow-sm'}`}>
-            <div className="flex items-center gap-3 mb-6">
-              <Globe className="w-6 h-6 text-cyan-500" />
-              <h3 className="text-xl font-bold">{lang === 'en' ? 'Digital Marketing & Design' : 'التسويق الرقمي والتصميم'}</h3>
-            </div>
-            <div className="flex flex-wrap gap-2">
-              {['SEO Strategy', 'Meta Business Suite', 'Adobe Photoshop', 'Short-Form Video Production', 'Content Strategy', 'Lead Generation'].map(skill => (
-                <span key={skill} className={`px-3.5 py-1.5 rounded-xl text-sm font-semibold border ${darkMode ? 'bg-gray-900 border-gray-800 text-gray-200' : 'bg-slate-100 border-slate-200 text-slate-700'}`}>
-                  {skill}
-                </span>
-              ))}
-            </div>
-          </div>
-
-          {/* Psychology & Soft Skills */}
-          <div className={`p-8 rounded-3xl border ${darkMode ? 'glass-card border-gray-800' : 'bg-white border-slate-200 shadow-sm'}`}>
-            <div className="flex items-center gap-3 mb-6">
-              <GraduationCap className="w-6 h-6 text-emerald-500" />
-              <h3 className="text-xl font-bold">{lang === 'en' ? 'Psychology & Strategy' : 'علم النفس والاستراتيجية'}</h3>
-            </div>
-            <div className="flex flex-wrap gap-2">
-              {['Consumer Behavior Analysis', 'UX Psychology', 'B2B Client Management', 'Problem Solving', 'Data-Driven Decision Making'].map(skill => (
-                <span key={skill} className={`px-3.5 py-1.5 rounded-xl text-sm font-semibold border ${darkMode ? 'bg-gray-900 border-gray-800 text-gray-200' : 'bg-slate-100 border-slate-200 text-slate-700'}`}>
-                  {skill}
-                </span>
-              ))}
-            </div>
-          </div>
-
-        </div>
-      </section>
-
-      {/* Education & Recognition */}
-      <section className="py-16 px-6 max-w-5xl mx-auto z-10 relative">
-        <div className={`p-8 rounded-3xl border ${darkMode ? 'glass-panel border-gray-800' : 'bg-white border-slate-200 shadow-sm'}`}>
-          <h2 className="text-2xl font-bold mb-6 flex items-center gap-3">
-            <Award className="w-6 h-6 text-blue-500" /> {lang === 'en' ? 'Education & Recognition' : 'المؤهل العلمي والمشاركات'}
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="flex items-start gap-4">
-              <div className="p-3 rounded-2xl bg-blue-600/10 text-blue-500 shrink-0">
-                <GraduationCap className="w-6 h-6" />
-              </div>
-              <div>
-                <h3 className="font-bold text-lg">{lang === 'en' ? 'B.A. in Psychology' : 'بكالوريوس علم النفس'}</h3>
-                <p className="text-blue-500 text-sm font-medium">{lang === 'en' ? 'Ain Shams University' : 'جامعة عين شمس'}</p>
-                <p className={`text-xs mt-1 ${darkMode ? 'text-gray-400' : 'text-slate-500'}`}>
-                  {lang === 'en'
-                    ? 'Focused on cognitive psychology, human behavior analysis, and statistical methods.'
-                    : 'التركيز على علم النفس الإدراكي، تحليل السلوك البشري والمناهج الإحصائية.'}
-                </p>
-              </div>
-            </div>
-
-            <div className="flex items-start gap-4">
-              <div className="p-3 rounded-2xl bg-cyan-600/10 text-cyan-500 shrink-0">
-                <Globe className="w-6 h-6" />
-              </div>
-              <div>
-                <h3 className="font-bold text-lg">{lang === 'en' ? 'Google Local Guide (Level 5)' : 'مرشد محلي في جوجل (المستوى 5)'}</h3>
-                <p className="text-cyan-500 text-sm font-medium">{lang === 'en' ? 'Geographic Contributions' : 'المساهمات الخرائطية الرقمية'}</p>
-                <p className={`text-xs mt-1 ${darkMode ? 'text-gray-400' : 'text-slate-500'}`}>
-                  {lang === 'en'
-                    ? 'Active contributor to digital mapping, localized business data, and geo reviews.'
-                    : 'مساهم فعال في البيانات الجغرافية المحلية، دعم الأعمال وتقييم النطاقات.'}
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Interactive Contact Form Section */}
-      <section id="contact" className="py-24 px-6 max-w-5xl mx-auto z-10 relative">
-        <div className={`p-8 sm:p-14 rounded-3xl border relative overflow-hidden ${darkMode ? 'bg-gradient-to-b from-gray-900 via-gray-950 to-blue-950/40 border-gray-800' : 'bg-gradient-to-b from-blue-50 via-slate-50 to-indigo-50 border-blue-100 shadow-xl'}`}>
-          
-          <div className="text-center max-w-2xl mx-auto mb-12">
-            <span className="p-3.5 rounded-2xl bg-blue-600/10 text-blue-500 inline-block mb-4">
-              <Mail className="w-7 h-7" />
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight mb-4">{lang === 'en' ? "Let's Build Something Impactful" : 'لنعمل معاً على بناء مشروع متكامل'}</h2>
-            <p className={`text-base leading-relaxed ${darkMode ? 'text-gray-300' : 'text-slate-600'}`}>
-              {lang === 'en'
-                ? 'Send a direct message or get in touch for web development, cloud infrastructure, or digital marketing projects.'
-                : 'تواصل معي مباشرة لمشاريع تطوير الويب، إدارة البنية التحتية، أو استراتيجيات التسويق الرقمي.'}
-            </p>
-          </div>
-
-          {/* Form */}
-          <form onSubmit={handleFormSubmit} className="max-w-2xl mx-auto space-y-5 text-left rtl:text-right mb-12">
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-              <div>
-                <label className={`block text-xs font-bold mb-2 uppercase tracking-wider ${darkMode ? 'text-gray-400' : 'text-slate-700'}`}>
-                  {lang === 'en' ? 'Your Name' : 'اسمك الكريم'}
-                </label>
-                <input
-                  type="text"
-                  required
-                  value={formData.name}
-                  onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                  placeholder={lang === 'en' ? 'John Doe' : 'أحمد محمود'}
-                  className={`w-full px-4 py-3 rounded-xl border text-sm font-medium transition focus:outline-none focus:ring-2 focus:ring-blue-500 ${darkMode ? 'bg-gray-900/90 border-gray-800 text-white placeholder-gray-600' : 'bg-white border-slate-300 text-slate-900 placeholder-slate-400'}`}
-                />
-              </div>
-
-              <div>
-                <label className={`block text-xs font-bold mb-2 uppercase tracking-wider ${darkMode ? 'text-gray-400' : 'text-slate-700'}`}>
-                  {lang === 'en' ? 'Your Email' : 'بريدك الإلكتروني'}
-                </label>
-                <input
-                  type="email"
-                  required
-                  value={formData.email}
-                  onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                  placeholder="name@example.com"
-                  className={`w-full px-4 py-3 rounded-xl border text-sm font-medium transition focus:outline-none focus:ring-2 focus:ring-blue-500 ${darkMode ? 'bg-gray-900/90 border-gray-800 text-white placeholder-gray-600' : 'bg-white border-slate-300 text-slate-900 placeholder-slate-400'}`}
-                />
-              </div>
-            </div>
-
-            <div>
-              <label className={`block text-xs font-bold mb-2 uppercase tracking-wider ${darkMode ? 'text-gray-400' : 'text-slate-700'}`}>
-                {lang === 'en' ? 'Subject' : 'موضوع الرسالة'}
-              </label>
-              <input
-                type="text"
-                value={formData.subject}
-                onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                placeholder={lang === 'en' ? 'Project Inquiry / Job Opportunity' : 'استفسار عن مشروع / فرصة عمل'}
-                className={`w-full px-4 py-3 rounded-xl border text-sm font-medium transition focus:outline-none focus:ring-2 focus:ring-blue-500 ${darkMode ? 'bg-gray-900/90 border-gray-800 text-white placeholder-gray-600' : 'bg-white border-slate-300 text-slate-900 placeholder-slate-400'}`}
-              />
-            </div>
-
-            <div>
-              <label className={`block text-xs font-bold mb-2 uppercase tracking-wider ${darkMode ? 'text-gray-400' : 'text-slate-700'}`}>
-                {lang === 'en' ? 'Your Message' : 'تفاصيل الرسالة'}
-              </label>
-              <textarea
-                required
-                rows={4}
-                value={formData.message}
-                onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                placeholder={lang === 'en' ? 'Tell me about your project or inquiry...' : 'اكتب تفاصيل الفكرة أو الاستفسار هنا...'}
-                className={`w-full px-4 py-3 rounded-xl border text-sm font-medium transition focus:outline-none focus:ring-2 focus:ring-blue-500 ${darkMode ? 'bg-gray-900/90 border-gray-800 text-white placeholder-gray-600' : 'bg-white border-slate-300 text-slate-900 placeholder-slate-400'}`}
-              />
-            </div>
-
-            <button
-              type="submit"
-              disabled={isSubmitting}
-              className="w-full flex items-center justify-center gap-2 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white py-3.5 px-6 rounded-xl font-bold shadow-lg shadow-blue-600/30 transition hover:scale-[1.01] disabled:opacity-50"
-            >
-              {isSubmitting ? (
-                <span>{lang === 'en' ? 'Sending Message...' : 'جاري إرسال الرسالة...'}</span>
-              ) : (
-                <>
-                  <Send className="w-4 h-4" />
-                  <span>{lang === 'en' ? 'Send Message' : 'إرسال الرسالة الآن'}</span>
-                </>
-              )}
+        {/* ROUTE 4: 3ATLAN DEEP CASE STUDY (/projects/3atlan) */}
+        {currentPath === '/projects/3atlan' && (
+          <div className="max-w-4xl mx-auto px-6 py-8 space-y-10">
+            <button onClick={() => navigate('/projects')} className="text-xs font-bold text-blue-500 hover:text-blue-400 flex items-center gap-1">
+              <ChevronRight className="w-4 h-4 rotate-180 rtl:rotate-0" />
+              <span>{lang === 'en' ? 'Back to Projects' : 'العودة للمشاريع'}</span>
             </button>
 
-            {formSubmitted && (
-              <div className="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-sm font-bold text-center animate-fade-in">
-                {lang === 'en' ? '✓ Thank you! Your message has been sent successfully.' : '✓ شكراً لك! تم إرسال رسالتك بنجاح وسأرد عليك في أقرب وقت.'}
+            <div className="space-y-4">
+              <span className="text-xs font-extrabold text-amber-400 uppercase tracking-widest bg-amber-500/10 px-3 py-1 rounded-full border border-amber-500/20">
+                Case Study & Architecture
+              </span>
+              <h1 className="text-3xl sm:text-5xl font-extrabold">3atlan Roadside Assistance Platform</h1>
+              <p className="text-lg text-gray-300">https://3atlan.am8ed.site</p>
+            </div>
+
+            <div className={`p-8 rounded-3xl border space-y-6 ${darkMode ? 'glass-panel border-gray-800' : 'bg-white border-slate-200 shadow-md'}`}>
+              <h2 className="text-2xl font-bold text-amber-400">1. Problem Statement</h2>
+              <p className="text-sm leading-relaxed text-gray-300">
+                Drivers in Egypt experiencing unexpected car breakdowns face severe friction finding immediate roadside assistance, towing trucks, or fuel dispatch without clear transparent pricing or real-time location tracking.
+              </p>
+
+              <h2 className="text-2xl font-bold text-amber-400">2. Engineered Solution</h2>
+              <p className="text-sm leading-relaxed text-gray-300">
+                Built a progressive React web application integrated with Leaflet OpenStreetMap geolocation APIs and Firebase Realtime Database. Drivers can broadcast their precise location and emergency needs with a single tap.
+              </p>
+
+              <h2 className="text-2xl font-bold text-amber-400">3. Technical Architecture & Tech Stack</h2>
+              <div className="flex flex-wrap gap-2">
+                {['React.js', 'Firebase Realtime DB', 'Leaflet Geolocation Maps API', 'PWA Manifest', 'Tailwind CSS', 'Vite'].map(t => (
+                  <span key={t} className="px-3 py-1.5 bg-gray-900 border border-gray-800 rounded-xl text-xs font-bold text-amber-300">{t}</span>
+                ))}
               </div>
-            )}
-          </form>
 
-          {/* Social Links Bar */}
-          <div className="flex flex-wrap justify-center gap-4 pt-8 border-t border-gray-800/40">
-            <a
-              href="mailto:amgd.sayed@gmail.com"
-              className="flex items-center gap-2 bg-blue-600 hover:bg-blue-500 text-white px-6 py-3 rounded-xl font-bold text-sm transition shadow-lg shadow-blue-600/25 hover:scale-105"
-            >
-              <Mail className="w-4 h-4" />
-              amgd.sayed@gmail.com
-            </a>
-            
-            <a
-              href="https://github.com/AmgdSMousa"
-              target="_blank"
-              rel="noreferrer"
-              className={`flex items-center gap-2 px-6 py-3 rounded-xl font-bold text-sm border transition hover:scale-105 ${darkMode ? 'bg-gray-900 border-gray-700 text-gray-200 hover:bg-gray-800' : 'bg-white border-slate-300 text-slate-800 hover:bg-slate-100'}`}
-            >
-              <GithubIcon className="w-4 h-4" />
-              GitHub
-            </a>
-
-            <a
-              href="https://linkedin.com/in/amgedmoussa"
-              target="_blank"
-              rel="noreferrer"
-              className={`flex items-center gap-2 px-6 py-3 rounded-xl font-bold text-sm border transition hover:scale-105 ${darkMode ? 'bg-gray-900 border-gray-700 text-gray-200 hover:bg-gray-800' : 'bg-white border-slate-300 text-slate-800 hover:bg-slate-100'}`}
-            >
-              <LinkedinIcon className="w-4 h-4 text-blue-500" />
-              LinkedIn
-            </a>
+              <h2 className="text-2xl font-bold text-amber-400">4. Live Results & Deployment</h2>
+              <p className="text-sm leading-relaxed text-gray-300">
+                Deployed live on Vercel infrastructure at <a href="https://3atlan.am8ed.site" target="_blank" rel="noreferrer" className="text-amber-400 underline">https://3atlan.am8ed.site</a>. Source repository hosted at <a href="https://github.com/AmgdSMousa/3atlan" target="_blank" rel="noreferrer" className="text-amber-400 underline">github.com/AmgdSMousa/3atlan</a>.
+              </p>
+            </div>
           </div>
+        )}
 
-        </div>
-      </section>
+        {/* ROUTE 5: WA-SENDER DEEP CASE STUDY (/projects/wa-sender) */}
+        {currentPath === '/projects/wa-sender' && (
+          <div className="max-w-4xl mx-auto px-6 py-8 space-y-10">
+            <button onClick={() => navigate('/projects')} className="text-xs font-bold text-blue-500 hover:text-blue-400 flex items-center gap-1">
+              <ChevronRight className="w-4 h-4 rotate-180 rtl:rotate-0" />
+              <span>{lang === 'en' ? 'Back to Projects' : 'العودة للمشاريع'}</span>
+            </button>
+
+            <div className="space-y-4">
+              <span className="text-xs font-extrabold text-emerald-400 uppercase tracking-widest bg-emerald-500/10 px-3 py-1 rounded-full border border-emerald-500/20">
+                Case Study & Automation
+              </span>
+              <h1 className="text-3xl sm:text-5xl font-extrabold">WhatsApp Automation & Bulk Dispatcher Engine</h1>
+              <p className="text-lg text-gray-300">https://wa-sender.am8ed.site</p>
+            </div>
+
+            <div className={`p-8 rounded-3xl border space-y-6 ${darkMode ? 'glass-panel border-gray-800' : 'bg-white border-slate-200 shadow-md'}`}>
+              <h2 className="text-2xl font-bold text-emerald-400">1. Problem Statement</h2>
+              <p className="text-sm leading-relaxed text-gray-300">
+                Businesses sending customer notifications, booking confirmations, and reminders via WhatsApp face manual labor bottlenecks or risk account bans when sending batch messages without queue throttling.
+              </p>
+
+              <h2 className="text-2xl font-bold text-emerald-400">2. Engineered Solution</h2>
+              <p className="text-sm leading-relaxed text-gray-300">
+                Engineered an anti-detection automated messaging dispatcher in TypeScript with randomized queue intervals, exponential delay backoffs, media attachment processing, and CSV customer file imports.
+              </p>
+
+              <h2 className="text-2xl font-bold text-emerald-400">3. Technical Architecture & Tech Stack</h2>
+              <div className="flex flex-wrap gap-2">
+                {['TypeScript', 'Node.js', 'WhatsApp Web API', 'Queue Engine', 'Prisma ORM', 'Tailwind CSS'].map(t => (
+                  <span key={t} className="px-3 py-1.5 bg-gray-900 border border-gray-800 rounded-xl text-xs font-bold text-emerald-300">{t}</span>
+                ))}
+              </div>
+
+              <h2 className="text-2xl font-bold text-emerald-400">4. Live Results & Deployment</h2>
+              <p className="text-sm leading-relaxed text-gray-300">
+                Achieved 99.8% safe delivery rate across high-volume notification dispatches. Live application hosted at <a href="https://wa-sender.am8ed.site" target="_blank" rel="noreferrer" className="text-emerald-400 underline">https://wa-sender.am8ed.site</a>. GitHub code at <a href="https://github.com/AmgdSMousa/wa-sender" target="_blank" rel="noreferrer" className="text-emerald-400 underline">github.com/AmgdSMousa/wa-sender</a>.
+              </p>
+            </div>
+          </div>
+        )}
+
+        {/* ROUTE 6: SHAM TOURS DEEP CASE STUDY (/projects/shamtours) */}
+        {currentPath === '/projects/shamtours' && (
+          <div className="max-w-4xl mx-auto px-6 py-8 space-y-10">
+            <button onClick={() => navigate('/projects')} className="text-xs font-bold text-blue-500 hover:text-blue-400 flex items-center gap-1">
+              <ChevronRight className="w-4 h-4 rotate-180 rtl:rotate-0" />
+              <span>{lang === 'en' ? 'Back to Projects' : 'العودة للمشاريع'}</span>
+            </button>
+
+            <div className="space-y-4">
+              <span className="text-xs font-extrabold text-cyan-400 uppercase tracking-widest bg-cyan-500/10 px-3 py-1 rounded-full border border-cyan-500/20">
+                Case Study & Full-Stack Platform
+              </span>
+              <h1 className="text-3xl sm:text-5xl font-extrabold">Sham Tours Travel & Umrah Booking Platform</h1>
+              <p className="text-lg text-gray-300">https://shamtours.am8ed.site</p>
+            </div>
+
+            <div className={`p-8 rounded-3xl border space-y-6 ${darkMode ? 'glass-panel border-gray-800' : 'bg-white border-slate-200 shadow-md'}`}>
+              <h2 className="text-2xl font-bold text-cyan-400">1. Problem Statement</h2>
+              <p className="text-sm leading-relaxed text-gray-300">
+                Travel agencies in the Middle East struggle to present complex Umrah flight schedules, custom itinerary builders, and visa applications on mobile devices without cognitive friction.
+              </p>
+
+              <h2 className="text-2xl font-bold text-cyan-400">2. Engineered Solution</h2>
+              <p className="text-sm leading-relaxed text-gray-300">
+                Built an ultra-fast React 19 single page application featuring custom trip planning calculators, interactive Umrah package accordions, visa requirements lookup, preloaded LCP images, Google Tag Manager tracking, and direct WhatsApp lead conversion.
+              </p>
+
+              <h2 className="text-2xl font-bold text-cyan-400">3. Technical Architecture & Tech Stack</h2>
+              <div className="flex flex-wrap gap-2">
+                {['React 19', 'Vite 8', 'TailwindCSS v4', 'Framer Motion', 'Google Tag Manager (GTM)', 'Google Ads Conversion Tracking'].map(t => (
+                  <span key={t} className="px-3 py-1.5 bg-gray-900 border border-gray-800 rounded-xl text-xs font-bold text-cyan-300">{t}</span>
+                ))}
+              </div>
+
+              <h2 className="text-2xl font-bold text-cyan-400">4. Live Results & Deployment</h2>
+              <p className="text-sm leading-relaxed text-gray-300">
+                Lighthouse 100/100 Accessibility & SEO scores achieved. Live application hosted at <a href="https://shamtours.am8ed.site" target="_blank" rel="noreferrer" className="text-cyan-400 underline">https://shamtours.am8ed.site</a>. Repository at <a href="https://github.com/AmgdSMousa/shamtours" target="_blank" rel="noreferrer" className="text-cyan-400 underline">github.com/AmgdSMousa/shamtours</a>.
+              </p>
+            </div>
+          </div>
+        )}
+
+        {/* ROUTE 7: SERVICES & WEB-DEVELOPMENT (/services, /web-development, /digital-marketing) */}
+        {(currentPath === '/services' || currentPath === '/web-development' || currentPath === '/digital-marketing') && (
+          <div className="max-w-5xl mx-auto px-6 py-8 space-y-12">
+            <div className="text-center max-w-3xl mx-auto space-y-4">
+              <span className="text-blue-500 text-xs font-bold uppercase tracking-widest bg-blue-500/10 px-3 py-1 rounded-full border border-blue-500/20">
+                Services & Engineering Expertise
+              </span>
+              <h1 className="text-4xl sm:text-5xl font-extrabold">
+                {currentPath === '/web-development'
+                  ? 'Full-Stack Web Development Services in Egypt'
+                  : currentPath === '/digital-marketing'
+                  ? 'Digital Marketing & Growth Strategy in Egypt'
+                  : 'Technical & Marketing Engineering Services'}
+              </h1>
+              <p className={`text-base ${darkMode ? 'text-gray-300' : 'text-slate-600'}`}>
+                Delivering end-to-end web software, GCP cloud infrastructure, and psychology-driven digital marketing campaigns in Cairo, Egypt.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+              <div className={`p-8 rounded-3xl border space-y-4 ${darkMode ? 'glass-card border-gray-800' : 'bg-white border-slate-200 shadow-md'}`}>
+                <Code className="w-8 h-8 text-blue-500" />
+                <h2 className="text-2xl font-bold">1. Full-Stack Web Development</h2>
+                <p className="text-sm text-gray-300 leading-relaxed">
+                  Building custom single page applications, enterprise dashboards, and REST API services using React, Node.js, and PostgreSQL. Focused on ultra-fast loading, responsive UI, and clean modular code.
+                </p>
+              </div>
+
+              <div className={`p-8 rounded-3xl border space-y-4 ${darkMode ? 'glass-card border-gray-800' : 'bg-white border-slate-200 shadow-md'}`}>
+                <Server className="w-8 h-8 text-indigo-500" />
+                <h2 className="text-2xl font-bold">2. Cloud Sysadmin & DevOps</h2>
+                <p className="text-sm text-gray-300 leading-relaxed">
+                  Provisioning and hardening Linux virtual private servers on Google Cloud Platform (GCP). Configuring Docker containers, SSH port forwarding, Nginx reverse proxies, and automated deployment pipelines.
+                </p>
+              </div>
+
+              <div className={`p-8 rounded-3xl border space-y-4 ${darkMode ? 'glass-card border-gray-800' : 'bg-white border-slate-200 shadow-md'}`}>
+                <Globe className="w-8 h-8 text-cyan-500" />
+                <h2 className="text-2xl font-bold">3. Technical SEO & Conversion Optimization</h2>
+                <p className="text-sm text-gray-300 leading-relaxed">
+                  Implementing Schema.org JSON-LD structured data, Google Tag Manager event tracking, Open Graph cards, and performance optimization to turn web traffic into active customers.
+                </p>
+              </div>
+
+              <div className={`p-8 rounded-3xl border space-y-4 ${darkMode ? 'glass-card border-gray-800' : 'bg-white border-slate-200 shadow-md'}`}>
+                <Brain className="w-8 h-8 text-emerald-500" />
+                <h2 className="text-2xl font-bold">4. Consumer Psychology & Marketing</h2>
+                <p className="text-sm text-gray-300 leading-relaxed">
+                  Applying behavioral psychology principles to user onboarding, decision-making funnels, Meta ad creative design, and automated WhatsApp communication workflows.
+                </p>
+              </div>
+            </div>
+
+            <div className="text-center pt-4">
+              <button onClick={() => navigate('/contact')} className="bg-blue-600 hover:bg-blue-500 text-white font-bold px-8 py-3.5 rounded-xl shadow-xl shadow-blue-600/30">
+                {lang === 'en' ? 'Request Service Consultation' : 'اطلب استشارة فنية لمشروعك'}
+              </button>
+            </div>
+          </div>
+        )}
+
+        {/* ROUTE 8: INSIGHTS (/insights) */}
+        {currentPath === '/insights' && (
+          <div className="max-w-4xl mx-auto px-6 py-8 space-y-10">
+            <div className="text-center space-y-4">
+              <h1 className="text-4xl sm:text-5xl font-extrabold">{lang === 'en' ? 'Insights & Technical Articles' : 'المقالات والرؤى البرمجية'}</h1>
+              <p className="text-base text-gray-300">
+                Crafting Digital Systems Driven by Code & Consumer Psychology.
+              </p>
+            </div>
+
+            <div className="space-y-6">
+              <article className={`p-8 rounded-3xl border space-y-3 ${darkMode ? 'glass-card border-gray-800' : 'bg-white border-slate-200 shadow-md'}`}>
+                <span className="text-xs font-bold text-blue-400">Technical Article • Web Development & Psychology</span>
+                <h2 className="text-2xl font-bold">Why Technical Code Must Bridge With Consumer Psychology in Modern Web Apps</h2>
+                <p className="text-sm text-gray-300 leading-relaxed">
+                  Building software isn't just about passing unit tests or choosing database indexes. It's about designing decision-making architecture. Reducing cognitive friction at key conversion touchpoints determines whether a user abandons a form or completes a booking.
+                </p>
+              </article>
+
+              <article className={`p-8 rounded-3xl border space-y-3 ${darkMode ? 'glass-card border-gray-800' : 'bg-white border-slate-200 shadow-md'}`}>
+                <span className="text-xs font-bold text-indigo-400">Infrastructure • Cloud Sysadmin</span>
+                <h2 className="text-2xl font-bold">Hardening Linux VPS Compute Nodes on GCP for High Uptime</h2>
+                <p className="text-sm text-gray-300 leading-relaxed">
+                  Best practices for key-only SSH authentication, Docker containerization, custom firewall rules, and automated shell script monitoring to maintain 99.9% uptime on cloud virtual servers.
+                </p>
+              </article>
+            </div>
+          </div>
+        )}
+
+        {/* ROUTE 9: CONTACT (/contact) */}
+        {currentPath === '/contact' && (
+          <div className="max-w-4xl mx-auto px-6 py-8 space-y-10">
+            <div className="text-center space-y-4 max-w-2xl mx-auto">
+              <h1 className="text-4xl sm:text-5xl font-extrabold">{lang === 'en' ? 'Get In Touch' : 'تواصل مع أمجد سيد'}</h1>
+              <p className="text-base text-gray-300">
+                {lang === 'en'
+                  ? 'Have a web development, cloud infrastructure, or digital marketing project? Reach out directly.'
+                  : 'هل لديك مشروع برمجي، استشارة خوادم سحابية، أو تسويق رقمي؟ تواصل معي مباشرة.'}
+              </p>
+            </div>
+
+            <div className={`p-8 sm:p-12 rounded-3xl border space-y-6 ${darkMode ? 'glass-panel border-gray-800' : 'bg-white border-slate-200 shadow-md'}`}>
+              <form onSubmit={handleFormSubmit} className="space-y-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-xs font-bold text-gray-400 mb-1.5">{lang === 'en' ? 'Full Name' : 'الاسم الكامل'}</label>
+                    <input
+                      type="text"
+                      required
+                      value={formData.name}
+                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                      placeholder="Amged Sayed"
+                      className="w-full bg-gray-900 border border-gray-800 rounded-xl p-3 text-sm text-white focus:border-blue-500 focus:outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold text-gray-400 mb-1.5">{lang === 'en' ? 'Email Address' : 'البريد الإلكتروني'}</label>
+                    <input
+                      type="email"
+                      required
+                      value={formData.email}
+                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                      placeholder="amgedsayed2001@gmail.com"
+                      className="w-full bg-gray-900 border border-gray-800 rounded-xl p-3 text-sm text-white focus:border-blue-500 focus:outline-none"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold text-gray-400 mb-1.5">{lang === 'en' ? 'Subject' : 'الموضوع'}</label>
+                  <input
+                    type="text"
+                    value={formData.subject}
+                    onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
+                    placeholder="Web Development Project Inquiry"
+                    className="w-full bg-gray-900 border border-gray-800 rounded-xl p-3 text-sm text-white focus:border-blue-500 focus:outline-none"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold text-gray-400 mb-1.5">{lang === 'en' ? 'Message' : 'الرسالة'}</label>
+                  <textarea
+                    rows={4}
+                    required
+                    value={formData.message}
+                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                    placeholder="Tell me about your project goals..."
+                    className="w-full bg-gray-900 border border-gray-800 rounded-xl p-3 text-sm text-white focus:border-blue-500 focus:outline-none"
+                  />
+                </div>
+
+                <button
+                  type="submit"
+                  disabled={isSubmitting}
+                  className="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-3.5 rounded-xl transition flex items-center justify-center gap-2 shadow-xl shadow-blue-600/30"
+                >
+                  <Send className="w-4 h-4" />
+                  <span>{isSubmitting ? 'Sending...' : (lang === 'en' ? 'Send Message' : 'إرسال الرسالة')}</span>
+                </button>
+              </form>
+
+              {formSubmitted && (
+                <div className="p-4 bg-emerald-500/10 border border-emerald-500/20 rounded-xl text-emerald-400 text-center font-bold text-sm">
+                  {lang === 'en' ? 'Thank you! Your message has been received.' : 'شكراً لك! تم استلام رسالتك بنجاح.'}
+                </div>
+              )}
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-center">
+              <a href="mailto:amgedsayed2001@gmail.com" className={`p-6 rounded-2xl border transition ${darkMode ? 'bg-gray-900 border-gray-800 hover:border-blue-500' : 'bg-white border-slate-200'}`}>
+                <Mail className="w-6 h-6 text-blue-500 mx-auto mb-2" />
+                <span className="text-xs font-bold block text-gray-400">Email</span>
+                <span className="text-sm font-bold text-white">amgedsayed2001@gmail.com</span>
+              </a>
+
+              <a href="https://github.com/AmgdSMousa" target="_blank" rel="noreferrer" className={`p-6 rounded-2xl border transition ${darkMode ? 'bg-gray-900 border-gray-800 hover:border-blue-500' : 'bg-white border-slate-200'}`}>
+                <GithubIcon className="w-6 h-6 text-blue-500 mx-auto mb-2" />
+                <span className="text-xs font-bold block text-gray-400">GitHub</span>
+                <span className="text-sm font-bold text-white">github.com/AmgdSMousa</span>
+              </a>
+            </div>
+          </div>
+        )}
+
       </main>
 
-      {/* Footer */}
-      <footer className={`py-10 px-6 border-t z-10 relative text-sm font-medium ${darkMode ? 'border-gray-900 text-gray-300' : 'border-slate-200 text-slate-700'}`}>
-        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4">
-          <p>© {new Date().getFullYear()} Amged Sayed. All rights reserved.</p>
-          <div className="flex items-center gap-6">
-            <a href="#about" className="hover:text-blue-500 transition">{lang === 'en' ? 'About' : 'عن المطور'}</a>
-            <a href="#projects" className="hover:text-blue-500 transition">{lang === 'en' ? 'Projects' : 'المشاريع'}</a>
-            <a href="#contact" className="hover:text-blue-500 transition">{lang === 'en' ? 'Contact' : 'تواصل معي'}</a>
+      {/* Footer Landmark */}
+      <footer className={`py-12 px-6 border-t ${darkMode ? 'bg-gray-950 border-gray-800/80 text-gray-400' : 'bg-white border-slate-200 text-slate-600'}`}>
+        <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+          <div className="flex items-center gap-2 text-sm font-bold">
+            <span>© {new Date().getFullYear()} Amged Sayed. All rights reserved.</span>
+          </div>
+
+          <div className="flex flex-wrap justify-center gap-6 text-xs font-semibold">
+            <button onClick={() => navigate('/')} className="hover:text-blue-500">Home</button>
+            <button onClick={() => navigate('/about')} className="hover:text-blue-500">About</button>
+            <button onClick={() => navigate('/projects')} className="hover:text-blue-500">Projects</button>
+            <button onClick={() => navigate('/services')} className="hover:text-blue-500">Services</button>
+            <button onClick={() => navigate('/web-development')} className="hover:text-blue-500">Web Dev Egypt</button>
+            <button onClick={() => navigate('/digital-marketing')} className="hover:text-blue-500">Digital Marketing Egypt</button>
+            <button onClick={() => navigate('/insights')} className="hover:text-blue-500">Insights</button>
+            <button onClick={() => navigate('/contact')} className="hover:text-blue-500">Contact</button>
+          </div>
+
+          <div className="flex items-center gap-4">
+            <a href="https://github.com/AmgdSMousa" target="_blank" rel="noreferrer" className="hover:text-white transition">
+              <GithubIcon className="w-5 h-5" />
+            </a>
+            <a href="https://linkedin.com/in/amged-sayed" target="_blank" rel="noreferrer" className="hover:text-white transition">
+              <LinkedinIcon className="w-5 h-5" />
+            </a>
           </div>
         </div>
       </footer>
 
-      {/* Back to Top Button */}
+      {/* Scroll To Top Button */}
       {showBackToTop && (
         <button
-          onClick={scrollToTop}
-          className="fixed bottom-6 left-6 z-40 p-3.5 rounded-full bg-blue-600 text-white shadow-xl shadow-blue-600/30 hover:bg-blue-500 hover:scale-110 transition-all"
-          aria-label="Back to Top"
+          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+          className="fixed bottom-6 left-6 z-40 p-3 bg-blue-600 text-white rounded-full shadow-2xl hover:bg-blue-500 transition hover:scale-110"
+          aria-label="Back to top"
         >
           <ArrowUp className="w-5 h-5" />
         </button>
