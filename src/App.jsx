@@ -974,11 +974,25 @@ function App() {
           </div>
 
           <div className="flex items-center gap-4">
-            <a href="https://github.com/AmgdSMousa" target="_blank" rel="noreferrer" className="hover:text-white transition">
+            <a
+              href="https://github.com/AmgdSMousa"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Amged Sayed GitHub Profile"
+              className="hover:text-white transition"
+            >
               <GithubIcon className="w-5 h-5" />
+              <span className="sr-only">Amged Sayed GitHub Profile</span>
             </a>
-            <a href="https://linkedin.com/in/amged-sayed" target="_blank" rel="noreferrer" className="hover:text-white transition">
+            <a
+              href="https://linkedin.com/in/amged-sayed"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Amged Sayed LinkedIn Profile"
+              className="hover:text-white transition"
+            >
               <LinkedinIcon className="w-5 h-5" />
+              <span className="sr-only">Amged Sayed LinkedIn Profile</span>
             </a>
           </div>
         </div>
