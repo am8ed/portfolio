@@ -1060,18 +1060,18 @@ function App({ initialPath, initialLang } = {}) {
       <footer className={`py-12 px-6 border-t ${darkMode ? 'bg-gray-950 border-gray-800/80 text-gray-400' : 'bg-white border-slate-200 text-slate-600'}`}>
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="flex items-center gap-2 text-sm font-bold">
-            <span>© {new Date().getFullYear()} Amged Sayed. All rights reserved.</span>
+            <span>{lang === 'en' ? `© ${new Date().getFullYear()} Amged Sayed. All rights reserved.` : `© ${new Date().getFullYear()} أمجد سيد. جميع الحقوق محفوظة.`}</span>
           </div>
 
           <div className="flex flex-wrap justify-center gap-6 text-xs font-semibold">
-            <button onClick={() => navigate('/')} className="hover:text-blue-500">Home</button>
-            <button onClick={() => navigate('/about')} className="hover:text-blue-500">About</button>
-            <button onClick={() => navigate('/projects')} className="hover:text-blue-500">Projects</button>
-            <button onClick={() => navigate('/services')} className="hover:text-blue-500">Services</button>
-            <button onClick={() => navigate('/web-development')} className="hover:text-blue-500">Web Dev Egypt</button>
-            <button onClick={() => navigate('/digital-marketing')} className="hover:text-blue-500">Digital Marketing Egypt</button>
-            <button onClick={() => navigate('/insights')} className="hover:text-blue-500">Insights</button>
-            <button onClick={() => navigate('/contact')} className="hover:text-blue-500">Contact</button>
+            <button onClick={() => navigate('/')} className="hover:text-blue-500">{lang === 'en' ? 'Home' : 'الرئيسية'}</button>
+            <button onClick={() => navigate('/about')} className="hover:text-blue-500">{lang === 'en' ? 'About' : 'عن المطور'}</button>
+            <button onClick={() => navigate('/projects')} className="hover:text-blue-500">{lang === 'en' ? 'Projects' : 'المشاريع'}</button>
+            <button onClick={() => navigate('/services')} className="hover:text-blue-500">{lang === 'en' ? 'Services' : 'الخدمات'}</button>
+            <button onClick={() => navigate('/web-development')} className="hover:text-blue-500">{lang === 'en' ? 'Web Dev Egypt' : 'تطوير الويب في مصر'}</button>
+            <button onClick={() => navigate('/digital-marketing')} className="hover:text-blue-500">{lang === 'en' ? 'Digital Marketing Egypt' : 'التسويق الرقمي في مصر'}</button>
+            <button onClick={() => navigate('/insights')} className="hover:text-blue-500">{lang === 'en' ? 'Insights' : 'المقالات'}</button>
+            <button onClick={() => navigate('/contact')} className="hover:text-blue-500">{lang === 'en' ? 'Contact' : 'تواصل معي'}</button>
           </div>
 
           <div className="flex items-center gap-4">
@@ -1083,7 +1083,7 @@ function App({ initialPath, initialLang } = {}) {
               className="hover:text-white transition"
             >
               <GithubIcon className="w-5 h-5" />
-              <span className="sr-only">Amged Sayed GitHub Profile</span>
+              <span className="sr-only">{lang === 'en' ? 'Amged Sayed GitHub Profile' : 'حساب أمجد سيد على GitHub'}</span>
             </a>
             <a
               href="https://linkedin.com/in/amged-sayed"
@@ -1093,7 +1093,7 @@ function App({ initialPath, initialLang } = {}) {
               className="hover:text-white transition"
             >
               <LinkedinIcon className="w-5 h-5" />
-              <span className="sr-only">Amged Sayed LinkedIn Profile</span>
+              <span className="sr-only">{lang === 'en' ? 'Amged Sayed LinkedIn Profile' : 'حساب أمجد سيد على LinkedIn'}</span>
             </a>
           </div>
         </div>
