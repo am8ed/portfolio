@@ -31,6 +31,10 @@ import {
   ArrowRight
 } from 'lucide-react';
 
+// Client inquiries go to this inbox. The page never sends anything itself:
+// it opens a mail draft the visitor sends from their own mail app.
+const CONTACT_EMAIL = 'amgd.sayed@gmail.com';
+
 const LinkedinIcon = ({ className = "w-5 h-5" }) => (
   <svg className={className} fill="currentColor" viewBox="0 0 24 24">
     <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
@@ -126,8 +130,14 @@ function App() {
 
   // Contact form state
   const [formData, setFormData] = useState({ name: '', email: '', subject: '', message: '' });
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [formSubmitted, setFormSubmitted] = useState(false);
+  const [formError, setFormError] = useState('');
+  const [draftLink, setDraftLink] = useState('');
+
+  const buildMailto = (d) => {
+    const subject = d.subject || 'Project inquiry from am8ed.site';
+    const body = `${d.message}\n\n—\n${d.name}\n${d.email}`;
+    return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  };
 
   const handleCopyEmail = () => {
     navigator.clipboard.writeText('amgd.sayed@gmail.com');
@@ -137,18 +147,29 @@ function App() {
 
   const handleFormSubmit = (e) => {
     e.preventDefault();
-    if (!formData.name || !formData.email || !formData.message) return;
-    setIsSubmitting(true);
-
-    setTimeout(() => {
-      setIsSubmitting(false);
-      setFormSubmitted(true);
-      setFormData({ name: '', email: '', subject: '', message: '' });
-      setTimeout(() => setFormSubmitted(false), 5000);
-    }, 1000);
+    if (!formData.name || !formData.email || !formData.message) {
+      setFormError(lang === 'en' ? 'Add your name, your email and a line about the project first.' : 'اكتب اسمك وبريدك وسطر عن المشروع الأول.');
+      return;
+    }
+    const link = buildMailto(formData);
+    setDraftLink(link);
+    setFormError('');
+    window.location.href = link;
   };
 
   const projects = [
+    {
+      id: 'dealers-state',
+      title: lang === 'en' ? 'Dealers State — Real Estate Marketplace' : 'ديلرز ستيت — منصة عقارية',
+      category: 'web',
+      description: lang === 'en'
+        ? 'Real-estate marketplace for Egypt in Arabic, English and German: developer and project pages with live prices, consultation requests, and a public API.'
+        : 'منصة عقارات لمصر بثلاث لغات: عربي وإنجليزي وألماني. صفحات المطورين والمشاريع بأسعار محدثة، وطلبات استشارة، وواجهة API عامة.',
+      tags: ['AR / EN / DE', 'PostgreSQL', 'Public API', 'Live Pricing'],
+      icon: <Globe className="w-6 h-6 text-blue-400" />,
+      featured: true,
+      link: 'https://dealersstate.com'
+    },
     {
       id: 'shamtours',
       slug: '/projects/shamtours',
@@ -160,7 +181,7 @@ function App() {
       tags: ['React 19', 'TailwindCSS v4', 'Framer Motion', 'Trip Planner', 'Responsive UI'],
       icon: <Globe className="w-6 h-6 text-cyan-400" />,
       featured: true,
-      github: 'https://github.com/AmgdSMousa/shamtours',
+      github: 'https://github.com/am8ed/shamtours',
       link: 'https://shamtours.am8ed.site'
     },
     {
@@ -174,7 +195,6 @@ function App() {
       tags: ['React.js', 'Firebase', 'Leaflet Maps', 'Real-time API', 'PWA'],
       icon: <Globe className="w-6 h-6 text-amber-400" />,
       featured: true,
-      github: 'https://github.com/AmgdSMousa/3atlan',
       link: 'https://3atlan.am8ed.site'
     },
     {
@@ -188,7 +208,7 @@ function App() {
       tags: ['TypeScript', 'Node.js', 'WhatsApp API', 'Automation', 'Prisma'],
       icon: <MessageSquare className="w-6 h-6 text-emerald-400" />,
       featured: true,
-      github: 'https://github.com/AmgdSMousa/wa-sender',
+      github: 'https://github.com/am8ed/wa-sender',
       link: 'https://wa-sender.am8ed.site'
     },
     {
@@ -201,7 +221,7 @@ function App() {
       tags: ['Python', 'OSINT', 'Security Audit', 'Automation'],
       icon: <Search className="w-6 h-6 text-amber-400" />,
       featured: true,
-      github: 'https://github.com/AmgdSMousa/phonescanner'
+      github: 'https://github.com/am8ed/phonescanner'
     },
     {
       id: 'fursatsafar',
@@ -378,23 +398,23 @@ function App() {
               {/* Status Badge */}
               <div className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold mb-8 border backdrop-blur-md ${darkMode ? 'bg-blue-950/50 border-blue-800/50 text-blue-300' : 'bg-blue-50 border-blue-200 text-blue-700'}`}>
                 <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                <span>{lang === 'en' ? 'Senior Full-Stack Developer & Digital Marketing Expert in Egypt' : 'مطور فول ستاك ومسوق رقمي خبير في مصر'}</span>
+                <span>{lang === 'en' ? 'Available for remote projects' : 'متاح لمشاريع عن بُعد'}</span>
               </div>
 
               {/* Core Positioning Headline */}
               <h1 className="text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight mb-6 max-w-4xl leading-tight">
                 {lang === 'en' ? (
                   <>
-                    Crafting Digital Systems Driven by{' '}
+                    I build the web products your business{' '}
                     <span className="bg-gradient-to-r from-blue-500 via-cyan-400 to-indigo-400 bg-clip-text text-transparent">
-                      Code & Consumer Psychology
+                      runs on.
                     </span>
                   </>
                 ) : (
                   <>
-                    بناء أنظمة رقمية متكاملة تدمج{' '}
+                    ببني المنتجات اللي{' '}
                     <span className="bg-gradient-to-r from-blue-500 via-cyan-400 to-indigo-400 bg-clip-text text-transparent">
-                      الكود مع سيكولوجية المستهلك
+                      شغلك بيعتمد عليها.
                     </span>
                   </>
                 )}
@@ -677,7 +697,7 @@ function App() {
 
               <h2 className="text-2xl font-bold text-amber-400">4. Live Results & Deployment</h2>
               <p className="text-sm leading-relaxed text-gray-300">
-                Deployed live on Vercel infrastructure at <a href="https://3atlan.am8ed.site" target="_blank" rel="noreferrer" className="text-amber-400 underline">https://3atlan.am8ed.site</a>. Source repository hosted at <a href="https://github.com/AmgdSMousa/3atlan" target="_blank" rel="noreferrer" className="text-amber-400 underline">github.com/AmgdSMousa/3atlan</a>.
+                Live at <a href="https://3atlan.am8ed.site" target="_blank" rel="noreferrer" className="text-amber-400 underline">3atlan.am8ed.site</a>.
               </p>
             </div>
           </div>
@@ -719,7 +739,7 @@ function App() {
 
               <h2 className="text-2xl font-bold text-emerald-400">4. Live Results & Deployment</h2>
               <p className="text-sm leading-relaxed text-gray-300">
-                Achieved 99.8% safe delivery rate across high-volume notification dispatches. Live application hosted at <a href="https://wa-sender.am8ed.site" target="_blank" rel="noreferrer" className="text-emerald-400 underline">https://wa-sender.am8ed.site</a>. GitHub code at <a href="https://github.com/AmgdSMousa/wa-sender" target="_blank" rel="noreferrer" className="text-emerald-400 underline">github.com/AmgdSMousa/wa-sender</a>.
+                Achieved 99.8% safe delivery rate across high-volume notification dispatches. Live application hosted at <a href="https://wa-sender.am8ed.site" target="_blank" rel="noreferrer" className="text-emerald-400 underline">https://wa-sender.am8ed.site</a>. GitHub code at <a href="https://github.com/am8ed/wa-sender" target="_blank" rel="noreferrer" className="text-emerald-400 underline">github.com/am8ed/wa-sender</a>.
               </p>
             </div>
           </div>
@@ -761,7 +781,7 @@ function App() {
 
               <h2 className="text-2xl font-bold text-cyan-400">4. Live Results & Deployment</h2>
               <p className="text-sm leading-relaxed text-gray-300">
-                Lighthouse 100/100 Accessibility & SEO scores achieved. Live application hosted at <a href="https://shamtours.am8ed.site" target="_blank" rel="noreferrer" className="text-cyan-400 underline">https://shamtours.am8ed.site</a>. Repository at <a href="https://github.com/AmgdSMousa/shamtours" target="_blank" rel="noreferrer" className="text-cyan-400 underline">github.com/AmgdSMousa/shamtours</a>.
+                Lighthouse 100/100 Accessibility & SEO scores achieved. Live application hosted at <a href="https://shamtours.am8ed.site" target="_blank" rel="noreferrer" className="text-cyan-400 underline">https://shamtours.am8ed.site</a>. Repository at <a href="https://github.com/am8ed/shamtours" target="_blank" rel="noreferrer" className="text-cyan-400 underline">github.com/am8ed/shamtours</a>.
               </p>
             </div>
           </div>
@@ -891,7 +911,7 @@ function App() {
                       required
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      placeholder="amgedsayed2001@gmail.com"
+                      placeholder="you@company.com"
                       className="w-full bg-gray-900 border border-gray-800 rounded-xl p-3 text-sm text-white focus:border-blue-500 focus:outline-none"
                     />
                   </div>
@@ -922,32 +942,49 @@ function App() {
 
                 <button
                   type="submit"
-                  disabled={isSubmitting}
                   className="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-3.5 rounded-xl transition flex items-center justify-center gap-2 shadow-xl shadow-blue-600/30"
                 >
                   <Send className="w-4 h-4" />
-                  <span>{isSubmitting ? 'Sending...' : (lang === 'en' ? 'Send Message' : 'إرسال الرسالة')}</span>
+                  <span>{lang === 'en' ? 'Open email draft' : 'افتح مسودة البريد'}</span>
                 </button>
               </form>
 
-              {formSubmitted && (
-                <div className="p-4 bg-emerald-500/10 border border-emerald-500/20 rounded-xl text-emerald-400 text-center font-bold text-sm">
-                  {lang === 'en' ? 'Thank you! Your message has been received.' : 'شكراً لك! تم استلام رسالتك بنجاح.'}
+              {formError && (
+                <div className="p-4 bg-red-500/10 border border-red-500/30 rounded-xl text-red-300 text-sm space-y-2">
+                  <p className="font-bold">{formError}</p>
+                  {draftLink && (
+                    <a href={draftLink} className="inline-block underline font-bold">
+                      {CONTACT_EMAIL}
+                    </a>
+                  )}
+                </div>
+              )}
+
+              {draftLink && !formError && (
+                <div className="p-4 bg-blue-500/10 border border-blue-500/30 rounded-xl text-blue-200 text-sm space-y-2">
+                  <p className="font-bold">
+                    {lang === 'en'
+                      ? 'Your message is ready in your mail app. Send it from there.'
+                      : 'رسالتك جاهزة في تطبيق البريد. أرسلها من هناك.'}
+                  </p>
+                  <a href={draftLink} className="inline-block underline font-bold">
+                    {lang === 'en' ? 'Open it again' : 'افتحها مرة أخرى'}
+                  </a>
                 </div>
               )}
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-center">
-              <a href="mailto:amgedsayed2001@gmail.com" className={`p-6 rounded-2xl border transition ${darkMode ? 'bg-gray-900 border-gray-800 hover:border-blue-500' : 'bg-white border-slate-200'}`}>
+              <a href="mailto:amgd.sayed@gmail.com" className={`p-6 rounded-2xl border transition ${darkMode ? 'bg-gray-900 border-gray-800 hover:border-blue-500' : 'bg-white border-slate-200'}`}>
                 <Mail className="w-6 h-6 text-blue-500 mx-auto mb-2" />
                 <span className="text-xs font-bold block text-gray-400">Email</span>
-                <span className="text-sm font-bold text-white">amgedsayed2001@gmail.com</span>
+                <span className="text-sm font-bold text-white">amgd.sayed@gmail.com</span>
               </a>
 
-              <a href="https://github.com/AmgdSMousa" target="_blank" rel="noreferrer" className={`p-6 rounded-2xl border transition ${darkMode ? 'bg-gray-900 border-gray-800 hover:border-blue-500' : 'bg-white border-slate-200'}`}>
+              <a href="https://github.com/am8ed" target="_blank" rel="noreferrer" className={`p-6 rounded-2xl border transition ${darkMode ? 'bg-gray-900 border-gray-800 hover:border-blue-500' : 'bg-white border-slate-200'}`}>
                 <GithubIcon className="w-6 h-6 text-blue-500 mx-auto mb-2" />
                 <span className="text-xs font-bold block text-gray-400">GitHub</span>
-                <span className="text-sm font-bold text-white">github.com/AmgdSMousa</span>
+                <span className="text-sm font-bold text-white">github.com/am8ed</span>
               </a>
             </div>
           </div>
@@ -975,7 +1012,7 @@ function App() {
 
           <div className="flex items-center gap-4">
             <a
-              href="https://github.com/AmgdSMousa"
+              href="https://github.com/am8ed"
               target="_blank"
               rel="noreferrer"
               aria-label="Amged Sayed GitHub Profile"
