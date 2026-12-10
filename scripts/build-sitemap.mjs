@@ -11,7 +11,7 @@ const entries = [];
 for (const route of ROUTES) {
   const en = urlFor(route.path, 'en');
   const ar = urlFor(route.path, 'ar');
-  for (const [loc, lang] of [[en, 'en'], [ar, 'ar']]) {
+  for (const loc of [en, ar]) {
     entries.push(`  <url>
     <loc>${loc}</loc>
     <lastmod>${lastmod}</lastmod>
