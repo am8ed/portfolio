@@ -609,10 +609,10 @@ function App({ initialPath, initialLang } = {}) {
                   <span>{lang === 'en' ? 'Full-Stack Development Stack' : 'تقنيات الفول ستاك'}</span>
                 </h3>
                 <ul className="space-y-2 text-sm text-gray-300">
-                  <li>• React.js, React 19, Vite, Tailwind CSS v4</li>
-                  <li>• Node.js, Express.js, TypeScript, Python</li>
-                  <li>• PostgreSQL, MongoDB, Redis, Prisma ORM</li>
-                  <li>• REST API Design, GraphQL, WebSockets</li>
+                  <li>• React.js وReact 19 وVite وTailwind CSS v4</li>
+                  <li>• Node.js وExpress.js وTypeScript وPython</li>
+                  <li>• PostgreSQL وMongoDB وRedis وPrisma ORM</li>
+                  <li>• {lang === 'en' ? 'REST API Design, GraphQL, WebSockets' : 'تصميم REST API وGraphQL وWebSockets'}</li>
                 </ul>
               </div>
 
@@ -623,9 +623,9 @@ function App({ initialPath, initialLang } = {}) {
                 </h3>
                 <ul className="space-y-2 text-sm text-gray-300">
                   <li>• Google Cloud Platform (GCP Compute Engine)</li>
-                  <li>• Linux/Ubuntu/Debian Sysadmin & SSH Hardening</li>
-                  <li>• Docker Containers, Nginx Reverse Proxy</li>
-                  <li>• ADB Remote Streaming & Bash Automation</li>
+                  <li>• {lang === 'en' ? 'Linux/Ubuntu/Debian Sysadmin & SSH Hardening' : 'إدارة خوادم Linux/Ubuntu/Debian وتأمين SSH'}</li>
+                  <li>• {lang === 'en' ? 'Docker Containers, Nginx Reverse Proxy' : 'حاويات Docker ووكيل Nginx العكسي'}</li>
+                  <li>• {lang === 'en' ? 'ADB Remote Streaming & Bash Automation' : 'بث ADB عن بُعد وأتمتة Bash'}</li>
                 </ul>
               </div>
             </div>
@@ -821,50 +821,60 @@ function App({ initialPath, initialLang } = {}) {
           <div className="max-w-5xl mx-auto px-6 py-8 space-y-12">
             <div className="text-center max-w-3xl mx-auto space-y-4">
               <span className="text-blue-500 text-xs font-bold uppercase tracking-widest bg-blue-500/10 px-3 py-1 rounded-full border border-blue-500/20">
-                Services & Engineering Expertise
+                {lang === 'en' ? 'Services & Engineering Expertise' : 'الخدمات والخبرة الهندسية'}
               </span>
               <h1 className="text-4xl sm:text-5xl font-extrabold">
                 {currentPath === '/web-development'
-                  ? 'Full-Stack Web Development Services in Egypt'
+                  ? (lang === 'en' ? 'Full-Stack Web Development Services in Egypt' : 'خدمات تطوير الويب المتكامل في مصر')
                   : currentPath === '/digital-marketing'
-                  ? 'Digital Marketing & Growth Strategy in Egypt'
-                  : 'Technical & Marketing Engineering Services'}
+                  ? (lang === 'en' ? 'Digital Marketing & Growth Strategy in Egypt' : 'التسويق الرقمي واستراتيجية النمو في مصر')
+                  : (lang === 'en' ? 'Technical & Marketing Engineering Services' : 'خدمات هندسية وتسويقية')}
               </h1>
               <p className={`text-base ${darkMode ? 'text-gray-300' : 'text-slate-600'}`}>
-                Delivering end-to-end web software, GCP cloud infrastructure, and psychology-driven digital marketing campaigns in Cairo, Egypt.
+                {lang === 'en'
+                  ? 'Delivering end-to-end web software, GCP cloud infrastructure, and psychology-driven digital marketing campaigns in Cairo, Egypt.'
+                  : 'تقديم برمجيات ويب متكاملة، وبنية سحابية على GCP، وحملات تسويق رقمي مبنية على سلوك المستخدم، من القاهرة، مصر.'}
               </p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               <div className={`p-8 rounded-3xl border space-y-4 ${darkMode ? 'glass-card border-gray-800' : 'bg-white border-slate-200 shadow-md'}`}>
                 <Code className="w-8 h-8 text-blue-500" />
-                <h2 className="text-2xl font-bold">1. Full-Stack Web Development</h2>
+                <h2 className="text-2xl font-bold">{lang === 'en' ? '1. Full-Stack Web Development' : '١. تطوير ويب متكامل'}</h2>
                 <p className="text-sm text-gray-300 leading-relaxed">
-                  Building custom single page applications, enterprise dashboards, and REST API services using React, Node.js, and PostgreSQL. Focused on ultra-fast loading, responsive UI, and clean modular code.
+                  {lang === 'en'
+                    ? 'Building custom single page applications, enterprise dashboards, and REST API services using React, Node.js, and PostgreSQL. Focused on ultra-fast loading, responsive UI, and clean modular code.'
+                    : 'بناء تطبيقات صفحة واحدة مخصصة، ولوحات تحكم للشركات، وخدمات REST API باستخدام React وNode.js وPostgreSQL، مع تركيز على سرعة التحميل وتجاوب الواجهة ونظافة الكود وتنظيمه.'}
                 </p>
               </div>
 
               <div className={`p-8 rounded-3xl border space-y-4 ${darkMode ? 'glass-card border-gray-800' : 'bg-white border-slate-200 shadow-md'}`}>
                 <Server className="w-8 h-8 text-indigo-500" />
-                <h2 className="text-2xl font-bold">2. Cloud Sysadmin & DevOps</h2>
+                <h2 className="text-2xl font-bold">{lang === 'en' ? '2. Cloud Sysadmin & DevOps' : '٢. إدارة الخوادم و DevOps'}</h2>
                 <p className="text-sm text-gray-300 leading-relaxed">
-                  Provisioning and hardening Linux virtual private servers on Google Cloud Platform (GCP). Configuring Docker containers, SSH port forwarding, Nginx reverse proxies, and automated deployment pipelines.
+                  {lang === 'en'
+                    ? 'Provisioning and hardening Linux virtual private servers on Google Cloud Platform (GCP). Configuring Docker containers, SSH port forwarding, Nginx reverse proxies, and automated deployment pipelines.'
+                    : 'تجهيز وتأمين خوادم Linux الافتراضية على Google Cloud Platform (GCP)، وإعداد حاويات Docker وتحويل منافذ SSH ووكلاء Nginx العكسيين ومسارات النشر الآلي.'}
                 </p>
               </div>
 
               <div className={`p-8 rounded-3xl border space-y-4 ${darkMode ? 'glass-card border-gray-800' : 'bg-white border-slate-200 shadow-md'}`}>
                 <Globe className="w-8 h-8 text-cyan-500" />
-                <h2 className="text-2xl font-bold">3. Technical SEO & Conversion Optimization</h2>
+                <h2 className="text-2xl font-bold">{lang === 'en' ? '3. Technical SEO & Conversion Optimization' : '٣. تحسين محركات البحث التقني وتحسين التحويل'}</h2>
                 <p className="text-sm text-gray-300 leading-relaxed">
-                  Implementing Schema.org JSON-LD structured data, Google Tag Manager event tracking, Open Graph cards, and performance optimization to turn web traffic into active customers.
+                  {lang === 'en'
+                    ? 'Implementing Schema.org JSON-LD structured data, Google Tag Manager event tracking, Open Graph cards, and performance optimization to turn web traffic into active customers.'
+                    : 'تطبيق البيانات المنظمة Schema.org JSON-LD، وتتبع الأحداث عبر Google Tag Manager، وبطاقات Open Graph، وتحسين الأداء لتحويل زيارات الموقع إلى عملاء فعليين.'}
                 </p>
               </div>
 
               <div className={`p-8 rounded-3xl border space-y-4 ${darkMode ? 'glass-card border-gray-800' : 'bg-white border-slate-200 shadow-md'}`}>
                 <Brain className="w-8 h-8 text-emerald-500" />
-                <h2 className="text-2xl font-bold">4. Consumer Psychology & Marketing</h2>
+                <h2 className="text-2xl font-bold">{lang === 'en' ? '4. Consumer Psychology & Marketing' : '٤. سلوك المستهلك والتسويق'}</h2>
                 <p className="text-sm text-gray-300 leading-relaxed">
-                  Applying behavioral psychology principles to user onboarding, decision-making funnels, Meta ad creative design, and automated WhatsApp communication workflows.
+                  {lang === 'en'
+                    ? 'Applying behavioral psychology principles to user onboarding, decision-making funnels, Meta ad creative design, and automated WhatsApp communication workflows.'
+                    : 'تطبيق مبادئ علم النفس السلوكي على تهيئة المستخدم الجديد، ومسارات اتخاذ القرار، وتصميم إعلانات Meta، ومسارات التواصل الآلي على WhatsApp.'}
                 </p>
               </div>
             </div>
@@ -902,24 +912,30 @@ function App({ initialPath, initialLang } = {}) {
             <div className="text-center space-y-4">
               <h1 className="text-4xl sm:text-5xl font-extrabold">{lang === 'en' ? 'Insights & Technical Articles' : 'المقالات والرؤى البرمجية'}</h1>
               <p className="text-base text-gray-300">
-                Crafting Digital Systems Driven by Code & Consumer Psychology.
+                {lang === 'en'
+                  ? 'Crafting Digital Systems Driven by Code & Consumer Psychology.'
+                  : 'بناء أنظمة رقمية يقودها الكود وسلوك المستخدم.'}
               </p>
             </div>
 
             <div className="space-y-6">
               <article className={`p-8 rounded-3xl border space-y-3 ${darkMode ? 'glass-card border-gray-800' : 'bg-white border-slate-200 shadow-md'}`}>
-                <span className="text-xs font-bold text-blue-400">Technical Article • Web Development & Psychology</span>
-                <h2 className="text-2xl font-bold">Why Technical Code Must Bridge With Consumer Psychology in Modern Web Apps</h2>
+                <span className="text-xs font-bold text-blue-400">{lang === 'en' ? 'Technical Article • Web Development & Psychology' : 'مقال تقني • تطوير الويب وعلم النفس'}</span>
+                <h2 className="text-2xl font-bold">{lang === 'en' ? 'Why Technical Code Must Bridge With Consumer Psychology in Modern Web Apps' : 'لماذا يجب أن يلتقي الكود التقني بسلوك المستخدم في تطبيقات الويب الحديثة'}</h2>
                 <p className="text-sm text-gray-300 leading-relaxed">
-                  Building software isn't just about passing unit tests or choosing database indexes. It's about designing decision-making architecture. Reducing cognitive friction at key conversion touchpoints determines whether a user abandons a form or completes a booking.
+                  {lang === 'en'
+                    ? "Building software isn't just about passing unit tests or choosing database indexes. It's about designing decision-making architecture. Reducing cognitive friction at key conversion touchpoints determines whether a user abandons a form or completes a booking."
+                    : 'بناء البرمجيات لا يقتصر على اجتياز الاختبارات أو اختيار فهارس قاعدة البيانات، بل يتعلق بتصميم بنية اتخاذ القرار. تقليل الجهد الذهني عند نقاط التحويل الأساسية هو ما يحدد إن كان المستخدم سيترك النموذج أو يكمل الحجز.'}
                 </p>
               </article>
 
               <article className={`p-8 rounded-3xl border space-y-3 ${darkMode ? 'glass-card border-gray-800' : 'bg-white border-slate-200 shadow-md'}`}>
-                <span className="text-xs font-bold text-indigo-400">Infrastructure • Cloud Sysadmin</span>
-                <h2 className="text-2xl font-bold">Hardening Linux VPS Compute Nodes on GCP for High Uptime</h2>
+                <span className="text-xs font-bold text-indigo-400">{lang === 'en' ? 'Infrastructure • Cloud Sysadmin' : 'البنية التحتية • إدارة الخوادم السحابية'}</span>
+                <h2 className="text-2xl font-bold">{lang === 'en' ? 'Hardening Linux VPS Compute Nodes on GCP for High Uptime' : 'تأمين خوادم Linux الافتراضية على GCP لضمان استمرارية عالية'}</h2>
                 <p className="text-sm text-gray-300 leading-relaxed">
-                  Best practices for key-only SSH authentication, Docker containerization, custom firewall rules, and automated shell script monitoring to maintain 99.9% uptime on cloud virtual servers.
+                  {lang === 'en'
+                    ? 'Best practices for key-only SSH authentication, Docker containerization, custom firewall rules, and automated shell script monitoring to maintain 99.9% uptime on cloud virtual servers.'
+                    : 'أفضل الممارسات لمصادقة SSH بالمفتاح فقط، وحاويات Docker، وقواعد جدار الحماية المخصصة، ومراقبة السكربتات الآلية للحفاظ على استمرارية 99.9% على الخوادم السحابية الافتراضية.'}
                 </p>
               </article>
             </div>
