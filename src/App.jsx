@@ -423,8 +423,8 @@ function App() {
               {/* Subtitle */}
               <p className={`text-lg sm:text-xl max-w-3xl mb-10 leading-relaxed ${darkMode ? 'text-gray-300' : 'text-slate-600'}`}>
                 {lang === 'en'
-                  ? 'Amged Sayed bridges software engineering with human behavior. Combining React, Node.js, and PostgreSQL development with Linux sysadmin (GCP/Docker) and data-driven marketing strategies to build scalable, converting web applications in Egypt.'
-                  : 'أمجد سيد يربط الهندسة البرمجية بسلوك المستخدم البشري. يجمع بين تطوير React و Node.js و PostgreSQL، وإدارة خوادم Linux و GCP و Docker، مع استراتيجيات التسويق لتحقيق أقصى معدلات نجاح وتفاعل.'}
+                  ? 'I build booking platforms, client portals and WhatsApp workflows: React and Next.js on the front, Node and PostgreSQL behind, deployed on Linux servers. The work runs in Arabic, English and German, including a real-estate marketplace live on that stack.'
+                  : 'أبني منصات حجز وبوابات عملاء ومسارات عمل على الواتساب: React وNext.js في الواجهة، وNode وPostgreSQL في الخلف، ومنشورة على خوادم Linux. أعمالي تعمل بالعربية والإنجليزية والألمانية، من بينها منصة عقارات مباشرة على نفس التقنيات.'}
               </p>
 
               {/* CTAs */}
