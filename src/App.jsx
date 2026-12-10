@@ -700,33 +700,37 @@ function App({ initialPath, initialLang } = {}) {
 
             <div className="space-y-4">
               <span className="text-xs font-extrabold text-amber-400 uppercase tracking-widest bg-amber-500/10 px-3 py-1 rounded-full border border-amber-500/20">
-                Case Study & Architecture
+                {lang === 'en' ? 'Case Study & Architecture' : 'دراسة حالة ومعمارية'}
               </span>
-              <h1 className="text-3xl sm:text-5xl font-extrabold">3atlan Roadside Assistance Platform</h1>
+              <h1 className="text-3xl sm:text-5xl font-extrabold">{lang === 'en' ? '3atlan Roadside Assistance Platform' : 'منصة عطلان للمساعدة على الطريق'}</h1>
               <p className="text-lg text-gray-300">https://3atlan.am8ed.site</p>
             </div>
 
             <div className={`p-8 rounded-3xl border space-y-6 ${darkMode ? 'glass-panel border-gray-800' : 'bg-white border-slate-200 shadow-md'}`}>
-              <h2 className="text-2xl font-bold text-amber-400">1. Problem Statement</h2>
+              <h2 className="text-2xl font-bold text-amber-400">{lang === 'en' ? '1. Problem Statement' : '١. المشكلة'}</h2>
               <p className="text-sm leading-relaxed text-gray-300">
-                Drivers in Egypt experiencing unexpected car breakdowns face severe friction finding immediate roadside assistance, towing trucks, or fuel dispatch without clear transparent pricing or real-time location tracking.
+                {lang === 'en'
+                  ? 'Drivers in Egypt experiencing unexpected car breakdowns face severe friction finding immediate roadside assistance, towing trucks, or fuel dispatch without clear transparent pricing or real-time location tracking.'
+                  : 'يواجه السائقون في مصر عند تعطل السيارة صعوبة كبيرة في الوصول السريع إلى خدمة مساعدة على الطريق أو سيارة إنقاذ أو توصيل وقود، دون أسعار واضحة أو تتبع مباشر للموقع.'}
               </p>
 
-              <h2 className="text-2xl font-bold text-amber-400">2. Engineered Solution</h2>
+              <h2 className="text-2xl font-bold text-amber-400">{lang === 'en' ? '2. Engineered Solution' : '٢. الحل التقني'}</h2>
               <p className="text-sm leading-relaxed text-gray-300">
-                Built a progressive React web application integrated with Leaflet OpenStreetMap geolocation APIs and Firebase Realtime Database. Drivers can broadcast their precise location and emergency needs with a single tap.
+                {lang === 'en'
+                  ? 'Built a progressive React web application integrated with Leaflet OpenStreetMap geolocation APIs and Firebase Realtime Database. Drivers can broadcast their precise location and emergency needs with a single tap.'
+                  : 'تم بناء تطبيق ويب بـ React متكامل مع واجهات تحديد المواقع Leaflet وOpenStreetMap وقاعدة بيانات Firebase Realtime، بحيث يستطيع السائق إرسال موقعه الدقيق واحتياجه الطارئ بضغطة واحدة.'}
               </p>
 
-              <h2 className="text-2xl font-bold text-amber-400">3. Technical Architecture & Tech Stack</h2>
+              <h2 className="text-2xl font-bold text-amber-400">{lang === 'en' ? '3. Technical Architecture & Tech Stack' : '٣. المعمارية التقنية والتقنيات المستخدمة'}</h2>
               <div className="flex flex-wrap gap-2">
                 {['React.js', 'Firebase Realtime DB', 'Leaflet Geolocation Maps API', 'PWA Manifest', 'Tailwind CSS', 'Vite'].map(t => (
                   <span key={t} className="px-3 py-1.5 bg-gray-900 border border-gray-800 rounded-xl text-xs font-bold text-amber-300">{t}</span>
                 ))}
               </div>
 
-              <h2 className="text-2xl font-bold text-amber-400">4. Live Results & Deployment</h2>
+              <h2 className="text-2xl font-bold text-amber-400">{lang === 'en' ? '4. Live Results & Deployment' : '٤. التشغيل والنشر'}</h2>
               <p className="text-sm leading-relaxed text-gray-300">
-                Live at <a href="https://3atlan.am8ed.site" target="_blank" rel="noreferrer" className="text-amber-400 underline">3atlan.am8ed.site</a>.
+                {lang === 'en' ? 'Live at ' : 'متاح على '}<a href="https://3atlan.am8ed.site" target="_blank" rel="noreferrer" className="text-amber-400 underline">3atlan.am8ed.site</a>.
               </p>
             </div>
           </div>
@@ -742,33 +746,45 @@ function App({ initialPath, initialLang } = {}) {
 
             <div className="space-y-4">
               <span className="text-xs font-extrabold text-emerald-400 uppercase tracking-widest bg-emerald-500/10 px-3 py-1 rounded-full border border-emerald-500/20">
-                Case Study & Automation
+                {lang === 'en' ? 'Case Study & Automation' : 'دراسة حالة وأتمتة'}
               </span>
-              <h1 className="text-3xl sm:text-5xl font-extrabold">WhatsApp Automation & Bulk Dispatcher Engine</h1>
+              <h1 className="text-3xl sm:text-5xl font-extrabold">{lang === 'en' ? 'WhatsApp Automation & Bulk Dispatcher Engine' : 'أداة أتمتة رسائل WhatsApp'}</h1>
               <p className="text-lg text-gray-300">https://wa-sender.am8ed.site</p>
             </div>
 
             <div className={`p-8 rounded-3xl border space-y-6 ${darkMode ? 'glass-panel border-gray-800' : 'bg-white border-slate-200 shadow-md'}`}>
-              <h2 className="text-2xl font-bold text-emerald-400">1. Problem Statement</h2>
+              <h2 className="text-2xl font-bold text-emerald-400">{lang === 'en' ? '1. Problem Statement' : '١. المشكلة'}</h2>
               <p className="text-sm leading-relaxed text-gray-300">
-                Businesses sending customer notifications, booking confirmations, and reminders via WhatsApp face manual labor bottlenecks or risk account bans when sending batch messages without queue throttling.
+                {lang === 'en'
+                  ? 'Businesses sending customer notifications, booking confirmations, and reminders via WhatsApp face manual labor bottlenecks or risk account bans when sending batch messages without queue throttling.'
+                  : 'تواجه الأعمال التي ترسل إشعارات العملاء وتأكيدات الحجز والتذكيرات عبر WhatsApp عبئاً يدوياً كبيراً عند الإرسال بأعداد كبيرة.'}
               </p>
 
-              <h2 className="text-2xl font-bold text-emerald-400">2. Engineered Solution</h2>
+              <h2 className="text-2xl font-bold text-emerald-400">{lang === 'en' ? '2. Engineered Solution' : '٢. الحل التقني'}</h2>
               <p className="text-sm leading-relaxed text-gray-300">
-                Engineered an anti-detection automated messaging dispatcher in TypeScript with randomized queue intervals, exponential delay backoffs, media attachment processing, and CSV customer file imports.
+                {lang === 'en'
+                  ? 'Engineered an anti-detection automated messaging dispatcher in TypeScript with randomized queue intervals, exponential delay backoffs, media attachment processing, and CSV customer file imports.'
+                  : 'أداة أتمتة رسائل مبنية بـ TypeScript، تدعم الإرسال بأعداد كبيرة، وإرفاق الوسائط، واستيراد ملفات العملاء بصيغة CSV، ومسارات إشعار العملاء.'}
               </p>
 
-              <h2 className="text-2xl font-bold text-emerald-400">3. Technical Architecture & Tech Stack</h2>
+              <h2 className="text-2xl font-bold text-emerald-400">{lang === 'en' ? '3. Technical Architecture & Tech Stack' : '٣. المعمارية التقنية والتقنيات المستخدمة'}</h2>
               <div className="flex flex-wrap gap-2">
                 {['TypeScript', 'Node.js', 'WhatsApp Web API', 'Queue Engine', 'Prisma ORM', 'Tailwind CSS'].map(t => (
                   <span key={t} className="px-3 py-1.5 bg-gray-900 border border-gray-800 rounded-xl text-xs font-bold text-emerald-300">{t}</span>
                 ))}
               </div>
 
-              <h2 className="text-2xl font-bold text-emerald-400">4. Live Results & Deployment</h2>
+              <h2 className="text-2xl font-bold text-emerald-400">{lang === 'en' ? '4. Live Results & Deployment' : '٤. التشغيل والنشر'}</h2>
               <p className="text-sm leading-relaxed text-gray-300">
-                Achieved 99.8% safe delivery rate across high-volume notification dispatches. Live application hosted at <a href="https://wa-sender.am8ed.site" target="_blank" rel="noreferrer" className="text-emerald-400 underline">https://wa-sender.am8ed.site</a>. GitHub code at <a href="https://github.com/am8ed/wa-sender" target="_blank" rel="noreferrer" className="text-emerald-400 underline">github.com/am8ed/wa-sender</a>.
+                {lang === 'en' ? (
+                  <>
+                    Achieved 99.8% safe delivery rate across high-volume notification dispatches. Live application hosted at <a href="https://wa-sender.am8ed.site" target="_blank" rel="noreferrer" className="text-emerald-400 underline">https://wa-sender.am8ed.site</a>. GitHub code at <a href="https://github.com/am8ed/wa-sender" target="_blank" rel="noreferrer" className="text-emerald-400 underline">github.com/am8ed/wa-sender</a>.
+                  </>
+                ) : (
+                  <>
+                    التطبيق متاح على <a href="https://wa-sender.am8ed.site" target="_blank" rel="noreferrer" className="text-emerald-400 underline">wa-sender.am8ed.site</a>، والكود على <a href="https://github.com/am8ed/wa-sender" target="_blank" rel="noreferrer" className="text-emerald-400 underline">github.com/am8ed/wa-sender</a>.
+                  </>
+                )}
               </p>
             </div>
           </div>
@@ -784,33 +800,45 @@ function App({ initialPath, initialLang } = {}) {
 
             <div className="space-y-4">
               <span className="text-xs font-extrabold text-cyan-400 uppercase tracking-widest bg-cyan-500/10 px-3 py-1 rounded-full border border-cyan-500/20">
-                Case Study & Full-Stack Platform
+                {lang === 'en' ? 'Case Study & Full-Stack Platform' : 'دراسة حالة ومنصة متكاملة'}
               </span>
-              <h1 className="text-3xl sm:text-5xl font-extrabold">Sham Tours Travel & Umrah Booking Platform</h1>
+              <h1 className="text-3xl sm:text-5xl font-extrabold">{lang === 'en' ? 'Sham Tours Travel & Umrah Booking Platform' : 'منصة شام تورز للسياحة والعمرة'}</h1>
               <p className="text-lg text-gray-300">https://shamtours.am8ed.site</p>
             </div>
 
             <div className={`p-8 rounded-3xl border space-y-6 ${darkMode ? 'glass-panel border-gray-800' : 'bg-white border-slate-200 shadow-md'}`}>
-              <h2 className="text-2xl font-bold text-cyan-400">1. Problem Statement</h2>
+              <h2 className="text-2xl font-bold text-cyan-400">{lang === 'en' ? '1. Problem Statement' : '١. المشكلة'}</h2>
               <p className="text-sm leading-relaxed text-gray-300">
-                Travel agencies in the Middle East struggle to present complex Umrah flight schedules, custom itinerary builders, and visa applications on mobile devices without cognitive friction.
+                {lang === 'en'
+                  ? 'Travel agencies in the Middle East struggle to present complex Umrah flight schedules, custom itinerary builders, and visa applications on mobile devices without cognitive friction.'
+                  : 'تواجه وكالات السفر في الشرق الأوسط صعوبة في عرض جداول رحلات العمرة المتشعبة، وبناء البرامج المخصصة، وطلبات التأشيرات على الهاتف، دون تعقيد على المستخدم.'}
               </p>
 
-              <h2 className="text-2xl font-bold text-cyan-400">2. Engineered Solution</h2>
+              <h2 className="text-2xl font-bold text-cyan-400">{lang === 'en' ? '2. Engineered Solution' : '٢. الحل التقني'}</h2>
               <p className="text-sm leading-relaxed text-gray-300">
-                Built an ultra-fast React 19 single page application featuring custom trip planning calculators, interactive Umrah package accordions, visa requirements lookup, preloaded LCP images, Google Tag Manager tracking, and direct WhatsApp lead conversion.
+                {lang === 'en'
+                  ? 'Built an ultra-fast React 19 single page application featuring custom trip planning calculators, interactive Umrah package accordions, visa requirements lookup, preloaded LCP images, Google Tag Manager tracking, and direct WhatsApp lead conversion.'
+                  : 'تم بناء تطبيق صفحة واحدة سريع بـ React 19 يتضمن حاسبة لتخطيط الرحلات، وقوائم تفاعلية لبرامج العمرة، والاطلاع على متطلبات التأشيرة، وتحميلاً مسبقاً لصورة العنصر الأكبر في الصفحة، وتتبعاً عبر Google Tag Manager، وتحويلاً مباشراً للعملاء عبر WhatsApp.'}
               </p>
 
-              <h2 className="text-2xl font-bold text-cyan-400">3. Technical Architecture & Tech Stack</h2>
+              <h2 className="text-2xl font-bold text-cyan-400">{lang === 'en' ? '3. Technical Architecture & Tech Stack' : '٣. المعمارية التقنية والتقنيات المستخدمة'}</h2>
               <div className="flex flex-wrap gap-2">
                 {['React 19', 'Vite 8', 'TailwindCSS v4', 'Framer Motion', 'Google Tag Manager (GTM)', 'Google Ads Conversion Tracking'].map(t => (
                   <span key={t} className="px-3 py-1.5 bg-gray-900 border border-gray-800 rounded-xl text-xs font-bold text-cyan-300">{t}</span>
                 ))}
               </div>
 
-              <h2 className="text-2xl font-bold text-cyan-400">4. Live Results & Deployment</h2>
+              <h2 className="text-2xl font-bold text-cyan-400">{lang === 'en' ? '4. Live Results & Deployment' : '٤. التشغيل والنشر'}</h2>
               <p className="text-sm leading-relaxed text-gray-300">
-                Lighthouse 100/100 Accessibility & SEO scores achieved. Live application hosted at <a href="https://shamtours.am8ed.site" target="_blank" rel="noreferrer" className="text-cyan-400 underline">https://shamtours.am8ed.site</a>. Repository at <a href="https://github.com/am8ed/shamtours" target="_blank" rel="noreferrer" className="text-cyan-400 underline">github.com/am8ed/shamtours</a>.
+                {lang === 'en' ? (
+                  <>
+                    Lighthouse 100/100 Accessibility & SEO scores achieved. Live application hosted at <a href="https://shamtours.am8ed.site" target="_blank" rel="noreferrer" className="text-cyan-400 underline">https://shamtours.am8ed.site</a>. Repository at <a href="https://github.com/am8ed/shamtours" target="_blank" rel="noreferrer" className="text-cyan-400 underline">github.com/am8ed/shamtours</a>.
+                  </>
+                ) : (
+                  <>
+                    التطبيق متاح على <a href="https://shamtours.am8ed.site" target="_blank" rel="noreferrer" className="text-cyan-400 underline">shamtours.am8ed.site</a>، والكود على <a href="https://github.com/am8ed/shamtours" target="_blank" rel="noreferrer" className="text-cyan-400 underline">github.com/am8ed/shamtours</a>.
+                  </>
+                )}
               </p>
             </div>
           </div>
