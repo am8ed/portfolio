@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { FAQ, metaFor } from './seo.js';
 import {
   Sun,
   Moon,
@@ -47,12 +48,24 @@ const GithubIcon = ({ className = "w-5 h-5" }) => (
   </svg>
 );
 
-function App() {
+// Arabic pages live under /ar so each language has its own crawlable URL.
+const stripLocale = (p) => {
+  if (!p) return '/';
+  if (p === '/ar' || p === '/ar/') return '/';
+  if (p.startsWith('/ar/')) return p.slice(3);
+  return p;
+};
+const localeOf = (p) => (p === '/ar' || p === '/ar/' || (p || '').startsWith('/ar/') ? 'ar' : 'en');
+
+function App({ initialPath, initialLang } = {}) {
   const [darkMode, setDarkMode] = useState(() => {
+    if (typeof window === 'undefined') return true;
     const saved = localStorage.getItem('theme');
     return saved ? saved === 'dark' : true;
   });
-  const [lang, setLang] = useState('en');
+  const [lang, setLang] = useState(
+    () => initialLang || (typeof window === 'undefined' ? 'en' : localeOf(window.location.pathname))
+  );
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeFilter, setActiveFilter] = useState('all');
   const [copiedEmail, setCopiedEmail] = useState(false);
@@ -60,30 +73,42 @@ function App() {
 
   // Path-based Client Router State
   const [currentPath, setCurrentPath] = useState(() => {
+    if (initialPath) return stripLocale(initialPath);
+    if (typeof window === 'undefined') return '/';
     // Handle GitHub Pages SPA redirect
     const redirect = sessionStorage.getItem('redirect');
     if (redirect) {
       sessionStorage.removeItem('redirect');
       try {
-        const url = new URL(redirect);
-        return url.pathname;
+        return stripLocale(new URL(redirect).pathname);
       } catch (e) {
-        return window.location.pathname;
+        return stripLocale(window.location.pathname);
       }
     }
-    return window.location.pathname;
+    return stripLocale(window.location.pathname);
   });
 
+  const hrefFor = (path, forLang = lang) =>
+    (forLang === 'ar' ? '/ar' : '') + (path === '/' ? (forLang === 'ar' ? '' : '/') : path);
+
   const navigate = (path) => {
-    window.history.pushState({}, '', path);
+    window.history.pushState({}, '', hrefFor(path));
     setCurrentPath(path);
     window.scrollTo({ top: 0, behavior: 'smooth' });
     setMobileMenuOpen(false);
   };
 
+  const switchLang = (next) => {
+    setLang(next);
+    if (typeof window !== 'undefined') {
+      window.history.pushState({}, '', hrefFor(currentPath, next));
+    }
+  };
+
   useEffect(() => {
     const handlePopState = () => {
-      setCurrentPath(window.location.pathname);
+      setCurrentPath(stripLocale(window.location.pathname));
+      setLang(localeOf(window.location.pathname));
     };
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
@@ -101,32 +126,36 @@ function App() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Dynamic Document Title based on Route
+  // Keep the document head in step with the route and language.
+  // The same tags are written statically at build time by scripts/prerender.mjs.
   useEffect(() => {
-    if (currentPath === '/about') {
-      document.title = 'About Amged Sayed | Background, Philosophy & Psychology';
-    } else if (currentPath === '/projects') {
-      document.title = 'Featured Projects & Engineering Work | Amged Sayed';
-    } else if (currentPath === '/projects/3atlan') {
-      document.title = '3atlan Case Study — Roadside Emergency Assistance | Amged Sayed';
-    } else if (currentPath === '/projects/wa-sender') {
-      document.title = 'WA-Sender Case Study — WhatsApp Automation Engine | Amged Sayed';
-    } else if (currentPath === '/projects/shamtours') {
-      document.title = 'Sham Tours Case Study — Travel & Umrah Platform | Amged Sayed';
-    } else if (currentPath === '/services') {
-      document.title = 'Engineering & Marketing Services | Amged Sayed';
-    } else if (currentPath === '/web-development') {
-      document.title = 'Full-Stack Web Development Services in Egypt | React, Node.js & GCP';
-    } else if (currentPath === '/digital-marketing') {
-      document.title = 'Digital Marketing & Growth Strategy in Egypt | Code & Psychology';
-    } else if (currentPath === '/insights') {
-      document.title = 'Technical Insights & Consumer Psychology Articles | Amged Sayed';
-    } else if (currentPath === '/contact') {
-      document.title = 'Contact Amged Sayed | Full-Stack Developer in Egypt';
-    } else {
-      document.title = 'Amged Sayed | Full-Stack Developer & Digital Marketing Expert in Egypt';
-    }
-  }, [currentPath]);
+    const meta = metaFor(currentPath, lang);
+    document.title = meta.title;
+
+    const setTag = (selector, attrs) => {
+      let el = document.head.querySelector(selector);
+      if (!el) {
+        el = document.createElement(attrs.tag || 'meta');
+        if (attrs.name) el.setAttribute('name', attrs.name);
+        if (attrs.property) el.setAttribute('property', attrs.property);
+        if (attrs.rel) el.setAttribute('rel', attrs.rel);
+        document.head.appendChild(el);
+      }
+      if (attrs.content !== undefined) el.setAttribute('content', attrs.content);
+      if (attrs.href !== undefined) el.setAttribute('href', attrs.href);
+    };
+
+    setTag('meta[name="description"]', { name: 'description', content: meta.description });
+    setTag('link[rel="canonical"]', { tag: 'link', rel: 'canonical', href: meta.canonical });
+    setTag('meta[property="og:url"]', { property: 'og:url', content: meta.canonical });
+    setTag('meta[property="og:title"]', { property: 'og:title', content: meta.title });
+    setTag('meta[property="og:description"]', { property: 'og:description', content: meta.description });
+    setTag('meta[name="twitter:title"]', { name: 'twitter:title', content: meta.title });
+    setTag('meta[name="twitter:description"]', { name: 'twitter:description', content: meta.description });
+
+    document.documentElement.lang = lang === 'ar' ? 'ar' : 'en';
+    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  }, [currentPath, lang]);
 
   // Contact form state
   const [formData, setFormData] = useState({ name: '', email: '', subject: '', message: '' });
@@ -310,7 +339,7 @@ function App() {
           {/* Controls */}
           <div className="flex items-center gap-3">
             <button
-              onClick={() => setLang(lang === 'en' ? 'ar' : 'en')}
+              onClick={() => switchLang(lang === 'en' ? 'ar' : 'en')}
               className={`flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold border transition-all duration-300 ${darkMode ? 'bg-gray-900 border-gray-800 text-gray-200 hover:bg-gray-800' : 'bg-slate-100 border-slate-200 text-slate-700 hover:bg-slate-200'}`}
               aria-label="Toggle Language"
             >
@@ -839,6 +868,25 @@ function App() {
                 </p>
               </div>
             </div>
+
+            <section className="space-y-6" aria-labelledby="faq-heading">
+              <h2 id="faq-heading" className="text-3xl font-extrabold text-center">
+                {lang === 'en' ? 'Questions clients ask before starting' : 'أسئلة يسألها العملاء قبل البدء'}
+              </h2>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                {FAQ.map((item) => (
+                  <div
+                    key={item.q.en}
+                    className={`p-6 rounded-2xl border ${darkMode ? 'glass-card border-gray-800' : 'bg-white border-slate-200 shadow-md'}`}
+                  >
+                    <h3 className="text-lg font-bold mb-2">{lang === 'ar' ? item.q.ar : item.q.en}</h3>
+                    <p className={`text-sm leading-relaxed ${darkMode ? 'text-gray-300' : 'text-slate-600'}`}>
+                      {lang === 'ar' ? item.a.ar : item.a.en}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </section>
 
             <div className="text-center pt-4">
               <button onClick={() => navigate('/contact')} className="bg-blue-600 hover:bg-blue-500 text-white font-bold px-8 py-3.5 rounded-xl shadow-xl shadow-blue-600/30">

@@ -94,6 +94,93 @@
       ],
       "destination": "/llms-full.txt"
     },
-    { "source": "/((?!.*\\.).*)", "destination": "/index.html" }
+    {
+      "source": "/about",
+      "destination": "/about.html"
+    },
+    {
+      "source": "/ar/about",
+      "destination": "/ar/about.html"
+    },
+    {
+      "source": "/projects",
+      "destination": "/projects.html"
+    },
+    {
+      "source": "/ar/projects",
+      "destination": "/ar/projects.html"
+    },
+    {
+      "source": "/projects/3atlan",
+      "destination": "/projects/3atlan.html"
+    },
+    {
+      "source": "/ar/projects/3atlan",
+      "destination": "/ar/projects/3atlan.html"
+    },
+    {
+      "source": "/projects/wa-sender",
+      "destination": "/projects/wa-sender.html"
+    },
+    {
+      "source": "/ar/projects/wa-sender",
+      "destination": "/ar/projects/wa-sender.html"
+    },
+    {
+      "source": "/projects/shamtours",
+      "destination": "/projects/shamtours.html"
+    },
+    {
+      "source": "/ar/projects/shamtours",
+      "destination": "/ar/projects/shamtours.html"
+    },
+    {
+      "source": "/services",
+      "destination": "/services.html"
+    },
+    {
+      "source": "/ar/services",
+      "destination": "/ar/services.html"
+    },
+    {
+      "source": "/web-development",
+      "destination": "/web-development.html"
+    },
+    {
+      "source": "/ar/web-development",
+      "destination": "/ar/web-development.html"
+    },
+    {
+      "source": "/digital-marketing",
+      "destination": "/digital-marketing.html"
+    },
+    {
+      "source": "/ar/digital-marketing",
+      "destination": "/ar/digital-marketing.html"
+    },
+    {
+      "source": "/insights",
+      "destination": "/insights.html"
+    },
+    {
+      "source": "/ar/insights",
+      "destination": "/ar/insights.html"
+    },
+    {
+      "source": "/contact",
+      "destination": "/contact.html"
+    },
+    {
+      "source": "/ar/contact",
+      "destination": "/ar/contact.html"
+    },
+    {
+      "source": "/ar",
+      "destination": "/ar.html"
+    },
+    {
+      "source": "/((?!.*\\.).*)",
+      "destination": "/index.html"
+    }
   ]
 }

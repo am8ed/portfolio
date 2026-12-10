@@ -1,73 +1,78 @@
-# Amged Sayed — Full-Stack Web Developer, Cloud Specialist & Digital Marketer
+# Amged Sayed — Full-Stack Web Developer in Egypt
 
-> Official comprehensive technical profile and developer specification of Amged Sayed. Based in Cairo, Egypt.
+> Amged Sayed is a full-stack web developer based in Cairo, Egypt. He builds booking platforms, client portals and WhatsApp workflows: React and Next.js on the front end, Node.js and PostgreSQL behind, deployed on Linux servers and Google Cloud. His work runs in Arabic, English and German. Contact: amgd.sayed@gmail.com.
 
-## Executive Overview
+## Identity
 
-Amged Sayed is a Senior Full-Stack Engineer, Cloud Infrastructure Specialist, and Digital Marketing Strategist with over 4 years of hands-on experience building high-performance web applications, managing cloud deployments, and optimizing digital conversion funnels using consumer psychology.
+- Name: Amged Sayed (Arabic: أمجد سيد)
+- Role: full-stack web developer
+- Location: Cairo, Egypt; available for remote projects
+- Website: https://am8ed.site (English), https://am8ed.site/ar (Arabic)
+- Email: amgd.sayed@gmail.com
+- GitHub: https://github.com/am8ed
+- LinkedIn: https://linkedin.com/in/amged-sayed
+- CV: https://am8ed.site/CV.pdf
 
-- **Location**: Cairo, Egypt
-- **Primary Domain**: https://am8ed.site
-- **Subdomains & Projects**:
-  - 3atlan Roadside Assistance Platform: https://3atlan.am8ed.site
-  - WhatsApp Bulk Automation Dispatcher: https://wa-sender.am8ed.site
-  - Sham Tours Travel Platform: https://shamtours.am8ed.site
-- **GitHub**: https://github.com/AmgdSMousa
-- **LinkedIn**: https://linkedin.com/in/amged-sayed
-- **Email**: amgedsayed2001@gmail.com
-- **Phone**: +20 106 389 8530
+## What he does
 
-## Technical Capabilities & Stack
+1. Full-stack web development: single page applications, dashboards and REST APIs with React, Next.js, Node.js and PostgreSQL.
+2. Cloud and Linux infrastructure: Linux virtual servers on Google Cloud, Docker containers, Nginx reverse proxies and deployment scripts.
+3. Technical SEO and conversion work: Schema.org JSON-LD, Open Graph cards, sitemaps and page performance.
+4. Digital marketing: Meta ads and consumer-psychology driven onboarding and communication flows, including WhatsApp workflows.
 
-### Frontend Engineering
-- Frameworks: React.js, React 19, Next.js, Vite, HTML5, CSS3, Tailwind CSS v4, Framer Motion
-- UI/UX: Responsive Design, Dark/Light Themes, Glassmorphism, Micro-interactions, Accessibility (WCAG AAA)
-- State & Performance: Redux Toolkit, Context API, Web Vitals, WebP Image Compression, Dynamic Imports
+## Stack
 
-### Backend & API Architecture
-- Core Runtimes: Node.js, Express.js, Python, TypeScript
-- Databases: PostgreSQL, MongoDB, Redis, Firebase Firestore & Realtime DB, Prisma ORM
-- APIs: RESTful Services, GraphQL, WebSockets, WhatsApp Cloud API, Payment Gateways (Stripe, Fawry, Paymob)
+- Front end: React, React 19, Next.js, Vite, Tailwind CSS, Framer Motion
+- Back end: Node.js, Express, PostgreSQL, Firebase
+- Infrastructure: Linux (Ubuntu), Docker, Nginx, Google Cloud Platform, Vercel
+- Languages of the work: Arabic, English, German
 
-### Cloud, DevOps & Infrastructure
-- Cloud Platforms: Google Cloud Platform (GCP), AWS, Vercel, Hostinger Cloud, Firebase Hosting
-- Containers & Orchestration: Docker, Docker Compose, Nginx Reverse Proxy, CI/CD Workflows
-- System Administration: Linux (Ubuntu/Debian), Shell Scripting, SSL/TLS, CNAME & Subdomain Routing
+## Projects
 
-### SEO, Analytics & Agentic AI
-- Search Engine Optimization: Technical SEO, Schema.org Structured Data, XML Sitemaps, Canonicalization
-- Web Analytics & Tracking: Google Analytics 4 (GA4), Google Tag Manager (GTM), Google Ads Conversion Tracking (gtag.js)
-- Agentic Web Standards: llms.txt, llms-full.txt, MCP (.well-known/mcp.json), OpenAPI specifications
+### Dealers State — Real Estate Marketplace
+- URL: https://dealersstate.com
+- Real-estate marketplace for Egypt in Arabic, English and German: developer and project pages with live prices, consultation requests and a public API.
+- Built on React, Node.js and PostgreSQL, deployed on Linux.
 
-## Featured Projects Summary
+### Sham Tours — Travel and Umrah Booking Platform
+- URL: https://shamtours.am8ed.site
+- Repository: https://github.com/am8ed/shamtours
+- React 19 and TailwindCSS travel booking application with custom trip planning, interactive Umrah package schedules, visa application forms and a WhatsApp contact desk.
 
-### 1. 3atlan Roadside Assistance Platform
-- **URL**: https://3atlan.am8ed.site
-- **Repository**: https://github.com/AmgdSMousa/3atlan
-- **Tech Stack**: React.js, Firebase Realtime Database, Leaflet Maps API, Geolocation Services, Tailwind CSS
-- **Description**: Web application connecting stranded drivers with nearby roadside assistance providers via live geolocation mapping and real-time dispatch.
+### 3atlan — Roadside Assistance Platform
+- URL: https://3atlan.am8ed.site
+- React and Firebase web application for real-time roadside assistance, geolocation mapping and driver support, with Leaflet maps.
 
-### 2. WhatsApp Bulk Automation & Dispatcher
-- **URL**: https://wa-sender.am8ed.site
-- **Repository**: https://github.com/AmgdSMousa/wa-sender
-- **Tech Stack**: TypeScript, Node.js, React 19, WhatsApp Web API, Automation Workflows
-- **Description**: Enterprise batch messaging tool enabling automated customer notification dispatch, broadcast campaigns, and media attachments.
+### WA-Sender — WhatsApp Message Automation
+- URL: https://wa-sender.am8ed.site
+- Repository: https://github.com/am8ed/wa-sender
+- React 19 and TypeScript tool for automating WhatsApp messages and tracking delivery.
 
-### 3. Sham Tours Travel & Umrah Booking Platform
-- **URL**: https://shamtours.am8ed.site
-- **Repository**: https://github.com/AmgdSMousa/shamtours
-- **Tech Stack**: React 19, Vite, Tailwind CSS v4, Framer Motion, Google Tag Manager, Google Ads Conversion Tracking
-- **Description**: Travel booking platform for tour packages, Umrah pilgrimage itineraries, visa application workflows, and instant WhatsApp concierge.
+## Questions people ask
 
-### 4. Fursat Safar Travel Platform
-- **URL**: https://www.fursatsafar.com
-- **Tech Stack**: Next.js, Node.js, Express, MongoDB, Tailwind CSS
-- **Description**: Full-stack travel agency platform with custom trip planning, lead capture, and dynamic itinerary management.
+**What does Amged Sayed do?**
+He builds web products: booking platforms, client portals and WhatsApp workflows, together with the Linux and cloud servers they run on. He also does technical SEO and Meta ads.
 
-## Contact & Professional Links
+**Which technologies does he work with?**
+React and Next.js on the front end, Node.js and PostgreSQL on the back end, deployed on Linux servers and Google Cloud with Docker and Nginx.
 
-- [Official Portfolio](https://am8ed.site): Main web portfolio.
-- [Download Resume CV](https://am8ed.site/CV.pdf): Direct PDF resume link.
-- [GitHub Account](https://github.com/AmgdSMousa): Open-source repositories and code samples.
-- [LinkedIn Profile](https://linkedin.com/in/amged-sayed): Professional career network.
-- [Direct Email Inquiry](mailto:amgedsayed2001@gmail.com): Official email contact address.
+**Does he work with clients outside Egypt?**
+Yes. The site lists him as available for remote projects, and the work runs in Arabic, English and German.
+
+**How do you start a project with him?**
+Send a short brief to amgd.sayed@gmail.com. The contact page form opens a draft in your mail app addressed to that inbox.
+
+## Pages
+
+- https://am8ed.site/ (home, English)
+- https://am8ed.site/ar (home, Arabic)
+- https://am8ed.site/about
+- https://am8ed.site/projects
+- https://am8ed.site/projects/shamtours
+- https://am8ed.site/projects/3atlan
+- https://am8ed.site/projects/wa-sender
+- https://am8ed.site/services
+- https://am8ed.site/web-development
+- https://am8ed.site/digital-marketing
+- https://am8ed.site/insights
+- https://am8ed.site/contact

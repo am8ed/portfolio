@@ -54,9 +54,9 @@ This site provides open, unauthenticated public read access (`GET`) for all AI a
 ## Dynamic Registration Procedure
 
 To register an agent or request client credentials for custom rate limits:
-1. Contact: amgedsayed2001@gmail.com
+1. Contact: amgd.sayed@gmail.com
 2. Registration URI: `https://am8ed.site/auth.md`
 
 ## Revocation
 
-For token revocation or agent de-registration, submit requests to amgedsayed2001@gmail.com or via standard OAuth 2.0 revocation endpoints.
+For token revocation or agent de-registration, submit requests to amgd.sayed@gmail.com or via standard OAuth 2.0 revocation endpoints.

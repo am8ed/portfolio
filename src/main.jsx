@@ -28,8 +28,9 @@ if (typeof window !== 'undefined') {
             execute: async () => {
               return {
                 projects: [
+                  { name: "Dealers State Real Estate Marketplace", url: "https://dealersstate.com" },
                   { name: "3atlan Roadside Assistance", url: "https://3atlan.am8ed.site" },
-                  { name: "WhatsApp Bulk Sender", url: "https://wa-sender.am8ed.site" },
+                  { name: "WA-Sender WhatsApp Automation", url: "https://wa-sender.am8ed.site" },
                   { name: "Sham Tours Travel Platform", url: "https://shamtours.am8ed.site" }
                 ]
               };
@@ -45,8 +46,8 @@ if (typeof window !== 'undefined') {
             execute: async () => {
               return {
                 name: "Amged Sayed",
-                email: "amgedsayed2001@gmail.com",
-                github: "https://github.com/AmgdSMousa",
+                email: "amgd.sayed@gmail.com",
+                github: "https://github.com/am8ed",
                 linkedin: "https://linkedin.com/in/amged-sayed",
                 website: "https://am8ed.site"
               };
