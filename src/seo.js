@@ -103,13 +103,177 @@ export const FAQ = [
   }
 ];
 
+// Case-study Q&A. Every answer restates a fact already on the case-study page:
+// no client counts, no delivery rates, no invented numbers.
+export const CASE_HOWTO = {
+  '/projects/3atlan': {
+    name: { en: 'How a roadside assistance app is built', ar: 'كيف يُبنى تطبيق مساعدة على الطريق' },
+    description: {
+      en: 'The build steps behind 3atlan, a React and Firebase roadside assistance app.',
+      ar: 'خطوات بناء عطلان، تطبيق مساعدة على الطريق بـ React وFirebase.'
+    },
+    steps: [
+      { name: { en: 'Define the failure point', ar: 'تحديد نقطة التعثر' },
+        text: { en: 'A driver stranded on the road needs help without filling a long form, so the request is reduced to location plus the problem.',
+                ar: 'السائق المتعطل على الطريق يحتاج مساعدة دون نموذج طويل، لذلك اختُصر الطلب إلى الموقع والمشكلة.' } },
+      { name: { en: 'Send the request in one tap', ar: 'إرسال الطلب بضغطة' },
+        text: { en: 'Leaflet and OpenStreetMap capture the precise location; Firebase Realtime Database carries the request to dispatch instantly.',
+                ar: 'تحدد Leaflet وOpenStreetMap الموقع بدقة، وتنقل قاعدة Firebase Realtime الطلب إلى الإرسال فوراً.' } },
+      { name: { en: 'Ship it as an installable app', ar: 'تسليمه كتطبيق قابل للتثبيت' },
+        text: { en: 'The web app ships as a PWA with a manifest, so it installs to the home screen without an app store.',
+                ar: 'يُسلَّم التطبيق كـ PWA بملف manifest، فيُثبَّت على الشاشة الرئيسية دون متجر تطبيقات.' } },
+      { name: { en: 'Deploy and monitor', ar: 'النشر والمتابعة' },
+        text: { en: 'The build runs on Vite and is live at 3atlan.am8ed.site.',
+                ar: 'البناء يعمل بـ Vite ومتاح على 3atlan.am8ed.site.' } }
+    ]
+  },
+  '/projects/shamtours': {
+    name: { en: 'How a travel and Umrah booking platform is built', ar: 'كيف تُبنى منصة حجز للسياحة والعمرة' },
+    description: {
+      en: 'The build steps behind Sham Tours, a React 19 booking platform.',
+      ar: 'خطوات بناء شام تورز، منصة حجز بـ React 19.'
+    },
+    steps: [
+      { name: { en: 'Find where bookings are lost', ar: 'تحديد موضع فقدان الحجوزات' },
+        text: { en: 'Two steps lose most bookings: reading the package schedule on a phone, and finishing the visa form.',
+                ar: 'خطوتان تفقدان معظم الحجوزات: قراءة جدول الباكدج على الموبايل، وإكمال نموذج التأشيرة.' } },
+      { name: { en: 'Rebuild those two steps', ar: 'إعادة بناء الخطوتين' },
+        text: { en: 'Interactive Umrah package schedules and a trip planner replace the static tables; visa requirements become a guided form.',
+                ar: 'تحل جداول الباكدجات التفاعلية ومخطط الرحلة محل الجداول الثابتة، ويصبح نموذج التأشيرة موجهاً خطوة بخطوة.' } },
+      { name: { en: 'Keep a human channel open', ar: 'إبقاء قناة بشرية مفتوحة' },
+        text: { en: 'A WhatsApp line takes the questions that do not fit a form, so no enquiry is lost.',
+                ar: 'يستقبل خط واتساب الأسئلة التي لا يتسع لها النموذج، حتى لا يضيع أي استفسار.' } },
+      { name: { en: 'Build and deploy', ar: 'البناء والنشر' },
+        text: { en: 'React 19, Vite and Tailwind CSS, deployed and live at shamtours.am8ed.site.',
+                ar: 'React 19 وVite وTailwind CSS، منشورة ومتاحة على shamtours.am8ed.site.' } }
+    ]
+  },
+  '/projects/wa-sender': {
+    name: { en: 'How a WhatsApp automation tool is built', ar: 'كيف تُبنى أداة أتمتة للواتساب' },
+    description: {
+      en: 'The build steps behind WA-Sender, a React 19 and TypeScript messaging tool.',
+      ar: 'خطوات بناء WA-Sender، أداة رسائل بـ React 19 وTypeScript.'
+    },
+    steps: [
+      { name: { en: 'Map the repetitive messages', ar: 'حصر الرسائل المتكررة' },
+        text: { en: 'The tool starts from the messages a business sends every day, not from the sending technology.',
+                ar: 'تبدأ الأداة من الرسائل التي يرسلها العمل كل يوم، لا من تقنية الإرسال.' } },
+      { name: { en: 'Build the sending interface', ar: 'بناء واجهة الإرسال' },
+        text: { en: 'React 19 and TypeScript manage lists, sending and delivery state in one screen.',
+                ar: 'تدير React 19 وTypeScript القوائم والإرسال وحالة التسليم في شاشة واحدة.' } },
+      { name: { en: 'Track what happened', ar: 'متابعة ما حدث' },
+        text: { en: 'Delivery state is shown per message so the follow-up is based on what was actually sent.',
+                ar: 'تظهر حالة التسليم لكل رسالة، فتكون المتابعة مبنية على ما أُرسل فعلاً.' } }
+    ]
+  }
+};
+
+export const CASE_FAQ = {
+  '/projects/3atlan': [
+    {
+      q: {
+        en: 'What is 3atlan?',
+        ar: 'ما هو عطلان؟'
+      },
+      a: {
+        en: '3atlan is a roadside assistance web app for drivers in Egypt. A driver sends their location and the problem with one tap, and the request reaches a towing or fuel dispatch partner.',
+        ar: 'عطلان تطبيق ويب للمساعدة على الطريق للسائقين في مصر: يرسل السائق موقعه والمشكلة بضغطة واحدة، ويصل الطلب إلى شريك إنقاذ أو توصيل وقود.'
+      }
+    },
+    {
+      q: {
+        en: 'How was 3atlan built?',
+        ar: 'كيف بُني عطلان؟'
+      },
+      a: {
+        en: 'With React, Firebase Realtime Database for live requests, Leaflet and OpenStreetMap for geolocation, Tailwind CSS and Vite, packaged as an installable PWA.',
+        ar: 'بـ React، وقاعدة Firebase Realtime للطلبات المباشرة، وLeaflet وOpenStreetMap لتحديد المواقع، وTailwind CSS وVite، مع تغليفه كتطبيق PWA قابل للتثبيت.'
+      }
+    },
+    {
+      q: {
+        en: 'Can a similar app be built for another city or service?',
+        ar: 'هل يمكن بناء تطبيق مشابه لمدينة أو خدمة أخرى؟'
+      },
+      a: {
+        en: 'Yes. The app is a React front end over a realtime database and a maps API, so the same structure carries over to towing, fuel delivery, home repair or any dispatch service that needs a live location.',
+        ar: 'نعم. التطبيق واجهة React فوق قاعدة بيانات مباشرة وواجهة خرائط، ويمكن استخدام نفس البنية لخدمات الإنقاذ أو توصيل الوقود أو الصيانة المنزلية أو أي خدمة إرسال تحتاج موقعاً مباشراً.'
+      }
+    }
+  ],
+  '/projects/wa-sender': [
+    {
+      q: {
+        en: 'What is WA-Sender?',
+        ar: 'ما هي أداة WA-Sender؟'
+      },
+      a: {
+        en: 'WA-Sender is a web tool built with React 19 and TypeScript for automating WhatsApp messages, with delivery tracking in the interface.',
+        ar: 'WA-Sender أداة ويب مبنية بـ React 19 وTypeScript لأتمتة رسائل الواتساب، مع متابعة حالة التسليم داخل الواجهة.'
+      }
+    },
+    {
+      q: {
+        en: 'Which technologies does WA-Sender use?',
+        ar: 'ما التقنيات المستخدمة في WA-Sender؟'
+      },
+      a: {
+        en: 'React 19 and TypeScript on the front end, with Tailwind CSS and Vite. The interface manages message lists, sending and delivery state.',
+        ar: 'React 19 وTypeScript في الواجهة، مع Tailwind CSS وVite. تدير الواجهة قوائم الرسائل والإرسال وحالة التسليم.'
+      }
+    },
+    {
+      q: {
+        en: 'Can a WhatsApp workflow be built into an existing website?',
+        ar: 'هل يمكن دمج مسار واتساب داخل موقع موجود؟'
+      },
+      a: {
+        en: 'Yes. WhatsApp workflows can sit next to a booking form, a client portal or an order page, so the follow-up happens on the channel the customer already uses.',
+        ar: 'نعم. يمكن ربط مسار الواتساب بنموذج حجز أو بوابة عملاء أو صفحة طلب، بحيث تتم المتابعة على القناة التي يستخدمها العميل بالفعل.'
+      }
+    }
+  ],
+  '/projects/shamtours': [
+    {
+      q: {
+        en: 'What is Sham Tours?',
+        ar: 'ما هي شام تورز؟'
+      },
+      a: {
+        en: 'Sham Tours is a travel and Umrah booking platform: interactive package schedules, a trip planner, visa application forms and a WhatsApp line for questions that do not fit a form.',
+        ar: 'شام تورز منصة حجز للسياحة والعمرة: جداول باكدجات تفاعلية، ومخطط رحلة، ونماذج تأشيرة، وخط واتساب للأسئلة التي لا يتسع لها النموذج.'
+      }
+    },
+    {
+      q: {
+        en: 'How was the Sham Tours booking flow built?',
+        ar: 'كيف بُني مسار الحجز في شام تورز؟'
+      },
+      a: {
+        en: 'As a React 19 single page application with Vite and Tailwind CSS, built around the two steps where bookings are usually lost: reading the Umrah package schedule on a phone, and finishing the visa form.',
+        ar: 'كتطبيق صفحة واحدة بـ React 19 مع Vite وTailwind CSS، ومبني حول الخطوتين اللتين تُفقد فيهما الحجوزات عادة: قراءة جدول باكدج العمرة على الموبايل، وإكمال نموذج التأشيرة.'
+      }
+    },
+    {
+      q: {
+        en: 'Does Sham Tours take bookings itself?',
+        ar: 'هل تستقبل شام تورز الحجوزات بنفسها؟'
+      },
+      a: {
+        en: 'The platform presents packages and collects the request; the agency confirms it. Questions that need a person go to the WhatsApp line.',
+        ar: 'تعرض المنصة الباكدجات وتستقبل الطلب، وتؤكده الوكالة. أما الأسئلة التي تحتاج شخصاً فتُحوَّل إلى خط الواتساب.'
+      }
+    }
+  ]
+};
+
 export const ROUTES = [
   {
     path: '/',
     en: {
-      title: 'Amged Sayed | Full-Stack Developer in Egypt (React, Node, PostgreSQL)',
+      title: 'Amged Sayed | Full-Stack Developer in Egypt (React, Node)',
       description:
-        'Amged Sayed builds booking platforms, client portals and WhatsApp workflows with React, Next.js, Node.js and PostgreSQL on Linux servers, in Arabic, English and German.'
+        'Amged Sayed builds booking platforms, client portals and WhatsApp workflows with React, Node.js and PostgreSQL on Linux, in Arabic, English and German.'
     },
     ar: {
       title: 'أمجد سيد | مطور ويب متكامل في مصر (React وNode وPostgreSQL)',
@@ -122,7 +286,7 @@ export const ROUTES = [
     en: {
       title: 'About Amged Sayed | Full-Stack Developer in Egypt',
       description:
-        'Background, skills and working style of Amged Sayed: React and Next.js front ends, Node and PostgreSQL back ends, Linux and Google Cloud infrastructure, plus technical SEO and Meta ads.'
+        'Background, skills and working style of Amged Sayed: React and Node.js builds, Linux and Google Cloud infrastructure, technical SEO and Meta ads.'
     },
     ar: {
       title: 'عن أمجد سيد | مطور ويب متكامل في مصر',
@@ -133,9 +297,9 @@ export const ROUTES = [
   {
     path: '/projects',
     en: {
-      title: 'Projects | Dealers State, Sham Tours, 3atlan and WA-Sender',
+      title: 'Projects | Dealers State, Sham Tours, 3atlan, WA-Sender',
       description:
-        'Software built by Amged Sayed: the Dealers State real-estate marketplace, the Sham Tours travel and Umrah platform, the 3atlan roadside assistance app and the WA-Sender WhatsApp automation tool.'
+        'Four products by Amged Sayed: Dealers State real-estate marketplace, Sham Tours Umrah booking, 3atlan roadside assistance and WA-Sender.'
     },
     ar: {
       title: 'المشاريع | ديلرز ستيت وشام تورز وعطلان وWA-Sender',
@@ -146,7 +310,7 @@ export const ROUTES = [
   {
     path: '/projects/3atlan',
     en: {
-      title: '3atlan Case Study | Roadside Assistance Platform by Amged Sayed',
+      title: '3atlan Case Study | Roadside Assistance App in Egypt',
       description:
         'Case study of 3atlan, a React and Firebase roadside assistance web app with live geolocation, Leaflet maps and driver support, built by Amged Sayed.'
     },
@@ -159,7 +323,7 @@ export const ROUTES = [
   {
     path: '/projects/wa-sender',
     en: {
-      title: 'WA-Sender Case Study | WhatsApp Automation by Amged Sayed',
+      title: 'WA-Sender Case Study | WhatsApp Automation Tool',
       description:
         'Case study of WA-Sender, a React 19 and TypeScript tool for WhatsApp message automation and delivery tracking, built by Amged Sayed.'
     },
@@ -172,7 +336,7 @@ export const ROUTES = [
   {
     path: '/projects/shamtours',
     en: {
-      title: 'Sham Tours Case Study | Travel and Umrah Booking Platform',
+      title: 'Sham Tours Case Study | Umrah Booking Platform',
       description:
         'Case study of Sham Tours, a React 19 travel and Umrah booking platform with trip planning, package schedules and visa forms, built by Amged Sayed.'
     },
@@ -185,9 +349,9 @@ export const ROUTES = [
   {
     path: '/services',
     en: {
-      title: 'Services | Web Development, Cloud and Marketing by Amged Sayed',
+      title: 'Services | Web Development, Cloud and Marketing',
       description:
-        'Services from Amged Sayed: full-stack web development, Linux and Google Cloud infrastructure, technical SEO and conversion work, and Meta ads with WhatsApp workflows.'
+        'Services from Amged Sayed: full-stack web development, Linux and Google Cloud infrastructure, technical SEO and Meta ads.'
     },
     ar: {
       title: 'الخدمات | تطوير الويب والسحابة والتسويق مع أمجد سيد',
@@ -198,7 +362,7 @@ export const ROUTES = [
   {
     path: '/web-development',
     en: {
-      title: 'Full-Stack Web Development in Egypt | React, Node.js, PostgreSQL',
+      title: 'Full-Stack Web Development in Egypt | React, Node.js',
       description:
         'Full-stack web development by Amged Sayed: React and Next.js front ends, Node.js APIs and PostgreSQL, deployed on Linux servers for clients in Egypt and abroad.'
     },
@@ -211,7 +375,7 @@ export const ROUTES = [
   {
     path: '/digital-marketing',
     en: {
-      title: 'Digital Marketing in Egypt | SEO, Meta Ads and Conversion',
+      title: 'Digital Marketing in Egypt | SEO and Meta Ads',
       description:
         'Technical SEO, Meta ads and conversion work by Amged Sayed, aimed at turning web traffic into enquiries for businesses in Egypt and abroad.'
     },
@@ -328,6 +492,33 @@ export function siteJsonLd() {
     },
     {
       '@context': 'https://schema.org',
+      '@type': 'Organization',
+      '@id': `${SITE.url}/#organization`,
+      name: 'Amged Sayed — Web Development Studio',
+      alternateName: 'am8ed.site',
+      url: SITE.url,
+      logo: {
+        '@type': 'ImageObject',
+        url: `${SITE.url}/amged-sayed.png`,
+        width: 512,
+        height: 512
+      },
+      image: SITE.image,
+      email: `mailto:${SITE.email}`,
+      founder: { '@id': `${SITE.url}/#person` },
+      employee: { '@id': `${SITE.url}/#person` },
+      sameAs: [SITE.github, SITE.linkedin],
+      areaServed: ['Egypt', 'Worldwide'],
+      knowsLanguage: ['ar', 'en', 'de'],
+      contactPoint: {
+        '@type': 'ContactPoint',
+        contactType: 'sales',
+        email: SITE.email,
+        availableLanguage: ['Arabic', 'English', 'German']
+      }
+    },
+    {
+      '@context': 'https://schema.org',
       '@type': 'WebSite',
       '@id': `${SITE.url}/#website`,
       name: 'Amged Sayed',
@@ -421,6 +612,38 @@ function pageJsonLd(path, lang) {
         }
       }))
     });
+  }
+
+  const caseFaq = CASE_FAQ[path];
+  if (caseFaq) {
+    graph.push({
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      '@id': `${meta.canonical}#faq`,
+      mainEntity: caseFaq.map((item) => ({
+        '@type': 'Question',
+        name: item.q[lang] || item.q.en,
+        acceptedAnswer: { '@type': 'Answer', text: item.a[lang] || item.a.en }
+      }))
+    });
+    const caseMeta = CASE_HOWTO[path];
+    if (caseMeta) {
+      graph.push({
+        '@context': 'https://schema.org',
+        '@type': 'HowTo',
+        '@id': `${meta.canonical}#howto`,
+        name: caseMeta.name[lang] || caseMeta.name.en,
+        description: caseMeta.description[lang] || caseMeta.description.en,
+        totalTime: 'P4W',
+        step: caseMeta.steps.map((step, i) => ({
+          '@type': 'HowToStep',
+          position: i + 1,
+          name: step.name[lang] || step.name.en,
+          text: step.text[lang] || step.text.en,
+          url: `${meta.canonical}#step-${i + 1}`
+        }))
+      });
+    }
   }
 
   if (path === '/services' || path === '/web-development' || path === '/digital-marketing') {

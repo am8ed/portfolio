@@ -76,3 +76,26 @@ Send a short brief to amgd.sayed@gmail.com. The contact page form opens a draft 
 - https://am8ed.site/digital-marketing
 - https://am8ed.site/insights
 - https://am8ed.site/contact
+
+## Case studies
+
+### Sham Tours — Travel and Umrah Booking Platform
+- Case study: https://am8ed.site/projects/shamtours (Arabic: https://am8ed.site/ar/projects/shamtours)
+- The build starts from the two steps where bookings are lost: reading an Umrah package schedule on a phone, and finishing the visa form.
+- Interactive package schedules and a trip planner replace static tables; visa requirements become a guided form; a WhatsApp line takes the questions that do not fit a form.
+- React 19, Vite and Tailwind CSS. Live at https://shamtours.am8ed.site.
+
+### 3atlan — Roadside Assistance Platform
+- Case study: https://am8ed.site/projects/3atlan (Arabic: https://am8ed.site/ar/projects/3atlan)
+- A stranded driver sends location and problem in one tap instead of filling a long form.
+- Leaflet and OpenStreetMap for geolocation, Firebase Realtime Database for live requests, shipped as an installable PWA.
+- Live at https://3atlan.am8ed.site.
+
+### WA-Sender — WhatsApp Message Automation
+- Case study: https://am8ed.site/projects/wa-sender (Arabic: https://am8ed.site/ar/projects/wa-sender)
+- Starts from the messages a business sends every day: lists, sending and delivery state in one screen.
+- React 19 and TypeScript. Live at https://wa-sender.am8ed.site.
+
+## How a project starts
+
+Email amgd.sayed@gmail.com with what the product has to do. There is no contact form: the site opens a mail draft from the visitor's own mail app.

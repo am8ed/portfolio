@@ -1,19 +1,34 @@
 # Amged Sayed
 
-> Full-stack web developer in Cairo, Egypt. Builds booking platforms, client portals and WhatsApp workflows with React and Next.js on the front end, Node.js and PostgreSQL behind, deployed on Linux servers and Google Cloud. Works in Arabic, English and German.
+> Full-stack web developer in Cairo, Egypt. Builds booking platforms, client portals and WhatsApp workflows with React and Next.js on the front end, Node.js and PostgreSQL behind, deployed on Linux servers and Google Cloud. Works in Arabic, English and German. Contact: amgd.sayed@gmail.com.
+
+## Answers
+
+- What does Amged Sayed do? He builds the web products a business runs on: booking platforms, client portals and WhatsApp workflows, plus the Linux and cloud servers they run on.
+- What does he build with? React and Next.js on the front end, Node.js and PostgreSQL on the back end, Docker and Nginx on Linux and Google Cloud.
+- Which languages does he work in? Arabic, English and German.
+- Where is he based? Cairo, Egypt, and he takes remote work from outside Egypt.
+- How does a project start? Email amgd.sayed@gmail.com with what the product has to do.
+- What kind of work is it? Booking flows, client portals and WhatsApp follow-up for businesses that run in Arabic and English.
 
 ## Pages
 
 - [Home (English)](https://am8ed.site/): who he is and what he builds.
 - [Home (Arabic)](https://am8ed.site/ar): the same site in Arabic.
-- [About](https://am8ed.site/about): background, skills and working style.
-- [Projects](https://am8ed.site/projects): the projects listed below.
-- [Services](https://am8ed.site/services): web development, cloud and Linux, technical SEO, digital marketing.
-- [Web development](https://am8ed.site/web-development)
-- [Digital marketing](https://am8ed.site/digital-marketing)
-- [Insights](https://am8ed.site/insights): short notes on engineering and consumer psychology.
-- [Contact](https://am8ed.site/contact)
+- [About](https://am8ed.site/about): background, skills and working style. [Arabic](https://am8ed.site/ar/about)
+- [Projects](https://am8ed.site/projects): the case studies below. [Arabic](https://am8ed.site/ar/projects)
+- [Services](https://am8ed.site/services): web development, cloud and Linux, technical SEO, digital marketing, with the questions clients ask. [Arabic](https://am8ed.site/ar/services)
+- [Web development](https://am8ed.site/web-development): the full-stack service in detail. [Arabic](https://am8ed.site/ar/web-development)
+- [Digital marketing](https://am8ed.site/digital-marketing): technical SEO, Meta ads and conversion work. [Arabic](https://am8ed.site/ar/digital-marketing)
+- [Insights](https://am8ed.site/insights): short notes on engineering and consumer psychology. [Arabic](https://am8ed.site/ar/insights)
+- [Contact](https://am8ed.site/contact). [Arabic](https://am8ed.site/ar/contact)
 - [CV (PDF)](https://am8ed.site/CV.pdf)
+
+## Case studies
+
+- [Sham Tours case study](https://am8ed.site/projects/shamtours): a React 19 travel and Umrah booking platform, built around the two steps where bookings are usually lost, the package schedule on a phone and the visa form. [Arabic](https://am8ed.site/ar/projects/shamtours)
+- [3atlan case study](https://am8ed.site/projects/3atlan): a React and Firebase roadside assistance app where a stranded driver sends location and problem in one tap. [Arabic](https://am8ed.site/ar/projects/3atlan)
+- [WA-Sender case study](https://am8ed.site/projects/wa-sender): a React 19 and TypeScript tool for WhatsApp message automation with delivery state in the interface. [Arabic](https://am8ed.site/ar/projects/wa-sender)
 
 ## Projects
 

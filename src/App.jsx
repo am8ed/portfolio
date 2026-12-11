@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { FAQ, metaFor } from './seo.js';
+import { FAQ, CASE_FAQ, metaFor } from './seo.js';
 import {
   Sun,
   Moon,
@@ -96,6 +96,65 @@ function App({ initialPath, initialLang } = {}) {
     setCurrentPath(path);
     window.scrollTo({ top: 0, behavior: 'smooth' });
     setMobileMenuOpen(false);
+  };
+
+  // Real anchors for internal routes: crawlers and answer engines follow href,
+  // while the click handler keeps the client-side transition for people.
+  const linkProps = (path, forLang = lang) => ({
+    href: hrefFor(path, forLang),
+    onClick: (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+      e.preventDefault();
+      navigate(path);
+    }
+  });
+
+  // Visible Q&A and related links on each case study: the answers answer engines
+  // can lift, and the internal links that tie the case studies to the rest of the site.
+  const caseStudyExtras = (path) => {
+    const faq = CASE_FAQ[path] || [];
+    const related = [
+      { path: '/projects/3atlan', en: '3atlan roadside assistance', ar: 'عطلان للمساعدة على الطريق' },
+      { path: '/projects/wa-sender', en: 'WA-Sender WhatsApp automation', ar: 'WA-Sender لأتمتة الواتساب' },
+      { path: '/projects/shamtours', en: 'Sham Tours booking platform', ar: 'شام تورز لمنصات الحجز' }
+    ].filter((r) => r.path !== path);
+    return (
+      <div className="space-y-8">
+        {faq.length > 0 && (
+          <section className={`p-8 rounded-3xl border space-y-6 ${darkMode ? 'glass-panel border-gray-800' : 'bg-white border-slate-200 shadow-md'}`}>
+            <h2 className="text-2xl font-bold">{lang === 'en' ? 'Common questions' : 'أسئلة شائعة'}</h2>
+            <dl className="space-y-5">
+              {faq.map((item) => (
+                <div key={item.q.en} className="space-y-2">
+                  <dt className="font-bold text-sm">{item.q[lang] || item.q.en}</dt>
+                  <dd className={`text-sm leading-relaxed ${darkMode ? 'text-gray-300' : 'text-slate-600'}`}>{item.a[lang] || item.a.en}</dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+        )}
+
+        <section className="space-y-4">
+          <h2 className="text-lg font-bold">{lang === 'en' ? 'Related work and services' : 'أعمال وخدمات مرتبطة'}</h2>
+          <div className="flex flex-wrap gap-3 text-sm font-semibold">
+            {related.map((r) => (
+              <a key={r.path} {...linkProps(r.path)} className="px-4 py-2 rounded-xl border border-gray-700/60 hover:border-blue-500 text-blue-400">
+                {lang === 'en' ? r.en : r.ar}
+              </a>
+            ))}
+            <a {...linkProps('/services')} className="px-4 py-2 rounded-xl border border-gray-700/60 hover:border-blue-500 text-blue-400">
+              {lang === 'en' ? 'Services' : 'الخدمات'}
+            </a>
+            <a {...linkProps('/projects')} className="px-4 py-2 rounded-xl border border-gray-700/60 hover:border-blue-500 text-blue-400">
+              {lang === 'en' ? 'All projects' : 'كل المشاريع'}
+            </a>
+            <a {...linkProps('/contact')} className="px-4 py-2 rounded-xl border border-gray-700/60 hover:border-blue-500 text-blue-400">
+              {lang === 'en' ? 'Start a project' : 'ابدأ مشروعاً'}
+            </a>
+          </div>
+        </section>
+      </div>
+    );
   };
 
   const switchLang = (next) => {
@@ -317,35 +376,41 @@ function App({ initialPath, initialLang } = {}) {
         <div className="max-w-7xl mx-auto px-6 h-20 flex justify-between items-center">
           
           {/* Logo / Brand */}
-          <button onClick={() => navigate('/')} className="flex items-center gap-2 text-xl font-extrabold tracking-tight group text-left rtl:text-right">
+          <a {...linkProps('/')} className="flex items-center gap-2 text-xl font-extrabold tracking-tight group text-left rtl:text-right">
             <span className="w-9 h-9 rounded-xl bg-gradient-to-tr from-blue-600 to-cyan-400 flex items-center justify-center text-white shadow-lg shadow-blue-500/25 group-hover:scale-105 transition-transform font-bold text-sm">
               AS
             </span>
             <span className="bg-gradient-to-r from-blue-500 via-cyan-400 to-blue-400 bg-clip-text text-transparent">
               {lang === 'en' ? 'Amged Sayed' : 'أمجد سيد'}
             </span>
-          </button>
+          </a>
 
           {/* Desktop Nav Links */}
           <div className="hidden md:flex items-center space-x-6 rtl:space-x-reverse text-sm font-semibold">
-            <button onClick={() => navigate('/')} className={`hover:text-blue-500 transition-colors ${currentPath === '/' ? 'text-blue-500 font-bold' : ''}`}>{lang === 'en' ? 'Home' : 'الرئيسية'}</button>
-            <button onClick={() => navigate('/about')} className={`hover:text-blue-500 transition-colors ${currentPath === '/about' ? 'text-blue-500 font-bold' : ''}`}>{lang === 'en' ? 'About' : 'عن المطور'}</button>
-            <button onClick={() => navigate('/projects')} className={`hover:text-blue-500 transition-colors ${currentPath.startsWith('/projects') ? 'text-blue-500 font-bold' : ''}`}>{lang === 'en' ? 'Projects' : 'المشاريع'}</button>
-            <button onClick={() => navigate('/services')} className={`hover:text-blue-500 transition-colors ${currentPath === '/services' || currentPath === '/web-development' || currentPath === '/digital-marketing' ? 'text-blue-500 font-bold' : ''}`}>{lang === 'en' ? 'Services' : 'الخدمات'}</button>
-            <button onClick={() => navigate('/insights')} className={`hover:text-blue-500 transition-colors ${currentPath === '/insights' ? 'text-blue-500 font-bold' : ''}`}>{lang === 'en' ? 'Insights' : 'المقالات'}</button>
-            <button onClick={() => navigate('/contact')} className={`hover:text-blue-500 transition-colors ${currentPath === '/contact' ? 'text-blue-500 font-bold' : ''}`}>{lang === 'en' ? 'Contact' : 'تواصل معي'}</button>
+            <a {...linkProps('/')} className={`hover:text-blue-500 transition-colors ${currentPath === '/' ? 'text-blue-500 font-bold' : ''}`}>{lang === 'en' ? 'Home' : 'الرئيسية'}</a>
+            <a {...linkProps('/about')} className={`hover:text-blue-500 transition-colors ${currentPath === '/about' ? 'text-blue-500 font-bold' : ''}`}>{lang === 'en' ? 'About' : 'عن المطور'}</a>
+            <a {...linkProps('/projects')} className={`hover:text-blue-500 transition-colors ${currentPath.startsWith('/projects') ? 'text-blue-500 font-bold' : ''}`}>{lang === 'en' ? 'Projects' : 'المشاريع'}</a>
+            <a {...linkProps('/services')} className={`hover:text-blue-500 transition-colors ${currentPath === '/services' || currentPath === '/web-development' || currentPath === '/digital-marketing' ? 'text-blue-500 font-bold' : ''}`}>{lang === 'en' ? 'Services' : 'الخدمات'}</a>
+            <a {...linkProps('/insights')} className={`hover:text-blue-500 transition-colors ${currentPath === '/insights' ? 'text-blue-500 font-bold' : ''}`}>{lang === 'en' ? 'Insights' : 'المقالات'}</a>
+            <a {...linkProps('/contact')} className={`hover:text-blue-500 transition-colors ${currentPath === '/contact' ? 'text-blue-500 font-bold' : ''}`}>{lang === 'en' ? 'Contact' : 'تواصل معي'}</a>
           </div>
 
           {/* Controls */}
           <div className="flex items-center gap-3">
-            <button
-              onClick={() => switchLang(lang === 'en' ? 'ar' : 'en')}
+            <a
+              href={hrefFor(currentPath, lang === 'en' ? 'ar' : 'en')}
+              hrefLang={lang === 'en' ? 'ar' : 'en'}
+              onClick={(e) => {
+                if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                e.preventDefault();
+                switchLang(lang === 'en' ? 'ar' : 'en');
+              }}
               className={`flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold border transition-all duration-300 ${darkMode ? 'bg-gray-900 border-gray-800 text-gray-200 hover:bg-gray-800' : 'bg-slate-100 border-slate-200 text-slate-700 hover:bg-slate-200'}`}
-              aria-label="Toggle Language"
+              aria-label={lang === 'en' ? 'Switch to Arabic' : 'Switch to English'}
             >
               <Languages className="w-4 h-4 text-blue-500" />
               <span>{lang === 'en' ? 'العربية' : 'English'}</span>
-            </button>
+            </a>
 
             <button
               onClick={() => setDarkMode(!darkMode)}
@@ -355,13 +420,13 @@ function App({ initialPath, initialLang } = {}) {
               {darkMode ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
             </button>
 
-            <button
-              onClick={() => navigate('/contact')}
+            <a
+              {...linkProps('/contact')}
               className="hidden sm:inline-flex items-center gap-2 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white px-5 py-2.5 rounded-xl font-semibold text-sm shadow-lg shadow-blue-500/20 transition-all hover:scale-105"
             >
               <Sparkles className="w-4 h-4" />
               {lang === 'en' ? "Let's Talk" : 'تحدث معي'}
-            </button>
+            </a>
 
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -377,13 +442,13 @@ function App({ initialPath, initialLang } = {}) {
         {mobileMenuOpen && (
           <div className={`md:hidden px-6 pt-4 pb-6 border-b ${darkMode ? 'bg-gray-950/95 border-gray-800' : 'bg-white/95 border-slate-200'}`}>
             <div className="flex flex-col space-y-4 font-semibold text-base">
-              <button onClick={() => navigate('/')} className="text-left rtl:text-right hover:text-blue-500">{lang === 'en' ? 'Home' : 'الرئيسية'}</button>
-              <button onClick={() => navigate('/about')} className="text-left rtl:text-right hover:text-blue-500">{lang === 'en' ? 'About' : 'عن المطور'}</button>
-              <button onClick={() => navigate('/projects')} className="text-left rtl:text-right hover:text-blue-500">{lang === 'en' ? 'Projects' : 'المشاريع'}</button>
-              <button onClick={() => navigate('/web-development')} className="text-left rtl:text-right hover:text-blue-500">{lang === 'en' ? 'Web Development' : 'تطوير الويب'}</button>
-              <button onClick={() => navigate('/digital-marketing')} className="text-left rtl:text-right hover:text-blue-500">{lang === 'en' ? 'Digital Marketing' : 'التسويق الرقمي'}</button>
-              <button onClick={() => navigate('/insights')} className="text-left rtl:text-right hover:text-blue-500">{lang === 'en' ? 'Insights & Articles' : 'المقالات والتحليلات'}</button>
-              <button onClick={() => navigate('/contact')} className="text-left rtl:text-right hover:text-blue-500">{lang === 'en' ? 'Contact' : 'تواصل معي'}</button>
+              <a {...linkProps('/')} className="text-left rtl:text-right hover:text-blue-500">{lang === 'en' ? 'Home' : 'الرئيسية'}</a>
+              <a {...linkProps('/about')} className="text-left rtl:text-right hover:text-blue-500">{lang === 'en' ? 'About' : 'عن المطور'}</a>
+              <a {...linkProps('/projects')} className="text-left rtl:text-right hover:text-blue-500">{lang === 'en' ? 'Projects' : 'المشاريع'}</a>
+              <a {...linkProps('/web-development')} className="text-left rtl:text-right hover:text-blue-500">{lang === 'en' ? 'Web Development' : 'تطوير الويب'}</a>
+              <a {...linkProps('/digital-marketing')} className="text-left rtl:text-right hover:text-blue-500">{lang === 'en' ? 'Digital Marketing' : 'التسويق الرقمي'}</a>
+              <a {...linkProps('/insights')} className="text-left rtl:text-right hover:text-blue-500">{lang === 'en' ? 'Insights & Articles' : 'المقالات والتحليلات'}</a>
+              <a {...linkProps('/contact')} className="text-left rtl:text-right hover:text-blue-500">{lang === 'en' ? 'Contact' : 'تواصل معي'}</a>
             </div>
           </div>
         )}
@@ -399,7 +464,7 @@ function App({ initialPath, initialLang } = {}) {
             <section className="relative py-16 px-6 max-w-7xl mx-auto flex flex-col items-center text-center">
               
               {/* Profile Avatar Frame */}
-              <div className="relative mb-8 group cursor-pointer" onClick={() => navigate('/about')}>
+              <a className="relative mb-8 group cursor-pointer block" {...linkProps('/about')}>
                 <div className="absolute -inset-2 rounded-full bg-gradient-to-r from-blue-600 via-cyan-400 to-indigo-600 blur-lg opacity-75 group-hover:opacity-100 transition duration-500 group-hover:scale-105 animate-pulse" />
                 <div className={`relative w-36 h-36 sm:w-44 sm:h-44 rounded-full p-1.5 border-2 border-cyan-400/50 shadow-2xl shadow-blue-500/30 ${darkMode ? 'bg-gray-950' : 'bg-white'}`}>
                   <div className="w-full h-full rounded-full overflow-hidden bg-gradient-to-b from-blue-900/40 to-gray-900">
@@ -422,7 +487,7 @@ function App({ initialPath, initialLang } = {}) {
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                   <span className="relative inline-flex rounded-full h-5 w-5 bg-emerald-500 border-2 border-gray-950" title="Available for Work in Egypt & Remote"></span>
                 </span>
-              </div>
+              </a>
 
               {/* Status Badge */}
               <div className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold mb-8 border backdrop-blur-md ${darkMode ? 'bg-blue-950/50 border-blue-800/50 text-blue-300' : 'bg-blue-50 border-blue-200 text-blue-700'}`}>
@@ -458,13 +523,13 @@ function App({ initialPath, initialLang } = {}) {
 
               {/* CTAs */}
               <div className="flex flex-wrap justify-center gap-4 mb-16">
-                <button
-                  onClick={() => navigate('/projects')}
+                <a
+                  {...linkProps('/projects')}
                   className="flex items-center gap-2 bg-blue-600 hover:bg-blue-500 text-white px-7 py-3.5 rounded-xl font-bold transition shadow-xl shadow-blue-600/30 hover:scale-105"
                 >
                   <Briefcase className="w-5 h-5" />
                   {lang === 'en' ? 'Explore Portfolio Projects' : 'استكشف المشاريع والأعمال'}
-                </button>
+                </a>
                 <a
                   href="/CV.pdf"
                   download="Amged_Sayed_CV.pdf"
@@ -484,29 +549,29 @@ function App({ initialPath, initialLang } = {}) {
 
               {/* Quick Highlights Grid */}
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4 w-full max-w-4xl text-left rtl:text-right">
-                <div onClick={() => navigate('/web-development')} className={`p-5 rounded-2xl border transition-all cursor-pointer ${darkMode ? 'glass-card border-gray-800/80 hover:border-blue-500/50' : 'bg-white border-slate-200 shadow-sm hover:border-blue-400'}`}>
+                <a {...linkProps('/web-development')} className={`block p-5 rounded-2xl border transition-all cursor-pointer ${darkMode ? 'glass-card border-gray-800/80 hover:border-blue-500/50' : 'bg-white border-slate-200 shadow-sm hover:border-blue-400'}`}>
                   <Code className="w-7 h-7 text-blue-500 mb-3" />
                   <div className="font-bold text-base mb-1">{lang === 'en' ? 'Full-Stack Dev' : 'تطوير الفول ستاك'}</div>
                   <p className={`text-xs ${darkMode ? 'text-gray-300' : 'text-slate-600'}`}>React, Node.js, PostgreSQL</p>
-                </div>
+                </a>
 
-                <div onClick={() => navigate('/web-development')} className={`p-5 rounded-2xl border transition-all cursor-pointer ${darkMode ? 'glass-card border-gray-800/80 hover:border-indigo-500/50' : 'bg-white border-slate-200 shadow-sm hover:border-indigo-400'}`}>
+                <a {...linkProps('/web-development')} className={`block p-5 rounded-2xl border transition-all cursor-pointer ${darkMode ? 'glass-card border-gray-800/80 hover:border-indigo-500/50' : 'bg-white border-slate-200 shadow-sm hover:border-indigo-400'}`}>
                   <Server className="w-7 h-7 text-indigo-500 mb-3" />
                   <div className="font-bold text-base mb-1">{lang === 'en' ? 'Cloud & Infrastructure' : 'السيرفرات والسحابية'}</div>
                   <p className={`text-xs ${darkMode ? 'text-gray-300' : 'text-slate-600'}`}>GCP, Docker, Linux Sysadmin</p>
-                </div>
+                </a>
 
-                <div onClick={() => navigate('/digital-marketing')} className={`p-5 rounded-2xl border transition-all cursor-pointer ${darkMode ? 'glass-card border-gray-800/80 hover:border-cyan-500/50' : 'bg-white border-slate-200 shadow-sm hover:border-cyan-400'}`}>
+                <a {...linkProps('/digital-marketing')} className={`block p-5 rounded-2xl border transition-all cursor-pointer ${darkMode ? 'glass-card border-gray-800/80 hover:border-cyan-500/50' : 'bg-white border-slate-200 shadow-sm hover:border-cyan-400'}`}>
                   <Globe className="w-7 h-7 text-cyan-500 mb-3" />
                   <div className="font-bold text-base mb-1">{lang === 'en' ? 'Digital Marketing' : 'التسويق الرقمي'}</div>
                   <p className={`text-xs ${darkMode ? 'text-gray-300' : 'text-slate-600'}`}>SEO, Meta Ads, Growth Strategy</p>
-                </div>
+                </a>
 
-                <div onClick={() => navigate('/about')} className={`p-5 rounded-2xl border transition-all cursor-pointer ${darkMode ? 'glass-card border-gray-800/80 hover:border-emerald-500/50' : 'bg-white border-slate-200 shadow-sm hover:border-emerald-400'}`}>
+                <a {...linkProps('/about')} className={`block p-5 rounded-2xl border transition-all cursor-pointer ${darkMode ? 'glass-card border-gray-800/80 hover:border-emerald-500/50' : 'bg-white border-slate-200 shadow-sm hover:border-emerald-400'}`}>
                   <GraduationCap className="w-7 h-7 text-emerald-500 mb-3" />
                   <div className="font-bold text-base mb-1">{lang === 'en' ? 'Psychology B.A.' : 'بكالوريوس علم النفس'}</div>
                   <p className={`text-xs ${darkMode ? 'text-gray-300' : 'text-slate-600'}`}>User Behavior & CRO</p>
-                </div>
+                </a>
               </div>
 
             </section>
@@ -518,10 +583,10 @@ function App({ initialPath, initialLang } = {}) {
                   <h2 className="text-3xl font-extrabold">{lang === 'en' ? 'Featured Case Studies & Software' : 'أبرز المشاريع والتطبيقات المنفذة'}</h2>
                   <p className={`text-sm mt-2 ${darkMode ? 'text-gray-400' : 'text-slate-600'}`}>{lang === 'en' ? 'Real-world digital systems engineered by Amged Sayed.' : 'أنظمة برمجية وتطبيقات حقيقية تم بناؤها وتطويرها بوسطة أمجد سيد.'}</p>
                 </div>
-                <button onClick={() => navigate('/projects')} className="hidden sm:flex items-center gap-2 text-blue-500 hover:text-blue-400 font-bold text-sm">
+                <a {...linkProps('/projects')} className="hidden sm:flex items-center gap-2 text-blue-500 hover:text-blue-400 font-bold text-sm">
                   <span>{lang === 'en' ? 'View All Projects' : 'جميع المشاريع'}</span>
                   <ChevronRight className="w-4 h-4 rtl:rotate-180" />
-                </button>
+                </a>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -538,10 +603,10 @@ function App({ initialPath, initialLang } = {}) {
                           {project.icon}
                         </div>
                         {project.slug && (
-                          <button onClick={() => navigate(project.slug)} className="text-xs font-bold text-blue-500 hover:text-blue-400 flex items-center gap-1">
+                          <a {...linkProps(project.slug)} className="text-xs font-bold text-blue-500 hover:text-blue-400 flex items-center gap-1">
                             <span>{lang === 'en' ? 'Read Case Study' : 'اقرأ الدراسة'}</span>
                             <ChevronRight className="w-3.5 h-3.5 rtl:rotate-180" />
-                          </button>
+                          </a>
                         )}
                       </div>
 
@@ -560,10 +625,10 @@ function App({ initialPath, initialLang } = {}) {
                         ))}
                       </div>
                       {project.slug && (
-                        <button onClick={() => navigate(project.slug)} className="w-full py-2.5 rounded-xl bg-blue-600/10 hover:bg-blue-600 hover:text-white text-blue-400 font-bold text-xs transition flex items-center justify-center gap-1.5">
+                        <a {...linkProps(project.slug)} className="w-full py-2.5 rounded-xl bg-blue-600/10 hover:bg-blue-600 hover:text-white text-blue-400 font-bold text-xs transition flex items-center justify-center gap-1.5">
                           <span>{lang === 'en' ? 'Explore Full Architecture' : 'استعرض المعمارية التفصيلية'}</span>
                           <ArrowRight className="w-3.5 h-3.5 rtl:rotate-180" />
-                        </button>
+                        </a>
                       )}
                     </div>
                   </div>
@@ -631,9 +696,9 @@ function App({ initialPath, initialLang } = {}) {
             </div>
 
             <div className="text-center pt-6">
-              <button onClick={() => navigate('/contact')} className="bg-blue-600 hover:bg-blue-500 text-white font-bold px-8 py-3.5 rounded-xl shadow-xl shadow-blue-600/30">
+              <a {...linkProps('/contact')} className="bg-blue-600 hover:bg-blue-500 text-white font-bold px-8 py-3.5 rounded-xl shadow-xl shadow-blue-600/30">
                 {lang === 'en' ? 'Work With Amged Sayed' : 'ابدأ مشروعك مع أمجد سيد'}
-              </button>
+              </a>
             </div>
           </div>
         )}
@@ -671,10 +736,10 @@ function App({ initialPath, initialLang } = {}) {
                       ))}
                     </div>
                     {project.slug ? (
-                      <button onClick={() => navigate(project.slug)} className="w-full py-2.5 rounded-xl bg-blue-600 text-white font-bold text-xs flex items-center justify-center gap-1">
+                      <a {...linkProps(project.slug)} className="w-full py-2.5 rounded-xl bg-blue-600 text-white font-bold text-xs flex items-center justify-center gap-1">
                         <span>{lang === 'en' ? 'View Full Case Study Page' : 'استعرض دراسة الحالة كاملة'}</span>
                         <ChevronRight className="w-3.5 h-3.5 rtl:rotate-180" />
-                      </button>
+                      </a>
                     ) : (
                       project.github && (
                         <a href={project.github} target="_blank" rel="noreferrer" className="w-full py-2.5 rounded-xl bg-gray-800 text-gray-200 font-bold text-xs flex items-center justify-center gap-1">
@@ -693,10 +758,10 @@ function App({ initialPath, initialLang } = {}) {
         {/* ROUTE 4: 3ATLAN DEEP CASE STUDY (/projects/3atlan) */}
         {currentPath === '/projects/3atlan' && (
           <div className="max-w-4xl mx-auto px-6 py-8 space-y-10">
-            <button onClick={() => navigate('/projects')} className="text-xs font-bold text-blue-500 hover:text-blue-400 flex items-center gap-1">
+            <a {...linkProps('/projects')} className="text-xs font-bold text-blue-500 hover:text-blue-400 flex items-center gap-1">
               <ChevronRight className="w-4 h-4 rotate-180 rtl:rotate-0" />
               <span>{lang === 'en' ? 'Back to Projects' : 'العودة للمشاريع'}</span>
-            </button>
+            </a>
 
             <div className="space-y-4">
               <span className="text-xs font-extrabold text-amber-400 uppercase tracking-widest bg-amber-500/10 px-3 py-1 rounded-full border border-amber-500/20">
@@ -733,16 +798,18 @@ function App({ initialPath, initialLang } = {}) {
                 {lang === 'en' ? 'Live at ' : 'متاح على '}<a href="https://3atlan.am8ed.site" target="_blank" rel="noreferrer" className="text-amber-400 underline">3atlan.am8ed.site</a>.
               </p>
             </div>
+
+            {caseStudyExtras('/projects/3atlan')}
           </div>
         )}
 
         {/* ROUTE 5: WA-SENDER DEEP CASE STUDY (/projects/wa-sender) */}
         {currentPath === '/projects/wa-sender' && (
           <div className="max-w-4xl mx-auto px-6 py-8 space-y-10">
-            <button onClick={() => navigate('/projects')} className="text-xs font-bold text-blue-500 hover:text-blue-400 flex items-center gap-1">
+            <a {...linkProps('/projects')} className="text-xs font-bold text-blue-500 hover:text-blue-400 flex items-center gap-1">
               <ChevronRight className="w-4 h-4 rotate-180 rtl:rotate-0" />
               <span>{lang === 'en' ? 'Back to Projects' : 'العودة للمشاريع'}</span>
-            </button>
+            </a>
 
             <div className="space-y-4">
               <span className="text-xs font-extrabold text-emerald-400 uppercase tracking-widest bg-emerald-500/10 px-3 py-1 rounded-full border border-emerald-500/20">
@@ -787,16 +854,18 @@ function App({ initialPath, initialLang } = {}) {
                 )}
               </p>
             </div>
+
+            {caseStudyExtras('/projects/wa-sender')}
           </div>
         )}
 
         {/* ROUTE 6: SHAM TOURS DEEP CASE STUDY (/projects/shamtours) */}
         {currentPath === '/projects/shamtours' && (
           <div className="max-w-4xl mx-auto px-6 py-8 space-y-10">
-            <button onClick={() => navigate('/projects')} className="text-xs font-bold text-blue-500 hover:text-blue-400 flex items-center gap-1">
+            <a {...linkProps('/projects')} className="text-xs font-bold text-blue-500 hover:text-blue-400 flex items-center gap-1">
               <ChevronRight className="w-4 h-4 rotate-180 rtl:rotate-0" />
               <span>{lang === 'en' ? 'Back to Projects' : 'العودة للمشاريع'}</span>
-            </button>
+            </a>
 
             <div className="space-y-4">
               <span className="text-xs font-extrabold text-cyan-400 uppercase tracking-widest bg-cyan-500/10 px-3 py-1 rounded-full border border-cyan-500/20">
@@ -841,6 +910,8 @@ function App({ initialPath, initialLang } = {}) {
                 )}
               </p>
             </div>
+
+            {caseStudyExtras('/projects/shamtours')}
           </div>
         )}
 
@@ -927,9 +998,9 @@ function App({ initialPath, initialLang } = {}) {
             </section>
 
             <div className="text-center pt-4">
-              <button onClick={() => navigate('/contact')} className="bg-blue-600 hover:bg-blue-500 text-white font-bold px-8 py-3.5 rounded-xl shadow-xl shadow-blue-600/30">
+              <a {...linkProps('/contact')} className="bg-blue-600 hover:bg-blue-500 text-white font-bold px-8 py-3.5 rounded-xl shadow-xl shadow-blue-600/30">
                 {lang === 'en' ? 'Request Service Consultation' : 'اطلب استشارة فنية لمشروعك'}
-              </button>
+              </a>
             </div>
           </div>
         )}
@@ -1092,14 +1163,14 @@ function App({ initialPath, initialLang } = {}) {
           </div>
 
           <div className="flex flex-wrap justify-center gap-6 text-xs font-semibold">
-            <button onClick={() => navigate('/')} className="hover:text-blue-500">{lang === 'en' ? 'Home' : 'الرئيسية'}</button>
-            <button onClick={() => navigate('/about')} className="hover:text-blue-500">{lang === 'en' ? 'About' : 'عن المطور'}</button>
-            <button onClick={() => navigate('/projects')} className="hover:text-blue-500">{lang === 'en' ? 'Projects' : 'المشاريع'}</button>
-            <button onClick={() => navigate('/services')} className="hover:text-blue-500">{lang === 'en' ? 'Services' : 'الخدمات'}</button>
-            <button onClick={() => navigate('/web-development')} className="hover:text-blue-500">{lang === 'en' ? 'Web Dev Egypt' : 'تطوير الويب في مصر'}</button>
-            <button onClick={() => navigate('/digital-marketing')} className="hover:text-blue-500">{lang === 'en' ? 'Digital Marketing Egypt' : 'التسويق الرقمي في مصر'}</button>
-            <button onClick={() => navigate('/insights')} className="hover:text-blue-500">{lang === 'en' ? 'Insights' : 'المقالات'}</button>
-            <button onClick={() => navigate('/contact')} className="hover:text-blue-500">{lang === 'en' ? 'Contact' : 'تواصل معي'}</button>
+            <a {...linkProps('/')} className="hover:text-blue-500">{lang === 'en' ? 'Home' : 'الرئيسية'}</a>
+            <a {...linkProps('/about')} className="hover:text-blue-500">{lang === 'en' ? 'About' : 'عن المطور'}</a>
+            <a {...linkProps('/projects')} className="hover:text-blue-500">{lang === 'en' ? 'Projects' : 'المشاريع'}</a>
+            <a {...linkProps('/services')} className="hover:text-blue-500">{lang === 'en' ? 'Services' : 'الخدمات'}</a>
+            <a {...linkProps('/web-development')} className="hover:text-blue-500">{lang === 'en' ? 'Web Dev Egypt' : 'تطوير الويب في مصر'}</a>
+            <a {...linkProps('/digital-marketing')} className="hover:text-blue-500">{lang === 'en' ? 'Digital Marketing Egypt' : 'التسويق الرقمي في مصر'}</a>
+            <a {...linkProps('/insights')} className="hover:text-blue-500">{lang === 'en' ? 'Insights' : 'المقالات'}</a>
+            <a {...linkProps('/contact')} className="hover:text-blue-500">{lang === 'en' ? 'Contact' : 'تواصل معي'}</a>
           </div>
 
           <div className="flex items-center gap-4">
