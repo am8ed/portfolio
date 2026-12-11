@@ -1168,13 +1168,13 @@ function App({ initialPath, initialLang } = {}) {
               <a href="mailto:amgd.sayed@gmail.com" className={`p-6 rounded-2xl border transition ${darkMode ? 'bg-gray-900 border-gray-800 hover:border-blue-500' : 'bg-white border-slate-200'}`}>
                 <Mail className="w-6 h-6 text-blue-500 mx-auto mb-2" />
                 <span className="text-xs font-bold block text-gray-400">Email</span>
-                <span className="text-sm font-bold text-white">amgd.sayed@gmail.com</span>
+                <span className={`text-sm font-bold ${darkMode ? 'text-white' : 'text-slate-900'}`}>amgd.sayed@gmail.com</span>
               </a>
 
               <a href="https://github.com/am8ed" target="_blank" rel="noreferrer" className={`p-6 rounded-2xl border transition ${darkMode ? 'bg-gray-900 border-gray-800 hover:border-blue-500' : 'bg-white border-slate-200'}`}>
                 <GithubIcon className="w-6 h-6 text-blue-500 mx-auto mb-2" />
                 <span className="text-xs font-bold block text-gray-400">GitHub</span>
-                <span className="text-sm font-bold text-white">github.com/am8ed</span>
+                <span className={`text-sm font-bold ${darkMode ? 'text-white' : 'text-slate-900'}`}>github.com/am8ed</span>
               </a>
             </div>
           </div>
