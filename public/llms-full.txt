@@ -8,6 +8,7 @@
 - Role: full-stack web developer
 - Location: Cairo, Egypt; available for remote projects
 - Website: https://am8ed.site (English), https://am8ed.site/ar (Arabic)
+- WhatsApp: +20 11 02033165
 - Email: amgd.sayed@gmail.com
 - GitHub: https://github.com/am8ed
 - LinkedIn: https://linkedin.com/in/amged-sayed
@@ -60,7 +61,7 @@ React and Next.js on the front end, Node.js and PostgreSQL on the back end, depl
 Yes. The site lists him as available for remote projects, and the work runs in Arabic, English and German.
 
 **How do you start a project with him?**
-Send a short brief to amgd.sayed@gmail.com. The contact page form opens a draft in your mail app addressed to that inbox.
+Message him on WhatsApp at +20 11 02033165, or send a short brief to amgd.sayed@gmail.com.
 
 ## Pages
 
@@ -98,4 +99,4 @@ Send a short brief to amgd.sayed@gmail.com. The contact page form opens a draft 
 
 ## How a project starts
 
-Email amgd.sayed@gmail.com with what the product has to do. There is no contact form: the site opens a mail draft from the visitor's own mail app.
+Message him on WhatsApp at +20 11 02033165, or email amgd.sayed@gmail.com, with what the product has to do. The site has no contact form.

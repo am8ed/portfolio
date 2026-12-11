@@ -35,6 +35,13 @@ import {
 // Client inquiries go to this inbox. The page never sends anything itself:
 // it opens a mail draft the visitor sends from their own mail app.
 const CONTACT_EMAIL = 'amgd.sayed@gmail.com';
+const WHATSAPP_NUMBER = '201102033165';
+const WHATSAPP_TEXT = {
+  en: 'مهتم أعمل موقع أو منصة، عايز أعرف الخطوات والتكلفة',
+  ar: 'مهتم أعمل موقع أو منصة، عايز أعرف الخطوات والتكلفة'
+};
+const whatsappLink = (lang) =>
+  `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lang === 'ar' ? WHATSAPP_TEXT.ar : WHATSAPP_TEXT.en)}`;
 
 const LinkedinIcon = ({ className = "w-5 h-5" }) => (
   <svg className={className} fill="currentColor" viewBox="0 0 24 24">
@@ -485,7 +492,7 @@ function App({ initialPath, initialLang } = {}) {
                 </div>
                 <span className="absolute bottom-2 right-3 flex h-5 w-5">
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-5 w-5 bg-emerald-500 border-2 border-gray-950" title="Available for Work in Egypt & Remote"></span>
+                  <span className="relative inline-flex rounded-full h-5 w-5 bg-emerald-500 border-2 border-gray-950" title="Available for remote work worldwide"></span>
                 </span>
               </a>
 
@@ -924,15 +931,15 @@ function App({ initialPath, initialLang } = {}) {
               </span>
               <h1 className="text-4xl sm:text-5xl font-extrabold">
                 {currentPath === '/web-development'
-                  ? (lang === 'en' ? 'Full-Stack Web Development Services in Egypt' : 'خدمات تطوير الويب المتكامل في مصر')
+                  ? (lang === 'en' ? 'Full-Stack Web Development Services' : 'خدمات تطوير الويب المتكامل')
                   : currentPath === '/digital-marketing'
-                  ? (lang === 'en' ? 'Digital Marketing & Growth Strategy in Egypt' : 'التسويق الرقمي واستراتيجية النمو في مصر')
+                  ? (lang === 'en' ? 'Digital Marketing & Growth Strategy' : 'التسويق الرقمي واستراتيجية النمو')
                   : (lang === 'en' ? 'Technical & Marketing Engineering Services' : 'خدمات هندسية وتسويقية')}
               </h1>
               <p className={`text-base ${darkMode ? 'text-gray-300' : 'text-slate-600'}`}>
                 {lang === 'en'
-                  ? 'Delivering end-to-end web software, GCP cloud infrastructure, and psychology-driven digital marketing campaigns in Cairo, Egypt.'
-                  : 'تقديم برمجيات ويب متكاملة، وبنية سحابية على GCP، وحملات تسويق رقمي مبنية على سلوك المستخدم، من القاهرة، مصر.'}
+                  ? 'End-to-end web software, GCP cloud infrastructure and psychology-driven marketing campaigns, built in Cairo for clients in Egypt and abroad.'
+                  : 'برمجيات ويب متكاملة، وبنية سحابية على GCP، وحملات تسويق مبنية على سلوك المستخدم، من القاهرة لعملاء في مصر وخارجها.'}
               </p>
             </div>
 
@@ -1137,6 +1144,26 @@ function App({ initialPath, initialLang } = {}) {
               )}
             </div>
 
+            <div className={`p-6 sm:p-8 rounded-3xl border text-center space-y-4 ${darkMode ? 'glass-panel border-emerald-700/60' : 'bg-emerald-50 border-emerald-200'}`}>
+              <h2 className={`text-lg font-bold ${darkMode ? 'text-white' : 'text-slate-900'}`}>
+                {lang === 'en' ? 'Faster: message me on WhatsApp' : 'أسرع: كلمني على واتساب'}
+              </h2>
+              <p className={`text-sm ${darkMode ? 'text-gray-300' : 'text-slate-600'}`}>
+                {lang === 'en'
+                  ? 'The form above only opens a draft in your mail app; the site does not send it. WhatsApp reaches me directly.'
+                  : 'الفورم اللي فوق بيفتح مسودة في تطبيق البريد بس؛ الموقع مش بيبعت حاجة. الواتساب بيوصلني على طول.'}
+              </p>
+              <a
+                href={whatsappLink(lang)}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-8 py-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-white font-bold transition shadow-xl shadow-emerald-500/20"
+              >
+                <MessageSquare className="w-5 h-5" />
+                <span>{lang === 'en' ? 'WhatsApp +20 11 02033165' : 'واتساب +20 11 02033165'}</span>
+              </a>
+            </div>
+
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-center">
               <a href="mailto:amgd.sayed@gmail.com" className={`p-6 rounded-2xl border transition ${darkMode ? 'bg-gray-900 border-gray-800 hover:border-blue-500' : 'bg-white border-slate-200'}`}>
                 <Mail className="w-6 h-6 text-blue-500 mx-auto mb-2" />
@@ -1167,8 +1194,8 @@ function App({ initialPath, initialLang } = {}) {
             <a {...linkProps('/about')} className="hover:text-blue-500">{lang === 'en' ? 'About' : 'عن المطور'}</a>
             <a {...linkProps('/projects')} className="hover:text-blue-500">{lang === 'en' ? 'Projects' : 'المشاريع'}</a>
             <a {...linkProps('/services')} className="hover:text-blue-500">{lang === 'en' ? 'Services' : 'الخدمات'}</a>
-            <a {...linkProps('/web-development')} className="hover:text-blue-500">{lang === 'en' ? 'Web Dev Egypt' : 'تطوير الويب في مصر'}</a>
-            <a {...linkProps('/digital-marketing')} className="hover:text-blue-500">{lang === 'en' ? 'Digital Marketing Egypt' : 'التسويق الرقمي في مصر'}</a>
+            <a {...linkProps('/web-development')} className="hover:text-blue-500">{lang === 'en' ? 'Web Development' : 'تطوير الويب'}</a>
+            <a {...linkProps('/digital-marketing')} className="hover:text-blue-500">{lang === 'en' ? 'Digital Marketing' : 'التسويق الرقمي'}</a>
             <a {...linkProps('/insights')} className="hover:text-blue-500">{lang === 'en' ? 'Insights' : 'المقالات'}</a>
             <a {...linkProps('/contact')} className="hover:text-blue-500">{lang === 'en' ? 'Contact' : 'تواصل معي'}</a>
           </div>

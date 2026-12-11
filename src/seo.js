@@ -88,8 +88,8 @@ export const FAQ = [
       ar: 'كيف تبدأ مشروعاً معه؟'
     },
     a: {
-      en: 'Send a short brief to amgd.sayed@gmail.com. The contact page form opens a draft in your mail app addressed to that inbox.',
-      ar: 'أرسل وصفاً قصيراً للمشروع إلى amgd.sayed@gmail.com. نموذج صفحة التواصل يفتح مسودة في تطبيق البريد موجّهة إلى هذا العنوان.'
+      en: 'Send a short brief to amgd.sayed@gmail.com, or message him on WhatsApp at +20 11 02033165.',
+      ar: 'أرسل وصفاً قصيراً للمشروع إلى amgd.sayed@gmail.com، أو راسله على واتساب +20 11 02033165.'
     }
   },
   {
@@ -404,12 +404,12 @@ export const ROUTES = [
     en: {
       title: 'Contact Amged Sayed | Full-Stack Developer in Egypt',
       description:
-        'Contact Amged Sayed about a web project: email amgd.sayed@gmail.com, or use the form that opens a draft in your mail app.'
+        'Contact Amged Sayed about a web project: message him on WhatsApp at +20 11 02033165, or email amgd.sayed@gmail.com.'
     },
     ar: {
       title: 'تواصل مع أمجد سيد | مطور ويب متكامل في مصر',
       description:
-        'تواصل مع أمجد سيد بخصوص مشروع ويب: البريد amgd.sayed@gmail.com، أو استخدم النموذج الذي يفتح مسودة في تطبيق البريد.'
+        'تواصل مع أمجد سيد بخصوص مشروع ويب: راسله على واتساب +20 11 02033165، أو البريد amgd.sayed@gmail.com.'
     }
   }
 ];

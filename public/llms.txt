@@ -8,7 +8,7 @@
 - What does he build with? React and Next.js on the front end, Node.js and PostgreSQL on the back end, Docker and Nginx on Linux and Google Cloud.
 - Which languages does he work in? Arabic, English and German.
 - Where is he based? Cairo, Egypt, and he takes remote work from outside Egypt.
-- How does a project start? Email amgd.sayed@gmail.com with what the product has to do.
+- How does a project start? Message him on WhatsApp at +20 11 02033165, or email amgd.sayed@gmail.com with what the product has to do.
 - What kind of work is it? Booking flows, client portals and WhatsApp follow-up for businesses that run in Arabic and English.
 
 ## Pages
@@ -39,6 +39,7 @@
 
 ## Contact
 
+- WhatsApp: +20 11 02033165
 - Email: amgd.sayed@gmail.com
 - GitHub: https://github.com/am8ed
 - LinkedIn: https://linkedin.com/in/amged-sayed
