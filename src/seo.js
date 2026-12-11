@@ -8,6 +8,7 @@ export const SITE = {
   email: 'amgd.sayed@gmail.com',
   github: 'https://github.com/am8ed',
   linkedin: 'https://linkedin.com/in/amged-sayed',
+  facebook: 'https://www.facebook.com/am8ed.dev',
   image: 'https://am8ed.site/og-amged-sayed.png',
   imageWidth: 1200,
   imageHeight: 630
@@ -457,6 +458,50 @@ function esc(s) {
     .replace(/"/g, '&quot;');
 }
 
+// Per-service nodes. One Service per service page: name, provider, areaServed,
+// availableLanguage. Facts only, all of them already stated on the pages.
+export const SERVICES = {
+  '/services': {
+    en: {
+      name: 'Web development, cloud infrastructure and digital marketing',
+      description:
+        'Full-stack web development, Linux and Google Cloud infrastructure, technical SEO and digital marketing, for businesses in Egypt and abroad.'
+    },
+    ar: {
+      name: 'تطوير الويب وبنية السحابة والتسويق الرقمي',
+      description:
+        'تطوير ويب متكامل، وبنية Linux وGoogle Cloud، وتحسين محركات البحث التقني والتسويق الرقمي، لأعمال في مصر وخارجها.'
+    },
+    serviceType: ['Full-stack web development', 'Cloud and Linux infrastructure', 'Technical SEO', 'Digital marketing']
+  },
+  '/web-development': {
+    en: {
+      name: 'Full-stack web development',
+      description:
+        'Booking platforms, client portals and WhatsApp workflows built with React, Next.js, Node.js and PostgreSQL, deployed on Linux and Google Cloud.'
+    },
+    ar: {
+      name: 'تطوير ويب متكامل',
+      description:
+        'منصات حجز وبوابات عملاء ومسارات عمل على الواتساب، مبنية بـ React وNext.js وNode.js وPostgreSQL، ومنشورة على Linux وGoogle Cloud.'
+    },
+    serviceType: ['Full-stack web development']
+  },
+  '/digital-marketing': {
+    en: {
+      name: 'Technical SEO and digital marketing',
+      description:
+        'Technical SEO, Meta ads and conversion work for sites that need to be found by search engines and answer engines alike.'
+    },
+    ar: {
+      name: 'تحسين محركات البحث التقني والتسويق الرقمي',
+      description:
+        'تحسين محركات البحث التقني وإعلانات ميتا وتحسين التحويل للمواقع التي تحتاج أن تجدها محركات البحث ومحركات الإجابة.'
+    },
+    serviceType: ['Technical SEO', 'Digital marketing']
+  }
+};
+
 export function siteJsonLd() {
   return [
     {
@@ -476,7 +521,7 @@ export function siteJsonLd() {
         addressLocality: 'Cairo',
         addressCountry: 'EG'
       },
-      sameAs: [SITE.github, SITE.linkedin],
+      sameAs: [SITE.github, SITE.linkedin, SITE.facebook],
       knowsAbout: [
         'Full-stack web development',
         'React',
@@ -507,7 +552,7 @@ export function siteJsonLd() {
       email: `mailto:${SITE.email}`,
       founder: { '@id': `${SITE.url}/#person` },
       employee: { '@id': `${SITE.url}/#person` },
-      sameAs: [SITE.github, SITE.linkedin],
+      sameAs: [SITE.github, SITE.linkedin, SITE.facebook],
       areaServed: ['Egypt', 'Worldwide'],
       knowsLanguage: ['ar', 'en', 'de'],
       contactPoint: {
@@ -644,6 +689,23 @@ function pageJsonLd(path, lang) {
         }))
       });
     }
+  }
+
+  const serviceMeta = SERVICES[path];
+  if (serviceMeta) {
+    const svc = serviceMeta[lang] || serviceMeta.en;
+    graph.push({
+      '@context': 'https://schema.org',
+      '@type': 'Service',
+      '@id': `${meta.canonical}#service`,
+      name: svc.name,
+      description: svc.description,
+      serviceType: serviceMeta.serviceType,
+      url: meta.canonical,
+      provider: { '@id': `${SITE.url}/#organization` },
+      areaServed: ['Egypt', 'Worldwide'],
+      availableLanguage: ['Arabic', 'English', 'German']
+    });
   }
 
   if (path === '/services' || path === '/web-development' || path === '/digital-marketing') {
