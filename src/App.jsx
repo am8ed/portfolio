@@ -830,7 +830,7 @@ function App({ initialPath, initialLang } = {}) {
               <h2 className="text-2xl font-bold text-emerald-400">{lang === 'en' ? '2. Engineered Solution' : '٢. الحل التقني'}</h2>
               <p className="text-sm leading-relaxed text-gray-300">
                 {lang === 'en'
-                  ? 'Engineered an anti-detection automated messaging dispatcher in TypeScript with randomized queue intervals, exponential delay backoffs, media attachment processing, and CSV customer file imports.'
+                  ? 'Engineered an automated WhatsApp messaging dispatcher in TypeScript with a queued send engine that paces batches, exponential backoff on failed sends, media attachment processing, and CSV customer file imports.'
                   : 'أداة أتمتة رسائل مبنية بـ TypeScript، تدعم الإرسال بأعداد كبيرة، وإرفاق الوسائط، واستيراد ملفات العملاء بصيغة CSV، ومسارات إشعار العملاء.'}
               </p>
 
@@ -845,7 +845,7 @@ function App({ initialPath, initialLang } = {}) {
               <p className="text-sm leading-relaxed text-gray-300">
                 {lang === 'en' ? (
                   <>
-                    Achieved 99.8% safe delivery rate across high-volume notification dispatches. Live application hosted at <a href="https://wa-sender.am8ed.site" target="_blank" rel="noreferrer" className="text-emerald-400 underline">https://wa-sender.am8ed.site</a>. GitHub code at <a href="https://github.com/am8ed/wa-sender" target="_blank" rel="noreferrer" className="text-emerald-400 underline">github.com/am8ed/wa-sender</a>.
+                    Built to carry high-volume notification dispatches without manual sending. Live application hosted at <a href="https://wa-sender.am8ed.site" target="_blank" rel="noreferrer" className="text-emerald-400 underline">https://wa-sender.am8ed.site</a>. GitHub code at <a href="https://github.com/am8ed/wa-sender" target="_blank" rel="noreferrer" className="text-emerald-400 underline">github.com/am8ed/wa-sender</a>.
                   </>
                 ) : (
                   <>
@@ -901,7 +901,7 @@ function App({ initialPath, initialLang } = {}) {
               <p className="text-sm leading-relaxed text-gray-300">
                 {lang === 'en' ? (
                   <>
-                    Lighthouse 100/100 Accessibility & SEO scores achieved. Live application hosted at <a href="https://shamtours.am8ed.site" target="_blank" rel="noreferrer" className="text-cyan-400 underline">https://shamtours.am8ed.site</a>. Repository at <a href="https://github.com/am8ed/shamtours" target="_blank" rel="noreferrer" className="text-cyan-400 underline">github.com/am8ed/shamtours</a>.
+                    Shipped with accessibility and search basics built in: semantic markup, labelled controls, and a fast first load. Live application hosted at <a href="https://shamtours.am8ed.site" target="_blank" rel="noreferrer" className="text-cyan-400 underline">https://shamtours.am8ed.site</a>. Repository at <a href="https://github.com/am8ed/shamtours" target="_blank" rel="noreferrer" className="text-cyan-400 underline">github.com/am8ed/shamtours</a>.
                   </>
                 ) : (
                   <>
