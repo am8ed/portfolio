@@ -49,3 +49,20 @@ the choice.
 Vercel deploys from GitHub (`main`). `vercel.json` supplies the clean-URL rewrites,
 the `Link` headers and the markdown negotiation. GitHub Pages (CNAME, `.nojekyll`,
 `gh-pages`) is no longer used.
+
+## Contact form
+
+The form posts JSON to a Formspree endpoint read from `VITE_FORMSPREE_ENDPOINT`
+(see `.env.example`). Add it in Vercel → Settings → Environment Variables, then
+redeploy. With no endpoint set — local dev, or a fresh clone — the button falls
+back to opening a `mailto:` draft, so it never dead-ends. A hidden honeypot field
+plus Formspree's own filtering handles spam.
+
+## Fonts
+
+Both faces are self-hosted in `public/fonts` and declared with `unicode-range`,
+so a page only downloads what it renders:
+
+- `plus-jakarta-sans-latin.woff2` — 27KB variable file, every weight, Latin.
+- `plex-arabic-400/500/600/700.woff2` — IBM Plex Sans Arabic, fetched only on
+  pages that render Arabic.

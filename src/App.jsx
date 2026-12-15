@@ -29,6 +29,9 @@ import {
 // Client inquiries go to this inbox. The page never sends anything itself:
 // it opens a mail draft the visitor sends from their own mail app.
 const CONTACT_EMAIL = 'amgd.sayed@gmail.com';
+// Set VITE_FORMSPREE_ENDPOINT (e.g. https://formspree.io/f/xxxxxxxx) in the
+// Vercel project env; without it the form degrades to a mail-app draft.
+const FORM_ENDPOINT = import.meta.env.VITE_FORMSPREE_ENDPOINT || '';
 const WHATSAPP_NUMBER = '201102033165';
 const WHATSAPP_TEXT = {
   en: 'Hi Amged, I want to build a web product and would like to know the steps and the cost.',
@@ -239,8 +242,9 @@ function App({ initialPath, initialLang } = {}) {
   }, [currentPath, lang]);
 
   // Contact form state
-  const [formData, setFormData] = useState({ name: '', email: '', subject: '', message: '' });
+  const [formData, setFormData] = useState({ name: '', email: '', subject: '', message: '', company: '' });
   const [formError, setFormError] = useState('');
+  const [formStatus, setFormStatus] = useState('idle'); // idle | sending | sent | error
   const [draftLink, setDraftLink] = useState('');
 
   const buildMailto = (d) => {
@@ -255,16 +259,54 @@ function App({ initialPath, initialLang } = {}) {
     setTimeout(() => setCopiedEmail(false), 2500);
   };
 
-  const handleFormSubmit = (e) => {
+  const handleFormSubmit = async (e) => {
     e.preventDefault();
+    setFormError('');
+
     if (!formData.name || !formData.email || !formData.message) {
       setFormError(lang === 'en' ? 'Add your name, your email and a line about the project first.' : 'اكتب اسمك وبريدك وسطر عن المشروع الأول.');
+      setFormStatus('error');
       return;
     }
-    const link = buildMailto(formData);
-    setDraftLink(link);
-    setFormError('');
-    window.location.href = link;
+
+    // Honeypot: bots fill every field, people never see this one.
+    if (formData.company) return;
+
+    // No endpoint configured (local dev, or before Formspree is wired up):
+    // fall back to the mail-app draft so the button never dead-ends.
+    if (!FORM_ENDPOINT) {
+      const link = buildMailto(formData);
+      setDraftLink(link);
+      setFormStatus('idle');
+      window.location.href = link;
+      return;
+    }
+
+    setFormStatus('sending');
+    try {
+      const res = await fetch(FORM_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          name: formData.name,
+          email: formData.email,
+          subject: formData.subject || 'Project inquiry from am8ed.site',
+          message: formData.message,
+          _subject: `am8ed.site — ${formData.subject || 'project inquiry'}`
+        })
+      });
+
+      if (!res.ok) throw new Error(`Formspree responded ${res.status}`);
+
+      setFormStatus('sent');
+      setFormData({ name: '', email: '', subject: '', message: '', company: '' });
+    } catch {
+      setFormStatus('error');
+      setDraftLink(buildMailto(formData));
+      setFormError(lang === 'en'
+        ? 'The form could not send. Use the email draft or WhatsApp below — both reach me directly.'
+        : 'الفورم ماقدرش يبعت. استخدم مسودة البريد أو الواتساب تحت — الاتنين بيوصلوني على طول.');
+    }
   };
 
   const projects = [
@@ -370,7 +412,7 @@ function App({ initialPath, initialLang } = {}) {
   ];
 
   return (
-    <div className={`min-h-screen transition-colors duration-300 page ${lang === 'ar' ? 'font-sans' : ''}`} dir={lang === 'ar' ? 'rtl' : 'ltr'}>
+    <div className="min-h-screen transition-colors duration-300 page" dir={lang === 'ar' ? 'rtl' : 'ltr'}>
       
       <a
         href="#main-content"
@@ -435,7 +477,7 @@ function App({ initialPath, initialLang } = {}) {
               aria-label={lang === 'en' ? 'Switch to Arabic' : 'Switch to English'}
             >
               <Languages className="w-4 h-4 text-blue-500" />
-              <span>{lang === 'en' ? 'العربية' : 'English'}</span>
+              <span className="lang-switch">{lang === 'en' ? 'العربية' : 'English'}</span>
             </a>
 
             <button
@@ -703,9 +745,9 @@ function App({ initialPath, initialLang } = {}) {
                   <span>{lang === 'en' ? 'Full-Stack Development Stack' : 'تقنيات الفول ستاك'}</span>
                 </h3>
                 <ul className="space-y-2 text-sm text-body">
-                  <li>• React.js وReact 19 وVite وTailwind CSS v4</li>
-                  <li>• Node.js وExpress.js وTypeScript وPython</li>
-                  <li>• PostgreSQL وMongoDB وRedis وPrisma ORM</li>
+                  <li>• React 19 · Vite · Tailwind CSS v4</li>
+                  <li>• Node.js · Express.js · TypeScript · Python</li>
+                  <li>• PostgreSQL · MongoDB · Redis · Prisma ORM</li>
                   <li>• {lang === 'en' ? 'REST API Design, GraphQL, WebSockets' : 'تصميم REST API وGraphQL وWebSockets'}</li>
                 </ul>
               </div>
@@ -1132,38 +1174,63 @@ function App({ initialPath, initialLang } = {}) {
                   />
                 </div>
 
+                {/* Honeypot: invisible to people, filled in by bots */}
+                <div className="hidden" aria-hidden="true">
+                  <label>
+                    Company
+                    <input
+                      type="text"
+                      tabIndex={-1}
+                      autoComplete="off"
+                      value={formData.company}
+                      onChange={(e) => setFormData({ ...formData, company: e.target.value })}
+                    />
+                  </label>
+                </div>
+
                 <button
                   type="submit"
-                  className="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-3.5 rounded-xl transition flex items-center justify-center gap-2 shadow-xl shadow-blue-600/30"
+                  disabled={formStatus === 'sending'}
+                  className="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-3.5 rounded-xl transition flex items-center justify-center gap-2 shadow-xl shadow-blue-600/30 disabled:opacity-60 disabled:cursor-not-allowed"
                 >
                   <Send className="w-4 h-4" />
-                  <span>{lang === 'en' ? 'Open email draft' : 'افتح مسودة البريد'}</span>
+                  <span>
+                    {formStatus === 'sending'
+                      ? (lang === 'en' ? 'Sending…' : 'بيتبعت…')
+                      : FORM_ENDPOINT
+                        ? (lang === 'en' ? 'Send message' : 'ابعت الرسالة')
+                        : (lang === 'en' ? 'Open email draft' : 'افتح مسودة البريد')}
+                  </span>
                 </button>
               </form>
 
-              {formError && (
-                <div className="p-4 bg-red-500/10 border border-red-500/30 rounded-xl text-red-300 text-sm space-y-2">
-                  <p className="font-bold">{formError}</p>
-                  {draftLink && (
-                    <a href={draftLink} className="inline-block underline font-bold">
-                      {CONTACT_EMAIL}
-                    </a>
-                  )}
-                </div>
-              )}
+              <div role="status" aria-live="polite">
+                {formStatus === 'sent' && (
+                  <div className="p-4 bg-emerald-500/10 border border-emerald-500/30 rounded-xl text-sm space-y-1">
+                    <p className="font-bold text-strong">{lang === 'en' ? 'Message sent.' : 'رسالتك اتبعتت.'}</p>
+                    <p className="text-body">
+                      {lang === 'en'
+                        ? 'I reply from amgd.sayed@gmail.com — check that inbox (and spam, the first time).'
+                        : 'هرد عليك من amgd.sayed@gmail.com — بص في الإنبوكس (وفي السبام أول مرة).'}
+                    </p>
+                  </div>
+                )}
 
-              {draftLink && !formError && (
-                <div className="p-4 bg-blue-500/10 border border-blue-500/30 rounded-xl text-blue-200 text-sm space-y-2">
-                  <p className="font-bold">
-                    {lang === 'en'
-                      ? 'Your message is ready in your mail app. Send it from there.'
-                      : 'رسالتك جاهزة في تطبيق البريد. أرسلها من هناك.'}
-                  </p>
-                  <a href={draftLink} className="inline-block underline font-bold">
-                    {lang === 'en' ? 'Open it again' : 'افتحها مرة أخرى'}
-                  </a>
-                </div>
-              )}
+                {formStatus === 'error' && formError && (
+                  <div className="p-4 bg-red-500/10 border border-red-500/30 rounded-xl text-sm space-y-2">
+                    <p className="font-bold c-red">{formError}</p>
+                    {draftLink && (
+                      <a href={draftLink} className="link font-bold">{CONTACT_EMAIL}</a>
+                    )}
+                  </div>
+                )}
+              </div>
+
+              <p className="text-xs text-muted">
+                {lang === 'en'
+                  ? 'Your name, email and message go to my inbox (via Formspree) and nowhere else: no newsletter, no sharing.'
+                  : 'اسمك وبريدك ورسالتك بيروحوا لإنبوكسي (عن طريق Formspree) وبس: مفيش قوائم بريدية ولا مشاركة.'}
+              </p>
             </div>
 
             <div className={`p-6 sm:p-8 rounded-3xl border text-center space-y-4 panel-emerald`}>
@@ -1172,8 +1239,8 @@ function App({ initialPath, initialLang } = {}) {
               </h2>
               <p className={`text-sm text-body`}>
                 {lang === 'en'
-                  ? 'The form above only opens a draft in your mail app; the site does not send it. WhatsApp reaches me directly.'
-                  : 'الفورم اللي فوق بيفتح مسودة في تطبيق البريد بس؛ الموقع مش بيبعت حاجة. الواتساب بيوصلني على طول.'}
+                  ? 'WhatsApp reaches me directly and gets the fastest reply. The form above also lands in my inbox.'
+                  : 'الواتساب بيوصلني على طول وردّه أسرع. الفورم اللي فوق كمان بيوصل لإنبوكسي.'}
               </p>
               <a
                 href={whatsappLink(lang)}
