@@ -20,7 +20,12 @@ fewer, add the new route to `ROUTES` in `src/seo.js` first.
 
 ```
 src/seo.js          single source of truth: routes, titles, descriptions, JSON-LD, FAQ
-src/App.jsx         router + every page view
+src/App.jsx         router shell: theme, language, head tags, nav/footer chrome
+src/views/*.jsx     one lazily-loaded component per route
+src/views/static.js the same views as static imports, for the prerender build only
+src/components/     icons, CaseStudyExtras
+src/data/projects.jsx  the project list, by language
+src/lib/site.js     contact + WhatsApp + Formspree endpoint + analytics helper
 src/index.css       theme tokens, surfaces, chips, fields, motion
 scripts/prerender.mjs   writes one static HTML file per route per language
 scripts/build-sitemap.mjs  sitemap from ROUTES
@@ -31,9 +36,20 @@ public/.well-known  agent/MCP/OpenAPI descriptors, llms.txt, llms-full.txt
 ### Adding a page
 
 1. Add the route + copy to `ROUTES` in `src/seo.js`.
-2. Add the view in `App.jsx`, keyed off `currentPath`.
+2. Add `src/views/YourPage.jsx` and register it in **both** `VIEWS` (`App.jsx`,
+   lazy) and `STATIC_VIEWS` (`views/static.js`, eager) — the client splits it,
+   the prerender needs it inline or crawlers get an empty shell.
 3. Add the rewrite to `vercel.json` (`/path → /path.html`).
 4. `npm run build` and confirm the page count went up by 2.
+
+## Tests
+
+`npm run test` (watch) / `npm run test:run` (CI). Vitest + Testing Library in
+jsdom cover routing for every route in both languages, the 404 + robots tags,
+head metadata, the theme/menu ARIA state, and all four contact-form paths
+(validation, success, failure, honeypot). Because views are lazy, assertions
+await `findByRole`.
+
 
 ## Theming
 
