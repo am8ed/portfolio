@@ -5,6 +5,25 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="theme-color" content="#030712" />
+    <meta name="color-scheme" content="dark light" />
+
+    <!-- Resolve the theme before the first paint so light-mode visitors never
+         see a dark flash. React reads the same class on mount. -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('theme');
+          var light = saved
+            ? saved === 'light'
+            : window.matchMedia('(prefers-color-scheme: light)').matches;
+          document.documentElement.classList.toggle('light', light);
+          document.documentElement.classList.toggle('dark', !light);
+          document.documentElement.dataset.theme = light ? 'light' : 'dark';
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', light ? '#f8fafc' : '#030712');
+        } catch (e) {}
+      })();
+    </script>
 
     <!-- Per-page SEO / answer-engine tags are written here at build time by
          scripts/prerender.mjs (see src/seo.js). -->
@@ -22,7 +41,7 @@
       <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" />
     </noscript>
   </head>
-  <body class="bg-gray-950 text-gray-100 antialiased selection:bg-blue-600 selection:text-white transition-colors duration-300">
+  <body class="antialiased selection:bg-blue-600 selection:text-white transition-colors duration-300">
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

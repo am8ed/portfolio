@@ -4,6 +4,7 @@
 // on top of it for visitors.
 import fs from 'node:fs';
 import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { ROUTES, headFor, urlFor } from '../src/seo.js';
 
 const distDir = path.resolve('dist');
@@ -14,7 +15,10 @@ const entryName = fs
   .readdirSync(ssrDir)
   .find((f) => f.startsWith('entry-server') && f.endsWith('.js'));
 if (!entryName) throw new Error('dist-ssr/entry-server.js not found - run the SSR build first');
-const { render } = await import(path.join(ssrDir, entryName));
+// Absolute paths must be file:// URLs before import() — otherwise Windows
+// throws ERR_UNSUPPORTED_ESM_URL_SCHEME and the whole build dies after the
+// client bundle is already written.
+const { render } = await import(pathToFileURL(path.join(ssrDir, entryName)).href);
 
 let written = 0;
 function writePage(routePath, lang) {
