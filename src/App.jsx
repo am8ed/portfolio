@@ -31,7 +31,19 @@ import {
 const CONTACT_EMAIL = 'amgd.sayed@gmail.com';
 // Set VITE_FORMSPREE_ENDPOINT (e.g. https://formspree.io/f/xxxxxxxx) in the
 // Vercel project env; without it the form degrades to a mail-app draft.
-const FORM_ENDPOINT = import.meta.env.VITE_FORMSPREE_ENDPOINT || '';
+const FORM_ENDPOINT =
+  import.meta.env.VITE_FORMSPREE_ENDPOINT || 'https://formspree.io/f/xeakkdgk';
+
+// Umami is loaded deferred in index.html; every call is optional so a blocked
+// or slow analytics script can never break an interaction.
+const track = (name, data) => {
+  if (typeof window === 'undefined') return;
+  try {
+    window.umami?.track(name, data);
+  } catch {
+    /* analytics must never throw into the UI */
+  }
+};
 const WHATSAPP_NUMBER = '201102033165';
 const WHATSAPP_TEXT = {
   en: 'Hi Amged, I want to build a web product and would like to know the steps and the cost.',
@@ -254,9 +266,10 @@ function App({ initialPath, initialLang } = {}) {
   };
 
   const handleCopyEmail = () => {
-    navigator.clipboard.writeText('amgd.sayed@gmail.com');
+    navigator.clipboard.writeText('amgd.sayed@gmail.com').catch(() => {});
     setCopiedEmail(true);
     setTimeout(() => setCopiedEmail(false), 2500);
+    track('email-copy');
   };
 
   const handleFormSubmit = async (e) => {
@@ -300,6 +313,7 @@ function App({ initialPath, initialLang } = {}) {
 
       setFormStatus('sent');
       setFormData({ name: '', email: '', subject: '', message: '', company: '' });
+      track('contact-submit', { language: lang });
     } catch {
       setFormStatus('error');
       setDraftLink(buildMailto(formData));
@@ -606,6 +620,7 @@ function App({ initialPath, initialLang } = {}) {
                 <a
                   href="/CV.pdf"
                   download="Amged_Sayed_CV.pdf"
+                  onClick={() => track('cv-download', { language: lang })}
                   className={`flex items-center gap-2 px-7 py-3.5 rounded-xl font-bold border transition shadow-sm hover:scale-105 btn-soft`}
                 >
                   <FileText className="w-5 h-5 text-blue-500" />
@@ -1246,6 +1261,7 @@ function App({ initialPath, initialLang } = {}) {
                 href={whatsappLink(lang)}
                 target="_blank"
                 rel="noreferrer"
+                onClick={() => track('whatsapp-click', { placement: 'contact', language: lang })}
                 className="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-8 py-4 rounded-xl btn-whatsapp font-bold transition shadow-xl shadow-emerald-900/20"
               >
                 <MessageSquare className="w-5 h-5" />

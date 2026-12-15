@@ -35,6 +35,9 @@
     <!-- Self-hosted variable font (see @font-face in src/index.css): one file
          for every weight, no third-party round trip on the critical path. -->
     <link rel="preload" href="/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
+
+    <!-- Umami analytics: cookie-free, deferred so it never blocks the paint. -->
+    <script defer src="https://cloud.umami.is/script.js" data-website-id="a6cc53a1-6628-4da8-b85c-fde807aacb95"></script>
   </head>
   <body class="antialiased selection:bg-blue-600 selection:text-white transition-colors duration-300">
     <div id="root"></div>

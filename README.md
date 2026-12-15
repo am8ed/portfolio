@@ -52,11 +52,27 @@ the `Link` headers and the markdown negotiation. GitHub Pages (CNAME, `.nojekyll
 
 ## Contact form
 
-The form posts JSON to a Formspree endpoint read from `VITE_FORMSPREE_ENDPOINT`
-(see `.env.example`). Add it in Vercel → Settings → Environment Variables, then
-redeploy. With no endpoint set — local dev, or a fresh clone — the button falls
-back to opening a `mailto:` draft, so it never dead-ends. A hidden honeypot field
-plus Formspree's own filtering handles spam.
+The form posts JSON to a Formspree endpoint. The production form is baked in as
+the default in `src/App.jsx`; set `VITE_FORMSPREE_ENDPOINT` (see `.env.example`)
+only to override it. An empty endpoint falls back to opening a `mailto:` draft,
+so the button never dead-ends. A hidden honeypot field plus Formspree's own
+filtering handles spam.
+
+## Analytics
+
+Umami loads deferred from `cloud.umami.is` in `index.html` (site id
+`a6cc53a1-…`). It is cookieless, so no consent banner is needed. Custom events
+sent from `App.jsx` via `window.umami?.track()`:
+
+| Event | Fires on |
+|---|---|
+| `cv-download` | resume download |
+| `whatsapp-click` | WhatsApp button on the contact page |
+| `email-copy` | copy-email button |
+| `contact-submit` | successful Formspree submission |
+
+Route changes are tracked automatically — the Umami script patches
+`history.pushState`.
 
 ## Fonts
 
