@@ -2,6 +2,7 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.jsx'
+import { PROJECTS, SITE } from './seo.js'
 
 // WebMCP API Implementation (Chrome/W3C WebMCP Standard)
 if (typeof window !== 'undefined') {
@@ -25,16 +26,7 @@ if (typeof window !== 'undefined') {
               type: "object",
               properties: {}
             },
-            execute: async () => {
-              return {
-                projects: [
-                  { name: "Dealers State Real Estate Marketplace", url: "https://dealersstate.com" },
-                  { name: "3atlan Roadside Assistance", url: "https://3atlan.am8ed.site" },
-                  { name: "WA-Sender WhatsApp Automation", url: "https://wa-sender.am8ed.site" },
-                  { name: "Sham Tours Travel Platform", url: "https://shamtours.am8ed.site" }
-                ]
-              };
-            }
+            execute: async () => ({ projects: PROJECTS })
           },
           {
             name: "contact_amged_sayed",
@@ -45,11 +37,11 @@ if (typeof window !== 'undefined') {
             },
             execute: async () => {
               return {
-                name: "Amged Sayed",
-                email: "amgd.sayed@gmail.com",
-                github: "https://github.com/am8ed",
-                linkedin: "https://linkedin.com/in/amged-sayed",
-                website: "https://am8ed.site"
+                name: SITE.name,
+                email: SITE.email,
+                github: SITE.github,
+                linkedin: SITE.linkedin,
+                website: SITE.url
               };
             }
           }

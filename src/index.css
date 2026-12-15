@@ -1,80 +1,338 @@
 @import "tailwindcss";
 
+/* ------------------------------------------------------------------
+   Theme tokens.
+   Default = dark (the site's signature look). `html.light` flips every
+   value, so components never branch on theme in JavaScript.
+   ------------------------------------------------------------------ */
+:root {
+  color-scheme: dark;
+
+  --bg: #030712;
+  --text: #f3f4f6;
+  --body: #d1d5db;
+  --muted: #9ca3af;
+
+  --panel-bg: rgba(15, 23, 42, 0.65);
+  --panel-border: rgba(255, 255, 255, 0.08);
+  --card-bg: rgba(30, 41, 59, 0.4);
+  --card-border: rgba(255, 255, 255, 0.07);
+  --card-border-hover: rgba(59, 130, 246, 0.5);
+
+  --nav-bg: rgba(3, 7, 18, 0.85);
+  --nav-border: rgba(31, 41, 55, 0.6);
+  --sheet-bg: rgba(3, 7, 18, 0.97);
+
+  --field-bg: #111827;
+  --field-border: #1f2937;
+  --field-text: #ffffff;
+  --divider: rgba(31, 41, 55, 0.55);
+
+  --btn-soft-bg: #111827;
+  --btn-soft-border: #1f2937;
+  --btn-soft-text: #e5e7eb;
+  --btn-soft-hover: #1f2937;
+
+  --chip-bg: #111827;
+  --chip-border: rgba(255, 255, 255, 0.08);
+  --chip-text: #93c5fd;
+
+  --badge-bg: rgba(23, 37, 84, 0.5);
+  --badge-border: rgba(30, 64, 175, 0.5);
+  --badge-text: #93c5fd;
+
+  --avatar-bg: #030712;
+
+  --c-blue: #60a5fa;
+  --c-indigo: #818cf8;
+  --c-cyan: #22d3ee;
+  --c-emerald: #34d399;
+  --c-amber: #fbbf24;
+  --c-red: #f87171;
+
+  --link: var(--c-blue);
+  --whatsapp-bg: #047857;
+  --whatsapp-bg-hover: #065f46;
+}
+
+html.light {
+  color-scheme: light;
+
+  --bg: #f8fafc;
+  --text: #0f172a;
+  --body: #334155;
+  --muted: #475569;
+
+  --panel-bg: rgba(255, 255, 255, 0.8);
+  --panel-border: rgba(15, 23, 42, 0.08);
+  --card-bg: rgba(255, 255, 255, 0.9);
+  --card-border: #e2e8f0;
+  --card-border-hover: #93c5fd;
+
+  --nav-bg: rgba(255, 255, 255, 0.85);
+  --nav-border: #e2e8f0;
+  --sheet-bg: rgba(255, 255, 255, 0.97);
+
+  --field-bg: #ffffff;
+  --field-border: #cbd5e1;
+  --field-text: #0f172a;
+  --divider: #e2e8f0;
+
+  --btn-soft-bg: #f1f5f9;
+  --btn-soft-border: #e2e8f0;
+  --btn-soft-text: #334155;
+  --btn-soft-hover: #e2e8f0;
+
+  --chip-bg: #eff6ff;
+  --chip-border: #bfdbfe;
+  --chip-text: #1d4ed8;
+
+  --badge-bg: #eff6ff;
+  --badge-border: #bfdbfe;
+  --badge-text: #1d4ed8;
+
+  --avatar-bg: #ffffff;
+
+  --c-blue: #1d4ed8;
+  --c-indigo: #4338ca;
+  --c-cyan: #0e7490;
+  --c-emerald: #047857;
+  --c-amber: #b45309;
+  --c-red: #b91c1c;
+
+  --link: var(--c-blue);
+  --whatsapp-bg: #047857;
+  --whatsapp-bg-hover: #065f46;
+}
+
 @layer base {
   body {
     font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
   }
 
   code, pre {
     font-family: 'Fira Code', monospace;
   }
-}
 
-/* Custom Utilities for Glassmorphism & Animations */
-.glass-panel {
-  background: rgba(15, 23, 42, 0.65);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.light .glass-panel {
-  background: rgba(255, 255, 255, 0.75);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(0, 0, 0, 0.08);
-}
-
-.glass-card {
-  background: rgba(30, 41, 59, 0.4);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.07);
-}
-
-.light .glass-card {
-  background: rgba(255, 255, 255, 0.8);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(226, 232, 240, 0.8);
-}
-
-/* Glow orb background animation */
-@keyframes floatOrb {
-  0%, 100% {
-    transform: translateY(0px) scale(1);
-  }
-  50% {
-    transform: translateY(-20px) scale(1.08);
+  :focus-visible {
+    outline: 2px solid var(--c-blue);
+    outline-offset: 2px;
+    border-radius: 4px;
   }
 }
 
-.animate-float-orb {
-  animation: floatOrb 8s ease-in-out infinite;
+/* ------------------------------------------------------------------
+   Surfaces
+   ------------------------------------------------------------------ */
+.panel {
+  background: var(--panel-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--panel-border);
 }
 
-.animate-float-orb-slow {
-  animation: floatOrb 12s ease-in-out infinite reverse;
+.card {
+  background: var(--card-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--card-border);
 }
 
-/* Custom Scrollbar */
-::-webkit-scrollbar {
-  width: 10px;
+.card-hover:hover {
+  border-color: var(--card-border-hover);
 }
 
-::-webkit-scrollbar-track {
-  background: #090d16;
+.nav-bar {
+  background: var(--nav-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--nav-border);
 }
 
-.light ::-webkit-scrollbar-track {
-  background: #f1f5f9;
+.mobile-sheet {
+  background: var(--sheet-bg);
+  border-bottom: 1px solid var(--nav-border);
 }
 
-::-webkit-scrollbar-thumb {
+.footer-bar {
+  background: var(--bg);
+  border-top: 1px solid var(--nav-border);
+  color: var(--muted);
+}
+
+.panel-emerald {
+  background: var(--panel-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(4, 120, 87, 0.45);
+}
+
+html.light .panel-emerald {
+  background: #ecfdf5;
+  border-color: #a7f3d0;
+}
+
+.avatar-ring {
+  background: var(--avatar-bg);
+}
+
+.page {
+  background: var(--bg);
+  color: var(--text);
+}
+
+.skip-link {
+  position: fixed;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 100;
+  transform: translateY(-200%);
   background: #2563eb;
-  border-radius: 5px;
+  color: #ffffff;
+  padding: 0.6rem 1rem;
+  border-radius: 0.75rem;
+  font-weight: 700;
+  font-size: 0.875rem;
+  transition: transform 0.15s ease-out;
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background: #1d4ed8;
+.skip-link:focus,
+.skip-link:focus-visible {
+  transform: translateY(0);
 }
+
+.divider {
+  border-color: var(--divider);
+}
+
+/* ------------------------------------------------------------------
+   Text
+   ------------------------------------------------------------------ */
+.text-body { color: var(--body); }
+.text-muted { color: var(--muted); }
+.text-strong { color: var(--text); }
+
+.c-blue { color: var(--c-blue); }
+.c-indigo { color: var(--c-indigo); }
+.c-cyan { color: var(--c-cyan); }
+.c-emerald { color: var(--c-emerald); }
+.c-amber { color: var(--c-amber); }
+.c-red { color: var(--c-red); }
+
+.link {
+  color: var(--link);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.link:hover { filter: brightness(1.15); }
+
+/* ------------------------------------------------------------------
+   Controls
+   ------------------------------------------------------------------ */
+.field {
+  width: 100%;
+  background: var(--field-bg);
+  border: 1px solid var(--field-border);
+  color: var(--field-text);
+  border-radius: 0.75rem;
+  padding: 0.75rem;
+  font-size: 0.875rem;
+}
+
+.field::placeholder { color: var(--muted); opacity: 1; }
+
+.field:focus {
+  border-color: var(--c-blue);
+  outline: none;
+}
+
+.btn-soft {
+  background: var(--btn-soft-bg);
+  border: 1px solid var(--btn-soft-border);
+  color: var(--btn-soft-text);
+}
+
+.btn-soft:hover { background: var(--btn-soft-hover); }
+
+/* utility order matters: keep the accent on a soft button */
+.btn-soft.c-amber { color: var(--c-amber); }
+
+.chip {
+  background: var(--chip-bg);
+  border: 1px solid var(--chip-border);
+  color: var(--chip-text);
+}
+
+.chip-amber { --chip-text: var(--c-amber); }
+.chip-emerald { --chip-text: var(--c-emerald); }
+.chip-cyan { --chip-text: var(--c-cyan); }
+.chip-indigo { --chip-text: var(--c-indigo); }
+.chip-blue { --chip-text: var(--c-blue); }
+
+html.light .chip-amber { --chip-bg: #fffbeb; --chip-border: #fde68a; }
+html.light .chip-emerald { --chip-bg: #ecfdf5; --chip-border: #a7f3d0; }
+html.light .chip-cyan { --chip-bg: #ecfeff; --chip-border: #a5f3fc; }
+html.light .chip-indigo { --chip-bg: #eef2ff; --chip-border: #c7d2fe; }
+
+.badge-blue {
+  background: var(--badge-bg);
+  border: 1px solid var(--badge-border);
+  color: var(--badge-text);
+}
+
+.mini-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+}
+
+.mini-card:hover { border-color: var(--card-border-hover); }
+
+.btn-whatsapp {
+  background: var(--whatsapp-bg);
+  color: #ffffff;
+}
+
+.btn-whatsapp:hover { background: var(--whatsapp-bg-hover); }
+
+.social-link { color: var(--muted); }
+.social-link:hover { color: var(--text); }
+
+/* ------------------------------------------------------------------
+   Motion
+   ------------------------------------------------------------------ */
+@keyframes floatOrb {
+  0%, 100% { transform: translateY(0px) scale(1); }
+  50% { transform: translateY(-20px) scale(1.08); }
+}
+
+.animate-float-orb { animation: floatOrb 8s ease-in-out infinite; }
+.animate-float-orb-slow { animation: floatOrb 12s ease-in-out infinite reverse; }
+
+@media (prefers-reduced-motion: reduce) {
+  html.scroll-smooth { scroll-behavior: auto; }
+  .animate-float-orb,
+  .animate-float-orb-slow,
+  .animate-ping,
+  .animate-pulse,
+  .animate-bounce,
+  .animate-spin {
+    animation: none !important;
+  }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Scrollbar
+   ------------------------------------------------------------------ */
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: #2563eb; border-radius: 5px; }
+::-webkit-scrollbar-thumb:hover { background: #1d4ed8; }

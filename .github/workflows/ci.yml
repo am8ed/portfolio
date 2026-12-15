@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Build (client + prerender)
+        run: npm run build
+
+      - name: Verify every route was prerendered
+        run: |
+          ls dist/index.html dist/about.html dist/projects.html dist/ar.html
+          test "$(find dist -name '*.html' | wc -l)" -ge 22
