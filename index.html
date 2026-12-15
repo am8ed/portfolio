@@ -32,14 +32,9 @@
     <!-- Preload the hero portrait so it is the first thing painted -->
     <link rel="preload" href="/amged-sayed-opt.webp" as="image" type="image/webp" fetchpriority="high" />
 
-    <!-- Google Fonts: non-blocking -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'" />
-    <noscript>
-      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" />
-    </noscript>
+    <!-- Self-hosted variable font (see @font-face in src/index.css): one file
+         for every weight, no third-party round trip on the critical path. -->
+    <link rel="preload" href="/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
   </head>
   <body class="antialiased selection:bg-blue-600 selection:text-white transition-colors duration-300">
     <div id="root"></div>

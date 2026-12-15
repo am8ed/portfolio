@@ -1,6 +1,23 @@
 @import "tailwindcss";
 
 /* ------------------------------------------------------------------
+   Type.
+   Plus Jakarta Sans is a variable font: one 27KB latin file covers every
+   weight, self-hosted so first paint no longer waits on fonts.googleapis.com.
+   Arabic falls back to the system face (Jakarta has no Arabic glyphs).
+   ------------------------------------------------------------------ */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url('/fonts/plus-jakarta-sans-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* ------------------------------------------------------------------
    Theme tokens.
    Default = dark (the site's signature look). `html.light` flips every
    value, so components never branch on theme in JavaScript.
@@ -113,7 +130,7 @@ html.light {
   }
 
   code, pre {
-    font-family: 'Fira Code', monospace;
+    font-family: ui-monospace, SFMono-Regular, 'SF Mono', Consolas, monospace;
   }
 
   :focus-visible {
