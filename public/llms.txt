@@ -28,14 +28,14 @@
 
 - [Sham Tours case study](https://am8ed.site/projects/shamtours): a React 19 travel and Umrah booking platform, built around the two steps where bookings are usually lost, the package schedule on a phone and the visa form. [Arabic](https://am8ed.site/ar/projects/shamtours)
 - [3atlan case study](https://am8ed.site/projects/3atlan): a React and Firebase roadside assistance app where a stranded driver sends location and problem in one tap. [Arabic](https://am8ed.site/ar/projects/3atlan)
-- [WA-Sender case study](https://am8ed.site/projects/wa-sender): a React 19 and TypeScript tool for WhatsApp message automation with delivery state in the interface. [Arabic](https://am8ed.site/ar/projects/wa-sender)
+- [WA-Sender case study](https://am8ed.site/projects/wa-sender): a React 19 and JavaScript tool for WhatsApp message automation with delivery state in the interface. [Arabic](https://am8ed.site/ar/projects/wa-sender)
 
 ## Projects
 
 - [Dealers State](https://dealersstate.com): real-estate marketplace for Egypt in Arabic, English and German, with developer and project pages, live prices, consultation requests and a public API.
 - [Sham Tours](https://shamtours.am8ed.site): React 19 travel and Umrah booking platform with trip planning, package schedules and visa application forms.
 - [3atlan](https://3atlan.am8ed.site): React and Firebase roadside assistance app with live geolocation and Leaflet maps.
-- [WA-Sender](https://wa-sender.am8ed.site): React 19 and TypeScript tool for WhatsApp message automation.
+- [WA-Sender](https://wa-sender.am8ed.site): React 19 and JavaScript tool for WhatsApp message automation.
 
 ## Contact
 

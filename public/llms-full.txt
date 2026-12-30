@@ -47,7 +47,7 @@
 ### WA-Sender — WhatsApp Message Automation
 - URL: https://wa-sender.am8ed.site
 - Repository: https://github.com/am8ed/wa-sender
-- React 19 and TypeScript tool for automating WhatsApp messages and tracking delivery.
+- React 19 and JavaScript tool for automating WhatsApp messages and tracking delivery.
 
 ## Questions people ask
 
@@ -95,7 +95,7 @@ Message him on WhatsApp at +20 11 02033165, or send a short brief to amgd.sayed@
 ### WA-Sender — WhatsApp Message Automation
 - Case study: https://am8ed.site/projects/wa-sender (Arabic: https://am8ed.site/ar/projects/wa-sender)
 - Starts from the messages a business sends every day: lists, sending and delivery state in one screen.
-- React 19 and TypeScript. Live at https://wa-sender.am8ed.site.
+- React 19 and JavaScript. Live at https://wa-sender.am8ed.site.
 
 ## How a project starts
 
