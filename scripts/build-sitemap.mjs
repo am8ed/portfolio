@@ -1,10 +1,17 @@
 // Regenerates public/sitemap.xml from src/seo.js so the sitemap can never
 // drift from the routes the site actually serves (English + Arabic pairs).
 import fs from 'node:fs';
+import { execSync } from 'node:child_process';
 import path from 'node:path';
 import { ROUTES, urlFor } from '../src/seo.js';
 
-const lastmod = new Date().toISOString().slice(0, 10);
+const lastmod = (function () {
+  try {
+    return execSync('git log -1 --format=%cs -- src/seo.js', { encoding: 'utf8' }).trim();
+  } catch {
+    return new Date().toISOString().slice(0, 10);
+  }
+})();
 const priority = { '/': '1.0', '/projects': '0.9', '/services': '0.9', '/contact': '0.8' };
 
 const entries = [];
